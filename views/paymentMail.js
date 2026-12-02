@@ -1,17 +1,27 @@
-
-
 export const htmlEmail = `
-    
+<%_
+	// base URL + host name used to build the service page links
+	var base = String(locals.siteUrl || 'https://affotax.com').replace(/[/]+$/, '');
+	var host = base.replace(/^https?:[/][/]/, '');
 
-
+	// pageSlug examples: "/", "/services/employee-payroll-services", "p11d-form"
+	var pageLink = function (slug) {
+		if (!slug) return null;
+		var path = String(slug).replace(/^[/]+/, '');
+		return {
+			url: base + '/' + path,
+			label: host + (path ? '/' + path : '')
+		};
+	};
+_%>
 <!DOCTYPE html>
 <html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en">
 
 <head>
-	<title></title>
+	<title>Payment Confirmation | Affotax</title>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0"><!--[if mso]><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch><o:AllowPNG/></o:OfficeDocumentSettings></xml><![endif]--><!--[if !mso]><!-->
-	<link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet" type="text/css"><!--<![endif]-->
+	<link href="https://fonts.googleapis.com/css?family=Lato:400,700" rel="stylesheet" type="text/css"><!--<![endif]-->
 	<style>
 		* {
 			box-sizing: border-box;
@@ -20,35 +30,7 @@ export const htmlEmail = `
 		body {
 			margin: 0;
 			padding: 0;
-			disply: flex;
-			justify-items: center;
 		}
-
-		.table {
-            border-collapse: collapse;
-            width: 50%;
-            max-width: 600px;
-            background-color: #ffffff;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-		.addon {
-			background-color: #f0fdfa;
-			color: #115e59;
-
-		}
-        .th, .td {
-            padding: 12px 15px;
-            text-align: left;
-            border-bottom: 1px solid #dddddd;
-        }
-        .th {
-            background-color: #454545;
-            font-weight: bold;
-			color: #f6f6f6
-        }
-        .tr:hover {
-            background-color: #f1f1f1;
-        }
 
 		a[x-apple-data-detectors] {
 			color: inherit !important;
@@ -64,365 +46,113 @@ export const htmlEmail = `
 			line-height: inherit
 		}
 
-		.desktop_hide,
-		.desktop_hide table {
-			mso-hide: all;
-			display: none;
-			max-height: 0px;
-			overflow: hidden;
-		}
-
-		.image_block img+div {
-			display: none;
-		}
-
-		@media screen and (max-width:640px) {
-		.table {
-			
-            width: 100%;
-            max-width: 600px;
-            background-color: #ffffff;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-			font-size: x-small;
-			
-        }
-        .th, .td {
-            padding: 4px;
-            text-align: left !important;
-			font-size: x-small;
-            border-bottom: 1px solid #dddddd;
-        }
-
-		.th {
-            background-color: #454545;
-            font-weight: bold;
-			color: #f6f6f6;
-			
-			font-size: x-small;
-        }
-		
-			.desktop_hide table.icons-inner {
-				display: inline-block !important;
-			}
-
-			.icons-inner {
-				text-align: center;
-			}
-
-			.icons-inner td {
-				margin: 0 auto;
-			}
-
-			.mobile_hide {
-				display: none;
-			}
-
-			.row-content {
+		@media (max-width:640px) {
+			.container {
 				width: 100% !important;
 			}
 
-			.stack .column {
-				width: 100%;
-				display: block;
+			.px {
+				padding-left: 20px !important;
+				padding-right: 20px !important;
 			}
 
-			.mobile_hide {
-				min-height: 0;
-				max-height: 0;
-				max-width: 0;
-				overflow: hidden;
-				font-size: 0px;
-			}
-
-			.desktop_hide,
-			.desktop_hide table {
-				display: table !important;
-				max-height: none !important;
+			.item-price {
+				white-space: nowrap;
 			}
 		}
 	</style>
 </head>
 
-<body class="body" style="background-color: #FFFFFF; margin: 0; padding: 0; -webkit-text-size-adjust: none; text-size-adjust: none;">
-	<table class="nl-container" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; background-color: #FFFFFF;">
-		<tbody>
-			<tr>
-				<td>
-					<table class="row row-1" align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-						<tbody>
-							<tr>
-								<td>
-									<table class="row-content stack" align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #333; width: 620px; margin: 0 auto;" width="620">
-										<tbody>
-											<tr>
-												<td class="column column-1" width="50%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-weight: 400; text-align: left; padding-bottom: 5px; padding-left: 10px; padding-right: 10px; padding-top: 5px; vertical-align: top; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px;">
-													<table class="image_block block-1" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-														<tr>
-															<td class="pad" style="padding-bottom:15px;padding-top:15px;width:100%;padding-right:0px;padding-left:0px;">
-																<div class="alignment" align="left" style="line-height:10px">
-																	<div style="max-width: 185.6px;"><a href="https://affotax.com" target="_blank" style="outline:none" tabindex="-1"><img src="https://7c5e7465b9.imgdist.com/pub/bfra/ktyuut6h/t7j/ubp/hs7/logo.png" style="display: block; height: auto; border: 0; width: 100%;" width="185.6" alt="Image" title="Image" height="auto"></a></div>
-																</div>
-															</td>
-														</tr>
-													</table>
-												</td>
-												<td class="column column-2" width="50%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-weight: 400; text-align: left; padding-bottom: 5px; padding-left: 10px; padding-right: 10px; padding-top: 5px; vertical-align: top; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px;">
-													<table class="empty_block block-1" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-														<tr>
-															<td class="pad">
-																<div></div>
-															</td>
-														</tr>
-													</table>
-												</td>
-											</tr>
-										</tbody>
-									</table>
-								</td>
-							</tr>
-						</tbody>
-					</table>
-					<table class="row row-2" align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-						<tbody>
-							<tr>
-								<td>
-									<table class="row-content stack" align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000; width: 620px; margin: 0 auto;" width="620">
-										<tbody>
-											<tr>
-												<td class="column column-1" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-weight: 400; text-align: left; padding-top: 5px; vertical-align: top; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px;">
-													<table class="divider_block block-1" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-														<tr>
-															<td class="pad" style="padding-bottom:15px;padding-left:10px;padding-right:10px;padding-top:10px;">
-																<div class="alignment" align="center">
-																	<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-																		<tr>
-																			<td class="divider_inner" style="font-size: 1px; line-height: 1px; border-top: 1px solid #222222;"><span style="word-break: break-word;">&#8202;</span></td>
-																		</tr>
-																	</table>
-																</div>
-															</td>
-														</tr>
-													</table>
-												</td>
-											</tr>
-										</tbody>
-									</table>
-								</td>
-							</tr>
-						</tbody>
-					</table>
-					<table class="row row-3" align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-						<tbody>
-							<tr>
-								<td>
-									<table class="row-content stack" align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000; width: 620px; margin: 0 auto;" width="620">
-										<tbody>
-											<tr>
-												<td class="column column-1" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-weight: 400; text-align: left; padding-bottom: 5px; padding-top: 5px; vertical-align: top; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px;">
-													<table class="image_block block-1" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-														<tr>
-															<td class="pad" style="width:100%;padding-right:0px;padding-left:0px;">
-																<div class="alignment" align="center" style="line-height:10px">
-																	<div style="max-width: 248px;"><img src="https://d1oco4z2z1fhwp.cloudfront.net/templates/default/18/okok.gif" style="display: block; height: auto; border: 0; width: 100%;" width="248" alt="Image" title="Image" height="auto"></div>
-																</div>
-															</td>
-														</tr>
-													</table>
-												</td>
-											</tr>
-										</tbody>
-									</table>
-								</td>
-							</tr>
-						</tbody>
-					</table>
-					<table class="row row-4" align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-						<tbody>
-							<tr>
-								<td>
-									<table class="row-content stack" align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000; width: 620px; margin: 0 auto;" width="620">
-										<tbody>
-											<tr>
-												<td class="column column-1" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-weight: 400; text-align: left; padding-bottom: 10px; padding-top: 5px; vertical-align: top; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px;">
-													<table class="paragraph_block block-1" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; word-break: break-word;">
-														<tr>
-															<td class="pad" style="padding-bottom:5px;padding-left:10px;padding-right:10px;padding-top:10px;">
-																<div style="color:#000000;font-family:'Lato', Tahoma, Verdana, Segoe, sans-serif;font-size:18px;line-height:120%;text-align:center;mso-line-height-alt:21.599999999999998px;">
-																	<p style="margin: 0; word-break: break-word;"><strong>Payment Received. Thanks!</strong></p>
-																</div>
-															</td>
-														</tr>
-													</table>
-													<table class="paragraph_block block-2" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; word-break: break-word;">
-														<tr>
-															<td class="pad" style="padding-bottom:25px;padding-left:10px;padding-right:10px;padding-top:10px;">
-																<div style="color:#71777D;font-family:'Lato', Tahoma, Verdana, Segoe, sans-serif;font-size:14px;line-height:120%;text-align:center;mso-line-height-alt:16.8px;">
-																	<p style="margin: 0; word-break: break-word;">We've successfully received your payment for order number <%= orderNo %>.</p>
-																</div>
-															</td>
-														</tr>
-													</table>
-												</td>
-											</tr>
-										</tbody>
-									</table>
-								</td>
-							</tr>
-						</tbody>
-					</table>
+<body style="margin: 0; padding: 0; background-color: #f3f4f6; -webkit-text-size-adjust: none; text-size-adjust: none;">
+	<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="background-color: #f3f4f6;">
+		<tr>
+			<td align="center" style="padding: 24px 12px;">
 
+				<table role="presentation" class="container" width="600" border="0" cellpadding="0" cellspacing="0" style="width: 600px; max-width: 100%; background-color: #ffffff; border: 1px solid #e5e7eb; border-top: 4px solid #ea580c; border-radius: 12px; font-family: 'Lato', Tahoma, Verdana, Segoe, sans-serif;">
 
+					<!-- Logo -->
+					<tr>
+						<td class="px" style="padding: 24px 32px 8px 32px;">
+							<a href="<%= base %>" target="_blank" style="outline: none;" tabindex="-1"><img src="https://7c5e7465b9.imgdist.com/pub/bfra/ktyuut6h/t7j/ubp/hs7/logo.png" width="160" alt="Affotax" title="Affotax" style="display: block; border: 0; height: auto; width: 160px; max-width: 100%;"></a>
+						</td>
+					</tr>
 
+					<!-- Hero -->
+					<tr>
+						<td class="px" align="center" style="padding: 16px 32px 8px 32px;">
+							<img src="https://d1oco4z2z1fhwp.cloudfront.net/templates/default/18/okok.gif" width="140" alt="Payment received" title="Payment received" style="display: block; border: 0; height: auto; width: 140px; max-width: 100%;">
+							<h1 style="margin: 16px 0 8px 0; font-family: 'Lato', Tahoma, Verdana, Segoe, sans-serif; font-size: 24px; line-height: 30px; font-weight: 700; color: #111827; text-align: center;">Payment Received. Thanks!</h1>
+							<p style="margin: 0; font-size: 15px; line-height: 24px; color: #6b7280; text-align: center;">We've successfully received your payment for order number <strong style="color: #111827;"><%= orderNo %></strong>.</p>
+						</td>
+					</tr>
 
+					<!-- Order summary -->
+					<tr>
+						<td class="px" style="padding: 24px 32px 0 32px;">
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="border: 1px solid #e5e7eb; border-radius: 10px; border-collapse: separate; border-spacing: 0;">
+								<tr>
+									<td style="padding: 12px 16px; background-color: #f9fafb; border-bottom: 1px solid #e5e7eb; border-radius: 10px 0 0 0; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; color: #6b7280;">Products</td>
+									<td align="right" style="padding: 12px 16px; background-color: #f9fafb; border-bottom: 1px solid #e5e7eb; border-radius: 0 10px 0 0; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; color: #6b7280;">Price</td>
+								</tr>
 
+								<% orderData.items.forEach(function(el) { %>
+								<% var link = pageLink(el.pageSlug); %>
 
+								<tr>
+									<td style="padding: 14px 16px; border-bottom: 1px solid #f1f5f9;">
+										<div style="font-size: 15px; line-height: 22px; font-weight: 700; color: #111827;"><%= el.priceTitle %></div>
+										<div style="font-size: 13px; line-height: 20px; color: #6b7280;"><%= el.pageTitle %></div>
+										<% if (link) { %>
+										<div style="padding-top: 4px; font-size: 12px; line-height: 18px;"><a href="<%= link.url %>" target="_blank" style="color: #ea580c; text-decoration: none; word-break: break-all;">View service page &rarr; <%= link.label %></a></div>
+										<% } %>
+									</td>
+									<td class="item-price" align="right" valign="top" style="padding: 14px 16px; border-bottom: 1px solid #f1f5f9; font-size: 15px; font-weight: 700; color: #111827;"><%= el.price %></td>
+								</tr>
 
+								<% if(el.addOns){ %>
+								<% el.addOns.forEach(function(addOn) { %>
+								<tr>
+									<td style="padding: 10px 16px 10px 28px; background-color: #f0fdfa; border-bottom: 1px solid #ccfbf1; font-size: 13px; line-height: 20px; color: #115e59;"><%= addOn.priceTitle %> | <%= el.pageTitle %> worth £<%= addOn.price %></td>
+									<td align="right" style="padding: 10px 16px; background-color: #f0fdfa; border-bottom: 1px solid #ccfbf1; font-size: 12px; font-weight: 700; color: #115e59;">Add-On</td>
+								</tr>
+								<% }); %>
+								<% } %>
 
+								<% }); %>
 
+								<tr>
+									<td style="padding: 16px; background-color: #fff7ed; border-radius: 0 0 0 10px; font-size: 16px; font-weight: 700; color: #111827;">Total Price</td>
+									<td align="right" style="padding: 16px; background-color: #fff7ed; border-radius: 0 0 10px 0; font-size: 18px; font-weight: 700; color: #ea580c;">£<%= orderData.totalPrice %></td>
+								</tr>
+							</table>
+						</td>
+					</tr>
 
+					<!-- Contact -->
+					<tr>
+						<td class="px" style="padding: 28px 32px 8px 32px;">
+							<p style="margin: 0 0 8px 0; font-size: 14px; font-weight: 700; color: #111827;">Contact Us</p>
+							<p style="margin: 0 0 2px 0; font-size: 14px; line-height: 22px;"><a href="tel:+442081446811" style="color: #374151; text-decoration: none; font-weight: 700;">+44 20 8144 6811</a></p>
+							<p style="margin: 0 0 2px 0; font-size: 14px; line-height: 22px;"><a href="mailto:info@affotax.com" style="color: #374151; text-decoration: none; font-weight: 700;">info@affotax.com</a></p>
+							<p style="margin: 0; font-size: 14px; line-height: 22px;"><a href="<%= base %>" target="_blank" style="color: #ea580c; text-decoration: none; font-weight: 700;"><%= host %></a></p>
+						</td>
+					</tr>
 
+					<!-- Footer -->
+					<tr>
+						<td class="px" style="padding: 20px 32px 28px 32px;">
+							<div style="border-top: 1px solid #e5e7eb; padding-top: 16px; font-size: 12px; line-height: 18px; color: #9ca3af;">&copy; <%= new Date().getFullYear() %> Affotax Ltd &middot; <a href="<%= base %>" target="_blank" style="color: #9ca3af; text-decoration: none;"><%= host %></a></div>
+						</td>
+					</tr>
 
+				</table>
 
-
-
-
-					<table  class="table" align="center">
-    <thead>
-        <tr class="tr">
-            <th class="th" style="text-align:left; ">Products</th>
-            <th class="th" style="text-align:left; ">Price</th>
-        </tr>
-    </thead>
-    <tbody>
-
-
-		<% orderData.items.forEach(function(el) { %>
-
-
-
-			<tr class="tr"> <td class="td"><%= el.priceTitle %> | <%= el.pageTitle %></td> <td class="td"><%= el.price %></td> </tr>
-
-			<% if(el.addOns){ %>
-				<% el.addOns.forEach(function(addOn) { %>
-
-				<tr class="tr addon"> <td class="td"><%= addOn.priceTitle %> | <%= el.pageTitle %> worth £<%= addOn.price %> </td> <td class="td">Add-On</td> </tr>
-
-			
-		<% }); %>
-			
-			
-			
-		<%	}%>
-
-		
-		
-		
-		<% }); %>
-
-
-
-
-
-
-		<tr class="tr"> <td class="td"><strong>Total Price</strong></td> <td class="td"><strong>£<%= orderData.totalPrice %></strong></td> </tr>
-
-
-
-
-        
-        
-        
-    </tbody>
-</table>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-					<table class="row row-5" align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-						<tbody>
-							<tr>
-								<td>
-									<table class="row-content stack" align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000; width: 620px; margin: 0 auto;" width="620">
-										<tbody>
-											<tr>
-												<td class="column column-1" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-weight: 400; text-align: left; padding-bottom: 5px; padding-top: 5px; vertical-align: top; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px;">
-													<table class="divider_block block-1" width="100%" border="0" cellpadding="10" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-														<tr>
-															<td class="pad">
-																<div class="alignment" align="center">
-																	<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-																		<tr>
-																			<td class="divider_inner" style="font-size: 1px; line-height: 1px; border-top: 1px dotted #CCCCCC;"><span style="word-break: break-word;">&#8202;</span></td>
-																		</tr>
-																	</table>
-																</div>
-															</td>
-														</tr>
-													</table>
-												</td>
-											</tr>
-										</tbody>
-									</table>
-								</td>
-							</tr>
-						</tbody>
-					</table>
-					<table class="row row-6" align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-						<tbody>
-							<tr>
-								<td>
-									<table class="row-content stack" align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000; width: 620px; margin: 0 auto;" width="620">
-										<tbody>
-											<tr>
-												<td class="column column-1" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-weight: 400; text-align: left; padding-bottom: 5px; padding-top: 5px; vertical-align: top; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px;">
-													<table class="paragraph_block block-1" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; word-break: break-word;">
-														<tr>
-															<td class="pad" style="padding-left:10px;padding-right:10px;">
-																<div style="color:#555555;font-family:'Lato', Tahoma, Verdana, Segoe, sans-serif;font-size:14px;line-height:120%;text-align:left;mso-line-height-alt:16.8px;">
-																	<p style="margin: 0; "><strong>&nbsp;Contact Us</strong></p>
-																	
-																	<p style="margin: 0;">&nbsp;</p>
-																	<p style="margin: 0;"><strong>+44 20 8144 6811</strong></p>
-																	<p style="margin: 0;"><strong>info@affotax.com</strong></p>
-																</div>
-															</td>
-														</tr>
-													</table>
-												</td>
-											</tr>
-										</tbody>
-									</table>
-								</td>
-							</tr>
-						</tbody>
-					</table>
-					
-				</td>
-			</tr>
-		</tbody>
-	</table><!-- End -->
+			</td>
+		</tr>
+	</table>
 </body>
 
 </html>
-
-
-
 `
 
 
@@ -486,17 +216,32 @@ export const htmlEmail = `
 
 
 export const htmlEmailForAffotax = `
-    
+<%_
+	// base URL + host name used to build the service page links
+	var base = String(locals.siteUrl || 'https://affotax.com').replace(/[/]+$/, '');
+	var host = base.replace(/^https?:[/][/]/, '');
 
+	// pageSlug examples: "/", "/services/employee-payroll-services", "p11d-form"
+	var pageLink = function (slug) {
+		if (!slug) return null;
+		var path = String(slug).replace(/^[/]+/, '');
+		return {
+			url: base + '/' + path,
+			label: host + (path ? '/' + path : '')
+		};
+	};
 
+	// empty values show a dash instead of a blank cell
+	var val = function (v) { return v ? v : '—'; };
+_%>
 <!DOCTYPE html>
 <html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en">
 
 <head>
-	<title></title>
+	<title>Payment Received | Affotax</title>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0"><!--[if mso]><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch><o:AllowPNG/></o:OfficeDocumentSettings></xml><![endif]--><!--[if !mso]><!-->
-	<link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet" type="text/css"><!--<![endif]-->
+	<link href="https://fonts.googleapis.com/css?family=Lato:400,700" rel="stylesheet" type="text/css"><!--<![endif]-->
 	<style>
 		* {
 			box-sizing: border-box;
@@ -505,32 +250,7 @@ export const htmlEmailForAffotax = `
 		body {
 			margin: 0;
 			padding: 0;
-			disply: flex;
-			justify-items: center;
 		}
-
-		.table {
-            border-collapse: collapse;
-            width: 50%;
-            max-width: 600px;
-            background-color: #ffffff;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-			margin-bottom: 12px
-        }
-        .th, .td {
-            padding: 12px 15px;
-            text-align: left;
-            border-bottom: 1px solid #dddddd;
-        }
-        .th {
-            background-color: #6a6a6a;
-            font-weight: bold;
-			color: #f6f6f6
-        }
-		
-        .tr:hover {
-            background-color: #f1f1f1;
-        }
 
 		a[x-apple-data-detectors] {
 			color: inherit !important;
@@ -546,387 +266,151 @@ export const htmlEmailForAffotax = `
 			line-height: inherit
 		}
 
-		.desktop_hide,
-		.desktop_hide table {
-			mso-hide: all;
-			display: none;
-			max-height: 0px;
-			overflow: hidden;
-		}
-
-		.image_block img+div {
-			display: none;
-		}
-
 		@media (max-width:640px) {
-			.desktop_hide table.icons-inner {
-				display: inline-block !important;
-			}
-
-			.icons-inner {
-				text-align: center;
-			}
-
-			.icons-inner td {
-				margin: 0 auto;
-			}
-
-			.mobile_hide {
-				display: none;
-			}
-
-			.row-content {
+			.container {
 				width: 100% !important;
 			}
 
-			.stack .column {
-				width: 100%;
-				display: block;
+			.px {
+				padding-left: 20px !important;
+				padding-right: 20px !important;
 			}
 
-			.mobile_hide {
-				min-height: 0;
-				max-height: 0;
-				max-width: 0;
-				overflow: hidden;
-				font-size: 0px;
-			}
-
-			.desktop_hide,
-			.desktop_hide table {
-				display: table !important;
-				max-height: none !important;
+			.item-price {
+				white-space: nowrap;
 			}
 		}
 	</style>
 </head>
 
-<body class="body" style="background-color: #FFFFFF; margin: 0; padding: 0; -webkit-text-size-adjust: none; text-size-adjust: none;">
-
-
-	
-	<table class="nl-container" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; background-color: #FFFFFF;">
-		<tbody>
-			<tr>
-				<td>
-					<table class="row row-1" align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-						<tbody>
-							<tr>
-								<td>
-									<table class="row-content stack" align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #333; width: 620px; margin: 0 auto;" width="620">
-										<tbody>
-											<tr>
-												<td class="column column-1" width="50%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-weight: 400; text-align: left; padding-bottom: 5px; padding-left: 10px; padding-right: 10px; padding-top: 5px; vertical-align: top; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px;">
-													<table class="image_block block-1" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-														<tr>
-															<td class="pad" style="padding-bottom:15px;padding-top:15px;width:100%;padding-right:0px;padding-left:0px;">
-																<div class="alignment" align="left" style="line-height:10px">
-																	<div style="max-width: 185.6px;"><a href="https://affotax.com" target="_blank" style="outline:none" tabindex="-1"><img src="https://7c5e7465b9.imgdist.com/pub/bfra/ktyuut6h/t7j/ubp/hs7/logo.png" style="display: block; height: auto; border: 0; width: 100%;" width="185.6" alt="Image" title="Image" height="auto"></a></div>
-																</div>
-															</td>
-														</tr>
-													</table>
-												</td>
-												<td class="column column-2" width="50%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-weight: 400; text-align: left; padding-bottom: 5px; padding-left: 10px; padding-right: 10px; padding-top: 5px; vertical-align: top; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px;">
-													<table class="empty_block block-1" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-														<tr>
-															<td class="pad">
-																<div></div>
-															</td>
-														</tr>
-													</table>
-												</td>
-											</tr>
-										</tbody>
-									</table>
-								</td>
-							</tr>
-						</tbody>
-					</table>
-					<table class="row row-2" align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-						<tbody>
-							<tr>
-								<td>
-									<table class="row-content stack" align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #000000; width: 620px; margin: 0 auto;" width="620">
-										<tbody>
-											<tr>
-												<td class="column column-1" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-weight: 400; text-align: left; padding-top: 5px; vertical-align: top; border-top: 0px; border-right: 0px; border-bottom: 0px; border-left: 0px;">
-													<table class="divider_block block-1" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-														<tr>
-															<td class="pad" style="padding-bottom:15px;padding-left:10px;padding-right:10px;padding-top:10px;">
-																<div class="alignment" align="center">
-																	<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-																		<tr>
-																			<td class="divider_inner" style="font-size: 1px; line-height: 1px; border-top: 1px solid #222222;"><span style="word-break: break-word;">&#8202;</span></td>
-																		</tr>
-																	</table>
-																</div>
-															</td>
-														</tr>
-													</table>
-												</td>
-											</tr>
-										</tbody>
-									</table>
-								</td>
-							</tr>
-						</tbody>
-					</table>
-					
-					
-
-
-
-					<table align="center" class="table">
-					<tr class="tr" >
-					<td colspan="2" class="td" style="text-align:left; border-bottom:none; " > <p  >This is to confirm that we have successfully received payment from <strong><%= customerData.name %></strong> for their recent order number <strong><%= orderNo %></strong></p>  </td>
- 																			</tr>
-					</table>
-
-
-
-
-
-
-
-
-
-
-					<table align="center" class="table">
-    <thead>
-        <tr class="tr" >
-            <th colspan="2" class="th" style="text-align:left; " >Customer Data</th>
-            
-        </tr>
-    </thead>
-    <tbody>
-
-
-
-
-	<tr class="tr"> <td class="td"> Name </td> <td class="td"><%= customerData.name %></td> </tr>
-	<tr class="tr"> <td class="td"> Company </td> <td class="td"><%= customerData.company %></td> </tr>
-	<tr class="tr"> <td class="td"> Email </td> <td class="td"><%= customerData.email %></td> </tr>
-	<tr class="tr"> <td class="td"> Phone </td> <td class="td"><%= customerData.phone %></td> </tr>
-
-
-
-
-
-		
-
-
-
-
-
-		
-
-
-
-
-        
-        
-        
-    </tbody>
-</table>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-					
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-					<table align="center" class="table">
-    <thead>
-	<tr class="tr">
-            <th  class="th" style="text-align:left; background-color:#454545;"  >Order Details</th>
-			<th  class="th" style="text-align:left; background-color:#454545;"  > <%= orderNo %> </th>
-           
-        </tr>
-        <tr class="tr">
-            <th  style="text-align:left;" class="th">Products</th>
-            <th  style="text-align:left;" class="th">Price</th>
-        </tr>
-    </thead>
-    <tbody>
-
-
-		<% orderData.items.forEach(function(el) { %>
-
-
-
-			<tr class="tr"> <td class="td"><%= el.priceTitle %> | <%= el.pageTitle %></td> <td class="td"><%= el.price %></td> </tr>
-
-
-			<% if(el.addOns){ %>
-				<% el.addOns.forEach(function(addOn) { %>
-
-				<tr class="tr addon"> <td class="td"><%= addOn.priceTitle %> | <%= el.pageTitle %> worth £<%= addOn.price %> </td> <td class="td">Add-On</td> </tr>
-
-			
-		<% }); %>
-			
-		<%	}%>
-		
-		
-		<% }); %>
-
-
-
-
-
-
-		<tr class="tr"> <td class="td"><strong>Total Price</strong></td> <td class="td"><strong>£<%= orderData.totalPrice %></strong></td> </tr>
-
-
-
-
-        
-        
-        
-    </tbody>
-</table>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table align="center" class="table">
-<thead>
-	<tr class="tr">
-		<th colspan="2" class="th" style="text-align:left;"  >Payment Details</th>
-		
-	</tr>
-</thead>
-<tbody>
-
-
-
-
-<tr class="tr"> <td class="td"> Amount </td> <td class="td"> £<%= orderData.totalPrice %></td> </tr>
-<tr class="tr"> <td class="td"> Data </td> <td class="td"><%= new Date().toUTCString() %></td> </tr>
-
-
-
-
-
-
-	
-
-
-
-
-
-	
-
-
-
-
-	
-	
-	
-</tbody>
-</table>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-					
-					
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-					
-				</td>
-			</tr>
-		</tbody>
-	</table><!-- End -->
+<body style="margin: 0; padding: 0; background-color: #f3f4f6; -webkit-text-size-adjust: none; text-size-adjust: none;">
+	<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="background-color: #f3f4f6;">
+		<tr>
+			<td align="center" style="padding: 24px 12px;">
+
+				<table role="presentation" class="container" width="600" border="0" cellpadding="0" cellspacing="0" style="width: 600px; max-width: 100%; background-color: #ffffff; border: 1px solid #e5e7eb; border-top: 4px solid #ea580c; border-radius: 12px; font-family: 'Lato', Tahoma, Verdana, Segoe, sans-serif;">
+
+					<!-- Logo -->
+					<tr>
+						<td class="px" style="padding: 24px 32px 8px 32px;">
+							<a href="<%= base %>" target="_blank" style="outline: none;" tabindex="-1"><img src="https://7c5e7465b9.imgdist.com/pub/bfra/ktyuut6h/t7j/ubp/hs7/logo.png" width="160" alt="Affotax" title="Affotax" style="display: block; border: 0; height: auto; width: 160px; max-width: 100%;"></a>
+						</td>
+					</tr>
+
+					<!-- Intro -->
+					<tr>
+						<td class="px" style="padding: 16px 32px 8px 32px;">
+							<div style="padding: 16px 18px; background-color: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; font-size: 15px; line-height: 24px; color: #374151;">
+								This is to confirm that we have successfully received payment from <strong style="color: #111827;"><%= customerData.name %></strong> for their recent order number <strong style="color: #111827;"><%= orderNo %></strong>
+							</div>
+						</td>
+					</tr>
+
+					<!-- Customer data -->
+					<tr>
+						<td class="px" style="padding: 16px 32px 0 32px;">
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="border: 1px solid #e5e7eb; border-radius: 10px; border-collapse: separate; border-spacing: 0;">
+								<tr>
+									<td colspan="2" style="padding: 12px 16px; background-color: #f9fafb; border-bottom: 1px solid #e5e7eb; border-radius: 10px 10px 0 0; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; color: #6b7280;">Customer Data</td>
+								</tr>
+								<tr>
+									<td width="35%" style="padding: 12px 16px; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #6b7280;">Name</td>
+									<td style="padding: 12px 16px; border-bottom: 1px solid #f1f5f9; font-size: 14px; font-weight: 700; color: #111827;"><%= val(customerData.name) %></td>
+								</tr>
+								<tr>
+									<td width="35%" style="padding: 12px 16px; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #6b7280;">Company</td>
+									<td style="padding: 12px 16px; border-bottom: 1px solid #f1f5f9; font-size: 14px; font-weight: 700; color: #111827;"><%= val(customerData.company) %></td>
+								</tr>
+								<tr>
+									<td width="35%" style="padding: 12px 16px; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #6b7280;">Email</td>
+									<td style="padding: 12px 16px; border-bottom: 1px solid #f1f5f9; font-size: 14px; font-weight: 700; color: #111827; word-break: break-all;"><%= val(customerData.email) %></td>
+								</tr>
+								<tr>
+									<td width="35%" style="padding: 12px 16px; font-size: 14px; color: #6b7280;">Phone</td>
+									<td style="padding: 12px 16px; font-size: 14px; font-weight: 700; color: #111827;"><%= val(customerData.phone) %></td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+
+					<!-- Order details -->
+					<tr>
+						<td class="px" style="padding: 16px 32px 0 32px;">
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="border: 1px solid #e5e7eb; border-radius: 10px; border-collapse: separate; border-spacing: 0;">
+								<tr>
+									<td style="padding: 12px 16px; background-color: #374151; border-radius: 10px 0 0 0; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; color: #f9fafb;">Order Details</td>
+									<td align="right" style="padding: 12px 16px; background-color: #374151; border-radius: 0 10px 0 0; font-size: 13px; font-weight: 700; color: #f9fafb;"><%= orderNo %></td>
+								</tr>
+								<tr>
+									<td style="padding: 10px 16px; background-color: #f9fafb; border-bottom: 1px solid #e5e7eb; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; color: #6b7280;">Products</td>
+									<td align="right" style="padding: 10px 16px; background-color: #f9fafb; border-bottom: 1px solid #e5e7eb; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; color: #6b7280;">Price</td>
+								</tr>
+
+								<% orderData.items.forEach(function(el) { %>
+								<% var link = pageLink(el.pageSlug); %>
+
+								<tr>
+									<td style="padding: 14px 16px; border-bottom: 1px solid #f1f5f9;">
+										<div style="font-size: 15px; line-height: 22px; font-weight: 700; color: #111827;"><%= el.priceTitle %></div>
+										<div style="font-size: 13px; line-height: 20px; color: #6b7280;"><%= el.pageTitle %></div>
+										<% if (link) { %>
+										<div style="padding-top: 4px; font-size: 12px; line-height: 18px;"><a href="<%= link.url %>" target="_blank" style="color: #ea580c; text-decoration: none; word-break: break-all;">Ordered from &rarr; <%= link.label %></a></div>
+										<% } %>
+									</td>
+									<td class="item-price" align="right" valign="top" style="padding: 14px 16px; border-bottom: 1px solid #f1f5f9; font-size: 15px; font-weight: 700; color: #111827;"><%= el.price %></td>
+								</tr>
+
+								<% if(el.addOns){ %>
+								<% el.addOns.forEach(function(addOn) { %>
+								<tr>
+									<td style="padding: 10px 16px 10px 28px; background-color: #f0fdfa; border-bottom: 1px solid #ccfbf1; font-size: 13px; line-height: 20px; color: #115e59;"><%= addOn.priceTitle %> | <%= el.pageTitle %> worth £<%= addOn.price %></td>
+									<td align="right" style="padding: 10px 16px; background-color: #f0fdfa; border-bottom: 1px solid #ccfbf1; font-size: 12px; font-weight: 700; color: #115e59;">Add-On</td>
+								</tr>
+								<% }); %>
+								<% } %>
+
+								<% }); %>
+
+								<tr>
+									<td style="padding: 16px; background-color: #fff7ed; border-radius: 0 0 0 10px; font-size: 16px; font-weight: 700; color: #111827;">Total Price</td>
+									<td align="right" style="padding: 16px; background-color: #fff7ed; border-radius: 0 0 10px 0; font-size: 18px; font-weight: 700; color: #ea580c;">£<%= orderData.totalPrice %></td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+
+					<!-- Payment details -->
+					<tr>
+						<td class="px" style="padding: 16px 32px 0 32px;">
+							<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="border: 1px solid #e5e7eb; border-radius: 10px; border-collapse: separate; border-spacing: 0;">
+								<tr>
+									<td colspan="2" style="padding: 12px 16px; background-color: #f9fafb; border-bottom: 1px solid #e5e7eb; border-radius: 10px 10px 0 0; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; color: #6b7280;">Payment Details</td>
+								</tr>
+								<tr>
+									<td width="35%" style="padding: 12px 16px; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #6b7280;">Amount</td>
+									<td style="padding: 12px 16px; border-bottom: 1px solid #f1f5f9; font-size: 14px; font-weight: 700; color: #111827;">£<%= orderData.totalPrice %></td>
+								</tr>
+								<tr>
+									<td width="35%" style="padding: 12px 16px; font-size: 14px; color: #6b7280;">Date</td>
+									<td style="padding: 12px 16px; font-size: 14px; font-weight: 700; color: #111827;"><%= new Date().toUTCString() %></td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+
+					<!-- Footer -->
+					<tr>
+						<td class="px" style="padding: 24px 32px 28px 32px;">
+							<div style="border-top: 1px solid #e5e7eb; padding-top: 16px; font-size: 12px; line-height: 18px; color: #9ca3af;">&copy; <%= new Date().getFullYear() %> Affotax Ltd &middot; <a href="<%= base %>" target="_blank" style="color: #9ca3af; text-decoration: none;"><%= host %></a></div>
+						</td>
+					</tr>
+
+				</table>
+
+			</td>
+		</tr>
+	</table>
 </body>
 
 </html>
-
-
-
 `
