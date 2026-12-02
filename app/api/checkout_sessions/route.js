@@ -1,5 +1,6 @@
 // app/api/checkout/session/route.js
 import { connectDB } from "@/lib/connectDB";
+import { getPageSlug } from "@/lib/getPageSlug";
 import Order from "@/lib/Model/Order";
 import ServicePage from "@/lib/Model/ServicePage/ServicePage";
 import mongoose from "mongoose";
@@ -59,7 +60,7 @@ export async function POST(req) {
 		const orderNumber = generateRandomNumber();
 
 		const pricePromises = selectedPriceIds.map((el) => {
-			return ServicePage.findOne( { "prices._id": el.priceId }, { prices: { $elemMatch: { _id: el.priceId } }, title: 1 } ).lean();
+			return ServicePage.findOne( { "prices._id": el.priceId }, { prices: { $elemMatch: { _id: el.priceId } }, title: 1, link: 1, pageType: 1 } ).lean();
 		});
 
 		const docs = await Promise.all(pricePromises);
@@ -76,6 +77,8 @@ export async function POST(req) {
 				pricesArr.push({
 					...price,
 					pageTitle: el.title,
+					// pageId: el._id,
+					pageSlug: getPageSlug(el),
 					addOns: filteredAddOns,
 				});
 			});
@@ -90,6 +93,8 @@ export async function POST(req) {
 				pageTitle: el.pageTitle,
 				priceTitle: el.priceTitle,
 				price: el.price,
+				// pageId: el.pageId,
+				pageSlug: el.pageSlug,
 				addOns: el.addOns,
 			})),
 			totalPriceWithoutVat:  (+totalPrice).toFixed(2).toString(2),  // its the total price wihout vat & stripe processing fee
