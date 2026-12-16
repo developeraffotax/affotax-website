@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 
 const EditPricingComponent = dynamic(
 	() => {
-		return import("@/components/Admin/Pricing/EditPricing");
+		return import("@/components/Admin/Pricing/PricingPageEditor");
 	},
 	{ ssr: false }
 );

@@ -3,19 +3,13 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
-import { Alert, Button, Checkbox, Input, Spin, message } from "antd";
+import { Alert, Input, Spin, message } from "antd";
 import TextArea from "antd/es/input/TextArea";
-import { ArrowDownOutlined, ArrowUpOutlined, DeleteOutlined, PlusOutlined } from "@ant-design/icons";
 import RichTextField from "@/components/Admin/shared/RichTextField";
 import { Label, ListEditor, UrlImageField } from "@/components/Admin/shared/fields";
 import { EditorSection, EditorShell, useEditorDoc } from "@/components/Admin/shared/editor";
 import NewPageForm, { PageSettingsFields } from "@/components/Admin/shared/NewPageForm";
-
-const TIERS = [
-	{ key: "first", label: "Package 1" },
-	{ key: "second", label: "Package 2 (Popular)" },
-	{ key: "third", label: "Package 3" },
-];
+import PricingTiersEditor, { pricingToEditor, pricingToPayload } from "@/components/Admin/shared/PricingTiersEditor";
 
 const SECTIONS = [
 	{ id: "settings", label: "Settings & SEO" },
@@ -26,29 +20,8 @@ const SECTIONS = [
 	{ id: "faqs", label: "FAQs" },
 ];
 
-// "Default" is the schema placeholder for packages that were never filled in
-const clean = (v) => (v === undefined || v === null || v === "Default" ? "" : v);
-
-// DB document -> editor state. Pricing features become rows with a checkbox per package.
+// DB document -> editor state
 function toEditor(page) {
-	const ps = page.PricingSection || {};
-	const tiers = {};
-	TIERS.forEach(({ key }) => {
-		const t = ps[key] || {};
-		tiers[key] = {
-			pkgName: clean(t.pkgName),
-			pkgPrice: clean(t.pkgPrice),
-			pkgTurnover: clean(t.pkgTurnover),
-			footerText: clean(t.footerText),
-		};
-	});
-	const features = (ps.finalArr || []).map((text) => ({
-		text,
-		first: !!ps.first?.packageIncludes?.includes(text),
-		second: !!ps.second?.packageIncludes?.includes(text),
-		third: !!ps.third?.packageIncludes?.includes(text),
-	}));
-
 	return {
 		title: page.title || "",
 		slug: page.slug,
@@ -63,7 +36,7 @@ function toEditor(page) {
 			btnText: page.HeroSection?.btnText || "",
 			btnLink: page.HeroSection?.btnLink || "",
 		},
-		pricing: { title: ps.title || "", ...tiers, features },
+		pricing: pricingToEditor(page.PricingSection),
 		HowItWorksSection: { heading: page.HowItWorksSection?.heading || "", arr: page.HowItWorksSection?.arr || [] },
 		WhyChooseUsSection: {
 			heading: page.WhyChooseUsSection?.heading || "",
@@ -77,104 +50,7 @@ function toEditor(page) {
 // editor state -> request body
 function toPayload(doc) {
 	const { pricing, slug, ...rest } = doc;
-	const features = pricing.features.map((f) => ({ ...f, text: f.text.trim() })).filter((f) => f.text);
-	const PricingSection = { title: pricing.title, finalArr: features.map((f) => f.text) };
-	TIERS.forEach(({ key }) => {
-		PricingSection[key] = {
-			...pricing[key],
-			packageIncludes: features.filter((f) => f[key]).map((f) => f.text),
-		};
-	});
-	return { ...rest, PricingSection };
-}
-
-/* ------------------------------------------------------------------ */
-
-function PricingEditor({ pricing, set }) {
-	const features = pricing.features;
-	const setFeatures = (v) => set(["pricing", "features"], v);
-	const setFeature = (i, value) => setFeatures(features.map((f, idx) => (idx === i ? value : f)));
-	const move = (from, to) => {
-		const copy = [...features];
-		const [el] = copy.splice(from, 1);
-		copy.splice(to, 0, el);
-		setFeatures(copy);
-	};
-
-	return (
-		<div className="flex flex-col gap-5">
-			<Alert
-				type="info"
-				showIcon
-				message="Prices here are what customers pay"
-				description="When you save, each package's price, name and description are copied to this page's checkout service page automatically."
-			/>
-
-			<div>
-				<Label>Section heading</Label>
-				<Input value={pricing.title} placeholder="Choose a plan that suits your business" onChange={(e) => set(["pricing", "title"], e.target.value)} />
-			</div>
-
-			<div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-				{TIERS.map(({ key, label }) => (
-					<div key={key} className="flex flex-col gap-1 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-						<span className="text-xs font-semibold uppercase tracking-wide text-slate-400">{label}</span>
-						<Label>Name</Label>
-						<Input value={pricing[key].pkgName} placeholder="Basic" onChange={(e) => set(["pricing", key, "pkgName"], e.target.value)} />
-						<Label>Price</Label>
-						<Input prefix="£" value={pricing[key].pkgPrice} placeholder="99" onChange={(e) => set(["pricing", key, "pkgPrice"], e.target.value)} />
-						<Label hint="under the price">Description</Label>
-						<Input value={pricing[key].pkgTurnover} placeholder="Turnover < £25k" onChange={(e) => set(["pricing", key, "pkgTurnover"], e.target.value)} />
-						<Label hint="under the Buy button">Footer text</Label>
-						<Input value={pricing[key].footerText} placeholder="One-off fee" onChange={(e) => set(["pricing", key, "footerText"], e.target.value)} />
-					</div>
-				))}
-			</div>
-
-			<div>
-				<Label hint="tick what each package includes">Features</Label>
-				<div className="mt-1 overflow-x-auto rounded-xl border border-slate-200">
-					<table className="w-full text-sm">
-						<thead className="bg-slate-50 text-xs text-slate-500">
-							<tr>
-								<th className="px-3 py-2 text-left font-medium">Feature</th>
-								{TIERS.map(({ key }) => (
-									<th key={key} className="w-28 px-2 py-2 text-center font-medium">
-										{pricing[key].pkgName || key}
-									</th>
-								))}
-								<th className="w-28" />
-							</tr>
-						</thead>
-						<tbody>
-							{features.map((f, i) => (
-								<tr key={i} className="border-t border-slate-100">
-									<td className="px-3 py-1.5">
-										<Input variant="borderless" value={f.text} placeholder="Feature name" onChange={(e) => setFeature(i, { ...f, text: e.target.value })} />
-									</td>
-									{TIERS.map(({ key }) => (
-										<td key={key} className="text-center">
-											<Checkbox checked={f[key]} onChange={(e) => setFeature(i, { ...f, [key]: e.target.checked })} />
-										</td>
-									))}
-									<td className="pr-2">
-										<div className="flex justify-end gap-1">
-											<Button size="small" icon={<ArrowUpOutlined />} disabled={i === 0} onClick={() => move(i, i - 1)} />
-											<Button size="small" icon={<ArrowDownOutlined />} disabled={i === features.length - 1} onClick={() => move(i, i + 1)} />
-											<Button size="small" danger icon={<DeleteOutlined />} onClick={() => setFeatures(features.filter((_, j) => j !== i))} />
-										</div>
-									</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-				<Button className="mt-2" icon={<PlusOutlined />} onClick={() => setFeatures([...features, { text: "", first: false, second: false, third: false }])}>
-					Add feature
-				</Button>
-			</div>
-		</div>
-	);
+	return { ...rest, PricingSection: pricingToPayload(pricing) };
 }
 
 /* ------------------------------------------------------------------ */
@@ -273,7 +149,14 @@ export default function LandingPageEditor({ slug }) {
 			</EditorSection>
 
 			<EditorSection id="pricing" title="Pricing" description="Three packages with a Buy button each">
-				<PricingEditor pricing={pricing} set={set} />
+				<PricingTiersEditor
+					pricing={pricing}
+					set={set}
+					notice={{
+						message: "Prices here are what customers pay",
+						description: "When you save, each package's price, name and description are copied to this page's checkout service page automatically.",
+					}}
+				/>
 			</EditorSection>
 
 			<EditorSection id="how" title="How it works" description="Steps on the dark band. The icons are added automatically in order (up to 4).">
