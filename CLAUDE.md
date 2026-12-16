@@ -40,9 +40,9 @@ The file holds commented-out key sets for several Stripe accounts. Check which o
 The `@/*` import alias points to the repo root (see `jsconfig.json`).
 
 - `app/(user)/`: the public site. Its `layout.js` is a client component. It provides `QuoteFormContext`, `TawkContext` and `CartContext`, and it mounts `AnalyticsTracker`.
-- `app/(admin)/admin/`: the admin CMS. It uses an antd layout and theme, and `OrdersContext` holds the unread order count. `app/(admin)/login` is the login page.
+- `app/(admin)/admin/`: the admin CMS. It uses an antd layout and theme, and `OrdersContext` holds the unread order count. The sidebar, breadcrumb and header "New" menu come from the `NAV` and `NEW_ITEMS` config in `layout.js`; add new admin screens there (`match` lists the URL prefixes that highlight an item). `app/(admin)/login` is the login page.
 - `app/api/`: route handlers. They cover CMS CRUD, orders, Stripe and webhooks, and `chart/*` (stats for the dashboard and an external CRM).
-- `actions/`: server actions (`"use server"`) for auth, blog, contact and quote forms, landing pages, service pages and who-we-help pages.
+- `actions/`: server actions (`"use server"`) for auth, contact and quote forms, and the admin image upload (`blog.js`). Admin content is saved through the `api/admin/*` routes, not server actions. Server actions can be called by anyone, so check the admin token in any admin action.
 - `components/`: UI, grouped by feature. Some folder names contain spaces (`components/Landing Page`, `components/About Us`), so quote those paths in shell commands.
 - `lib/`:
   - `connectDB.js`: a cached Mongoose connection. Call `await connectDB()` before any query.
@@ -72,9 +72,14 @@ Most pages are `force-static`. They use `generateStaticParams`, which reads Mong
   - Service-page links.
   - `Page` slugs.
   - A hardcoded list of predefined who-we-help slugs. Each has its own component under `components/WhoWeHelp/<Name>/` and its metadata inline.
-- `LandingPage` (`lib/Model/LandingPage`) is served at `/services/[slug]`. Its `PricingSection.first/second/third` (the UI) map by position to `prices[0..2]` of the `landing-<slug>` service page (what Stripe charges). `lib/landingPricingSync.js` keeps the two in step: saving landing pricing updates the service prices in place, keeping their `_id`s. Saving the service page copies them back. Synced fields: price, package name, and description (`pkgTurnover` ↔ `priceContent`).
-- `Homepage`, `PricingPage` and `Blog` back `/`, `/pricing` and `/blog/[slug]`.
+- `LandingPage` (`lib/Model/LandingPage`) is served at `/services/[slug]`. Its `PricingSection.first/second/third` (the UI) map by position to `prices[0..2]` of the `landing-<slug>` service page (what Stripe charges). `lib/landingPricingSync.js` keeps the two in step: saving landing pricing updates the service prices in place, keeping their `_id`s. Saving the service page's packages copies them back. Synced fields: price, package name, and description (`pkgTurnover` ↔ `priceContent`).
+- `Blog` posts are written at `/admin/create-blog` and edited at `/admin/view-blogs/edit/<_id>` (`components/Admin/Blogs/BlogEditor.jsx`, TinyMCE). They save through `api/admin/blogs` and `api/admin/blogs/[id]`, which revalidate the post URL (old and new when the slug changes), `/blog` and the sitemap. There is no draft state: a post is public once created.
+- `UploadImage` in `actions/blog.js` is the upload action every admin image field uses, and it checks the admin token.
+- `Homepage`, `PricingPage` and `Blog` back `/`, `/pricing` and `/blog/[slug]`. The homepage editor (`/admin/homepage/update`, `api/admin/homepage`) shows only fields the homepage renders. The hero heading and image are hard-coded in `components/Home/Subpages/HomeTop.jsx`; the API saves section fields one by one, so stored fields it doesn't show are kept.
 - `LocationPage` (`lib/Model/LocationPage`) is served at `/location/[slug]` through `components/Location/LocationTemplate.jsx`. It is edited at `/admin/location-pages` through `api/location-pages`, which revalidates `/location/<slug>` and the sitemap. `app/sitemap.js` lists these pages from the DB. The original JSX pages were migrated with `scripts/location-pages/` (`extract.mjs` → `location-pages.seed.json` → `seed.mjs`).
+- Landing and who-we-help pages are each edited on one screen: `/admin/landing-page/edit?slug=` and `/admin/who-we-help/edit?slug=`. With no slug, the screen creates a new page. They save the whole document through `api/admin/landing-pages/[slug]` and `api/admin/who-we-help-pages/[slug]`. Who-we-help sections set to `null` are hidden. Landing sections must never be `null`, because the landing components crash on it. The old step-by-step pages under `/admin/create-page/*` and `/admin/landing-page/<section>` were removed; `next.config.mjs` redirects them to these editors.
+- Service pages are edited on one screen at `/admin/service-page/create?page=<link>` (no `page` creates one) through `api/admin/service-pages` and `api/admin/service-pages/[slug]` (GET, PUT, DELETE). The editor sends only the top-level fields that changed. The PUT normalises prices (they must be plain numbers for Stripe) and keeps price and add-on `_id`s. When packages are removed, it pulls them from other pages' `suggestedPackages`. For `landing-` links it copies the prices back to the landing page. DELETE refuses a `landing-` page whose landing page still exists. The ServicePage with no `link` holds the `/pricing` page's checkout prices, and the service list hides it. `/admin/pricing-page/edit` saves through `api/admin/pricing-page`, which updates `PricingPage` and those three prices in place in one transaction. The price `_id`s are hard-coded in `components/Home/Subpages/ChoosePackage/ChoosePackage.jsx`.
+- Shared admin editor building blocks live in `components/Admin/shared/`: `editor.jsx` (`useEditorDoc`, `EditorShell`, `EditorSection`), `fields.jsx`, `RichTextField.jsx`, `NewPageForm.jsx`, `PagesTable.jsx` and `PricingTiersEditor.jsx` (the three-package table used by landing pages and the pricing page).
 - The `api/location-pages` routes check the admin JWT themselves (`lib/verifyAdminRequest.js`). Do the same in new admin APIs.
 - `disabled: true` hides a page. Queries filter with `disabled: { $ne: true }`.
 - Images are uploaded to Vercel Blob. The blob host is allow-listed in `next.config.mjs` under `images.remotePatterns`.
@@ -116,7 +121,7 @@ Most pages are `force-static`. They use `generateStaticParams`, which reads Mong
 ## Auth caveats
 
 - Admin login (`actions/auth.js`) looks up a `User` by email and password in plain text. It then signs an HS256 JWT that lasts 7 days and stores it in the `token` cookie.
-- The middleware only protects `/admin/*` pages. API routes outside `/api/chart` are not covered by its matcher. That includes the CMS update and order routes. Keep this in mind when you add or change admin APIs.
+- The middleware only protects `/admin/*` pages. API routes outside `/api/chart` are not covered by its matcher. The `api/admin/*`, `api/location-pages` and `api/orders/*` routes check the token themselves with `lib/verifyAdminRequest.js`; do the same in any new admin API.
 - `/api/chart/*` gets CORS headers, but there is no auth check.
 
 ## Conventions

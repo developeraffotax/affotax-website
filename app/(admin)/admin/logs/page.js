@@ -6,12 +6,13 @@ import { connectDB } from "@/lib/connectDB";
 import Log from "@/lib/Model/Log";
  
 import dynamicCmp from "next/dynamic";
+import AdminSkeleton from "@/components/Admin/shared/AdminSkeleton";
 
 const Logs = dynamicCmp(
   () => {
     return import("@/components/Admin/Logs/Logs");
   },
-  { ssr: false }
+  { ssr: false, loading: () => <AdminSkeleton variant="list" /> }
 );
 
 export const dynamic = "force-dynamic";

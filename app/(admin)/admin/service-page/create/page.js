@@ -1,19 +1,12 @@
 import dynamic from "next/dynamic";
+import AdminSkeleton from "@/components/Admin/shared/AdminSkeleton";
 
-const CreatePage = dynamic(
-	() => {
-		return import("@/components/Admin/ServicePages/CreatePage");
-	},
-	{ ssr: false }
-);
+const ServicePageEditor = dynamic(() => import("@/components/Admin/ServicePages/ServicePageEditor"), { ssr: false, loading: () => <AdminSkeleton variant="editor" /> });
 
+// ?page=<link> edits that page; no ?page creates a new one
 export default function Create({ searchParams }) {
-	console.log(
-		">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>" +
-			searchParams.page
-	);
-
-	return <CreatePage pageSlug={searchParams.page || null} />;
+	const slug = searchParams.page || null;
+	return <ServicePageEditor key={slug || "new"} slug={slug} />;
 }
 
 

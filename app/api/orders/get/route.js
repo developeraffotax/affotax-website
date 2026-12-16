@@ -1,10 +1,13 @@
 // app/api/checkout/session/route.js
 import { connectDB } from "@/lib/connectDB";
 import Order from "@/lib/Model/Order";
+import { isAdminRequest, unauthorizedResponse } from "@/lib/verifyAdminRequest";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req) {
+	if (!(await isAdminRequest())) return unauthorizedResponse();
+
     try {
         const db = await connectDB();
 

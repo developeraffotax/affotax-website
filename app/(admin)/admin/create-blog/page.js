@@ -1,16 +1,8 @@
-'use client'
-
-
-// import CreateBlog from "@/components/Admin/Blogs/CreateBlog";
 import dynamic from "next/dynamic";
+import AdminSkeleton from "@/components/Admin/shared/AdminSkeleton";
 
-const CreateBlog = dynamic(
-  () => {
-    return import("@/components/Admin/Blogs/CreateBlog");
-  },
-  { ssr: false }
-);
+const BlogEditor = dynamic(() => import("@/components/Admin/Blogs/BlogEditor"), { ssr: false, loading: () => <AdminSkeleton variant="editor" /> });
 
 export default function CreateBlogPage() {
-	return <CreateBlog />;
+	return <BlogEditor />;
 }

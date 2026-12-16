@@ -25,6 +25,33 @@
 	min-height: 200px;
 }
 
+/* Admin rich text fields: Quill's container is height: 100%, which adds the toolbar's height on
+   top of the parent and overflows it. Stack toolbar + text area and let the text area scroll. */
+.admin-rich .quill {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
+.admin-rich .ql-toolbar.ql-snow {
+	flex-wrap: wrap;
+	border-radius: 8px 8px 0 0;
+}
+.admin-rich .ql-container.ql-snow {
+	height: auto;
+	border-radius: 0 0 8px 8px;
+}
+.admin-rich .ql-editor {
+	min-height: 160px;
+	max-height: 480px;
+	overflow-y: auto;
+	overflow-wrap: anywhere;
+}
+.admin-rich .ql-editor img,
+.admin-rich .ql-editor iframe {
+	max-width: 100%;
+	height: auto;
+}
+
 .scrollbar-subtle::-webkit-scrollbar {
   width: 6px; /* very thin */
 }
