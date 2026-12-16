@@ -4,6 +4,7 @@ import "../../globals.css";
 
 import React, {
 	createContext,
+	Suspense,
 	useEffect,
 	useState,
 	useTransition,
@@ -15,21 +16,22 @@ import {
 	DollarOutlined,
 	EditOutlined,
 	EnvironmentOutlined,
+	ExportOutlined,
 	HistoryOutlined,
 	HomeOutlined,
 	LayoutOutlined,
 	LogoutOutlined,
+	PlusOutlined,
 	ReadOutlined,
 	SnippetsOutlined,
 	TeamOutlined,
 } from "@ant-design/icons";
-import { Badge, Breadcrumb, ConfigProvider, Layout, Menu } from "antd";
+import { Badge, Breadcrumb, ConfigProvider, Dropdown, Layout, Menu } from "antd";
 import Link from "next/link";
 const { Header, Content, Footer, Sider } = Layout;
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { LogoutForm } from "@/actions/auth";
 import { RiMenuUnfold2Line, RiMenuUnfoldLine } from "react-icons/ri";
-import { v4 as uuidv4 } from "uuid";
 import axios from "axios";
 import GlobalLoader from "@/components/Admin/GlobalLoader";
 
@@ -113,25 +115,107 @@ const AffotaxLogo = () => (
 	</svg>
 );
 
+/* ------------------------------------------------------------------ */
+/* Navigation                                                          */
+/* ------------------------------------------------------------------ */
+// Each item links to one screen. `match` lists the URL prefixes that belong to it (its list,
+// editors, old routes), which drives the highlighted item and the breadcrumb.
+const NAV = [
+	{
+		group: "Overview",
+		items: [
+			{ key: "/admin/dashboard", label: "Dashboard", icon: <BarChartOutlined /> },
+			{ key: "/admin/orders", label: "Orders", icon: <HistoryOutlined />, badge: "orders" },
+		],
+	},
+	{
+		group: "Website",
+		items: [
+			{ key: "/admin/homepage/update", label: "Homepage", icon: <HomeOutlined />, match: ["/admin/homepage"] },
+			{ key: "/admin/pricing-page/edit", label: "Pricing Page", icon: <DollarOutlined />, match: ["/admin/pricing-page"] },
+			{ key: "/admin/service-page/view", label: "Service Pages", icon: <AppstoreOutlined />, match: ["/admin/service-page"], exclude: ["page=customised-package"] },
+			{ key: "/admin/landing-page/view", label: "Landing Pages", icon: <LayoutOutlined />, match: ["/admin/landing-page"] },
+			{ key: "/admin/view-pages", label: "Who We Help", icon: <TeamOutlined />, match: ["/admin/view-pages", "/admin/who-we-help"] },
+			{ key: "/admin/location-pages/view", label: "Location Pages", icon: <EnvironmentOutlined />, match: ["/admin/location-pages"] },
+			{ key: "/admin/service-page/create?page=customised-package", label: "Custom Package", icon: <EditOutlined />, matchQuery: "page=customised-package" },
+		],
+	},
+	{
+		group: "Content",
+		items: [{ key: "/admin/view-blogs", label: "Blog", icon: <ReadOutlined />, match: ["/admin/view-blogs", "/admin/create-blog"] }],
+	},
+	{
+		group: "System",
+		items: [{ key: "/admin/logs", label: "Payment Logs", icon: <SnippetsOutlined /> }],
+	},
+];
+
+const NEW_ITEMS = [
+	{ key: "/admin/service-page/create", label: "Service page" },
+	{ key: "/admin/landing-page/edit", label: "Landing page" },
+	{ key: "/admin/who-we-help/edit", label: "Who-we-help page" },
+	{ key: "/admin/location-pages/create", label: "Location page" },
+	{ key: "/admin/create-blog", label: "Blog post" },
+];
+
+const ALL_ITEMS = NAV.flatMap((g) => g.items);
+
+// the nav item for the current URL (longest matching prefix wins)
+function findActive(pathname, query) {
+	let best = null;
+	let bestLen = -1;
+	for (const item of ALL_ITEMS) {
+		if (item.matchQuery) {
+			if (query.includes(item.matchQuery)) return item;
+			continue;
+		}
+		if (item.exclude?.some((q) => query.includes(q))) continue;
+		for (const prefix of item.match || [item.key.split("?")[0]]) {
+			if ((pathname === prefix || pathname.startsWith(prefix + "/")) && prefix.length > bestLen) {
+				best = item;
+				bestLen = prefix.length;
+			}
+		}
+	}
+	return best;
+}
+
+// breadcrumb label for the screen within a section
+function screenLabel(pathname, query, active) {
+	// singleton screens (homepage, pricing page) are the nav item itself
+	if (!active || active.key.split("?")[0] === pathname) return null;
+	const slug = new URLSearchParams(query).get("slug") || new URLSearchParams(query).get("page");
+	if (/\/(edit|create)(\/|$)|\/create-blog|\/orders\/[^/]+$/.test(pathname)) {
+		if (pathname.startsWith("/admin/orders/")) return "Order details";
+		if (slug && slug !== "customised-package") return `Edit: ${slug}`;
+		if (/\/edit\/[^/]+$/.test(pathname)) return "Edit";
+		if (/create|\/edit$/.test(pathname) && !slug) return "New";
+	}
+	return null;
+}
+
+// useSearchParams needs a Suspense boundary, or `next build` refuses the static admin routes
 export default function RootLayout({ children }) {
+	return (
+		<Suspense fallback={null}>
+			<AdminShell>{children}</AdminShell>
+		</Suspense>
+	);
+}
+
+function AdminShell({ children }) {
 	const [isSider, setIsSider] = useState(true);
 
 	const router = useRouter();
 	const pathname = usePathname();
-
-	const [defaultSelectedKeys, setDefaultSelectedKeys] = useState([
-		"dashboard-view",
-	]);
-	const [defaultOpenKeys, setDefaultOpenKeys] = useState(["dashboard-view"]);
+	const searchParams = useSearchParams();
+	const query = searchParams?.toString() || "";
 
 	const [unread_count, set_unread_count] = useState(0);
 
 	const getUnreadOrdersCount = async () => {
 		try {
-			const { data, status } = await axios.get(
-				"/api/orders/get-unread-count",
-			);
-			console.log(data);
+			const { data, status } = await axios.get("/api/orders/get-unread-count");
 			if (status === 200) {
 				set_unread_count(data.unread_orders_count);
 			}
@@ -142,282 +226,34 @@ export default function RootLayout({ children }) {
 
 	const [isPending, startTransition] = useTransition();
 
-	const [loading, setLoading] = useState(false);
-
 	useEffect(() => {
 		getUnreadOrdersCount();
 	}, []);
 
-	const OrdersLabel = ({ count }) => {
-		return (
-			<Badge count={count} color={BRAND} offset={[8, 2]}>
-				<span className="inline-block pr-2">Orders</span>
-			</Badge>
-		);
-	};
+	const go = (href) => startTransition(() => router.push(href));
 
-	const items2 = [
-		{
-			key: `dashboard-view`,
+	const active = findActive(pathname, query);
+	const activeGroup = NAV.find((g) => g.items.includes(active));
+	const screen = screenLabel(pathname, query, active);
 
-			icon: <BarChartOutlined />,
-			label: `Dashboard`,
-
-			onClick: () => {
-				setDefaultSelectedKeys(["dashboard-view"]);
-				setDefaultOpenKeys(["dashboard-view"]);
-
-				startTransition(() => router.push("/admin/dashboard"));
-			},
-		},
-
-		{
-			key: `orders-view`,
-
-			icon: <HistoryOutlined />,
-			label: <OrdersLabel count={unread_count} />,
-
-			onClick: () => {
-				setDefaultSelectedKeys(["orders-view"]);
-				setDefaultOpenKeys(["orders-view"]);
-
-				startTransition(() => router.push("/admin/orders"));
-			},
-		},
-
-		{
-			type: "divider",
-		},
-
-		{
-			key: `homepage-update`,
-
-			icon: <HomeOutlined />,
-			label: `HomePage`,
-
-			onClick: () => {
-				setDefaultSelectedKeys(["homepage-update"]);
-				setDefaultOpenKeys(["homepage-update"]);
-
-				startTransition(() => router.push("/admin/homepage/update"));
-			},
-		},
-
-		{
-			key: `pricing-page-edit`,
-
-			icon: <DollarOutlined />,
-			label: `Pricing Page`,
-
-			onClick: () => {
-				setDefaultSelectedKeys(["pricing-page-edit"]);
-				setDefaultOpenKeys(["pricing-page-edit"]);
-
-				startTransition(() => router.push("/admin/pricing-page/edit"));
-			},
-		},
-
-		{
-			key: `service-page`,
-
-			icon: <AppstoreOutlined />,
-			label: `Service Page`,
-			children: [
-				{
-					key: "service-section-create",
-					label: "Create Page",
-					onClick: () => {
-						setDefaultSelectedKeys(["service-section-create"]);
-						setDefaultOpenKeys(["service-page"]);
-
-						startTransition(() =>
-							router.push("/admin/service-page/create"),
-						);
-					},
-				},
-
-				{
-					key: "service-section-view",
-					label: "View Pages",
-					onClick: () => {
-						setDefaultSelectedKeys(["service-section-view"]);
-						setDefaultOpenKeys(["service-page"]);
-
-						startTransition(() =>
-							router.push("/admin/service-page/view"),
-						);
-					},
-				},
-			],
-		},
-
-		{
-			type: "divider",
-		},
-
-
-		{
-			key: `landing_page`,
-
-			icon: <LayoutOutlined />,
-			label: `Landing Pages`,
-			children: [
-				{
-					key: "landing_create",
-					label: "Create Page",
-					onClick: () => {
-						setDefaultSelectedKeys(["landing_create"]);
-						setDefaultOpenKeys(["landing_page"]);
-
-						startTransition(() => router.push("/admin/landing-page/edit"));
-					},
-				},
-
-				{
-					key: "landing_view",
-					label: "View Pages",
-					onClick: () => {
-						setDefaultSelectedKeys(["landing_view"]);
-						setDefaultOpenKeys(["landing_page"]);
-
-						startTransition(() => router.push("/admin/landing-page/view"));
-					},
-				},
-			],
-		},
-
-		{
-			key: `page`,
-
-			icon: <TeamOutlined />,
-			label: `Who we help`,
-			children: [
-				{
-					key: "who_we_help_create",
-					label: "Create Page",
-					onClick: () => {
-						setDefaultSelectedKeys(["who_we_help_create"]);
-						setDefaultOpenKeys(["page"]);
-
-						startTransition(() => router.push("/admin/who-we-help/edit"));
-					},
-				},
-
-				{
-					key: "who_we_help_view",
-					label: "View Pages",
-					onClick: () => {
-						setDefaultSelectedKeys(["who_we_help_view"]);
-						setDefaultOpenKeys(["page"]);
-
-						startTransition(() => router.push("/admin/view-pages"));
-					},
-				},
-			],
-		},
-
-		{
-			key: `location_pages`,
-
-			icon: <EnvironmentOutlined />,
-			label: `Location Pages`,
-			children: [
-				{
-					key: "location_pages_create",
-					label: "Create Page",
-					onClick: () => {
-						setDefaultSelectedKeys(["location_pages_create"]);
-						setDefaultOpenKeys(["location_pages"]);
-
-						startTransition(() =>
-							router.push("/admin/location-pages/create"),
-						);
-					},
-				},
-
-				{
-					key: "location_pages_view",
-					label: "View Pages",
-					onClick: () => {
-						setDefaultSelectedKeys(["location_pages_view"]);
-						setDefaultOpenKeys(["location_pages"]);
-
-						startTransition(() =>
-							router.push("/admin/location-pages/view"),
-						);
-					},
-				},
-			],
-		},
-
-		{
-			key: `blog`,
-
-			icon: <ReadOutlined />,
-			label: `Blogs`,
-
-			children: [
-				{
-					key: "blog1",
-					label: "Create a new Blog",
-					onClick: () => {
-						setDefaultSelectedKeys(["blog1"]);
-						setDefaultOpenKeys(["blog"]);
-						startTransition(() =>
-							router.push("/admin/create-blog"),
-						);
-					},
-				},
-
-				{
-					key: "blog2",
-					label: "View Blogs",
-					onClick: () => {
-						setDefaultSelectedKeys(["blog2"]);
-						setDefaultOpenKeys(["blog"]);
-
-						startTransition(() => router.push("/admin/view-blogs"));
-					},
-				},
-			],
-		},
-
-		{
-			type: "divider",
-		},
-
-		{
-			key: `logs-view`,
-
-			icon: <SnippetsOutlined />,
-			label: `Logs`,
-
-			onClick: () => {
-				setDefaultSelectedKeys(["logs-view"]);
-				setDefaultOpenKeys(["logs-view"]);
-
-				startTransition(() => router.push("/admin/logs"));
-			},
-		},
-
-		{
-			key: `customised-package`,
-
-			icon: <EditOutlined />,
-			label: `Custom Package`,
-
-			onClick: () => {
-				setDefaultSelectedKeys(["customised-package"]);
-				setDefaultOpenKeys(["customised-package"]);
-
-				startTransition(() =>
-					router.push(
-						"/admin/service-page/create?page=customised-package",
-					),
-				);
-			},
-		},
-	];
+	const menuItems = NAV.map((g) => ({
+		type: "group",
+		key: g.group,
+		label: isSider ? <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{g.group}</span> : null,
+		children: g.items.map((item) => ({
+			key: item.key,
+			icon: item.icon,
+			label:
+				item.badge === "orders" ? (
+					<Badge count={unread_count} color={BRAND} offset={[12, 0]} size="small">
+						<span className="pr-1">{item.label}</span>
+					</Badge>
+				) : (
+					item.label
+				),
+			onClick: () => go(item.key),
+		})),
+	}));
 
 	return (
 		<ConfigProvider theme={antdTheme}>
@@ -448,44 +284,65 @@ export default function RootLayout({ children }) {
 							{isSider && <RiMenuUnfold2Line />}
 						</button>
 
-						<Link href="/" className="flex items-center">
+						<Link href="/admin/dashboard" className="flex items-center">
 							<AffotaxLogo />
 						</Link>
 
 						<span className="hidden h-6 w-px bg-white/15 md:block" />
 
 						<h2 className="m-0 hidden font-poppins text-sm font-medium tracking-wide text-slate-300 md:block">
-							Welcome to Admin Panel | Affotax
+							Admin Panel
 						</h2>
 					</div>
 
-					<form action={LogoutForm}>
-						<button
-							type="submit"
-							className="m-0 flex h-10 items-center justify-center gap-2 rounded-lg bg-[#ff7f45] px-4 font-poppins text-sm font-medium text-white transition hover:bg-[#f26a2b] active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+					<div className="flex items-center gap-2">
+						<Dropdown
+							trigger={["click"]}
+							menu={{ items: NEW_ITEMS.map((i) => ({ key: i.key, label: i.label })), onClick: ({ key }) => go(key) }}
 						>
-							<LogoutOutlined />
-							Logout
-						</button>
-					</form>
+							<button
+								type="button"
+								className="m-0 flex h-10 items-center justify-center gap-2 rounded-lg border border-white/15 px-3 font-poppins text-sm font-medium text-slate-200 transition hover:bg-white/10 hover:text-white"
+							>
+								<PlusOutlined />
+								New
+							</button>
+						</Dropdown>
+
+						<Link
+							href="/"
+							target="_blank"
+							className="hidden h-10 items-center gap-2 rounded-lg px-3 font-poppins text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white md:flex"
+						>
+							<ExportOutlined />
+							View site
+						</Link>
+
+						<form action={LogoutForm}>
+							<button
+								type="submit"
+								className="m-0 flex h-10 items-center justify-center gap-2 rounded-lg bg-[#ff7f45] px-4 font-poppins text-sm font-medium text-white transition hover:bg-[#f26a2b] active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+							>
+								<LogoutOutlined />
+								Logout
+							</button>
+						</form>
+					</div>
 				</Header>
 
 				{/* ----------------------------- Body ----------------------------- */}
 				<Content className="px-4 md:px-10">
-					<Breadcrumb className="!my-5 text-sm">
-						<Breadcrumb.Item>Home</Breadcrumb.Item>
-						{pathname
-							.split("/")
-							.slice(1)
-							.map((el, index) => {
-								return (
-									<Breadcrumb.Item key={uuidv4()}>
-										{el.charAt(0).toUpperCase() +
-											el.slice(1)}
-									</Breadcrumb.Item>
-								);
-							})}
-					</Breadcrumb>
+					<Breadcrumb
+						className="!my-5 text-sm"
+						items={[
+							{ title: <Link href="/admin/dashboard">Admin</Link> },
+							...(activeGroup ? [{ title: activeGroup.group }] : []),
+							...(active
+								? [{ title: screen ? <Link href={active.key}>{active.label}</Link> : active.label }]
+								: []),
+							...(screen ? [{ title: screen }] : []),
+						]}
+					/>
 
 					<Layout className="w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(27,39,66,0.04),0_12px_32px_-16px_rgba(27,39,66,0.16)]">
 						<Sider
@@ -501,15 +358,14 @@ export default function RootLayout({ children }) {
 							<Menu
 								mode="inline"
 								theme="light"
-								defaultSelectedKeys={defaultSelectedKeys}
-								defaultOpenKeys={defaultOpenKeys}
+								selectedKeys={active ? [active.key] : []}
 								style={{
 									height: "100%",
 									borderInlineEnd: 0,
 									padding: "12px 8px",
 									background: "transparent",
 								}}
-								items={items2}
+								items={menuItems}
 							/>
 						</Sider>
 						<Content
@@ -518,11 +374,7 @@ export default function RootLayout({ children }) {
 								minHeight: 480,
 							}}
 						>
-							<OrdersContext.Provider
-								value={{ unread_count, set_unread_count }}
-							>
-								{children}
-							</OrdersContext.Provider>
+							<OrdersContext.Provider value={{ unread_count, set_unread_count }}>{children}</OrdersContext.Provider>
 						</Content>
 					</Layout>
 				</Content>

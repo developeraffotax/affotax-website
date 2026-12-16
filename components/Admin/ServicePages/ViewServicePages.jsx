@@ -220,7 +220,10 @@ export default function ViewServicePages() {
 
     return (
        <>
-        <Input className=" mb-6 "  style={{ width: '30%', }} prefix={<FcSearch className="text-lg " />}  placeholder="Enter the Page Title OR URL"   onChange={onChange}   allowClear />
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+			<Input className="!w-full sm:!w-80" prefix={<FcSearch className="text-lg " />} placeholder="Search by title or URL" onChange={onChange} allowClear />
+			<Link href="/admin/service-page/create" className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#ff7f45] px-4 text-sm font-medium !text-white transition hover:bg-[#f26a2b]">+ New service page</Link>
+		</div>
         <Table columns={columns}   dataSource={filteredData} size='large' showHeader pa loading={isLoading && <Spin indicator={<LoadingOutlined spin />} size="large" />}  />
         </>
     )
