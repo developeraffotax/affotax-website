@@ -2,6 +2,7 @@
 import { connectDB } from "@/lib/connectDB";
 import ServicePage from "@/lib/Model/ServicePage/ServicePage";
 import { revalidatePath } from "next/cache";
+import { syncLandingFromServicePage } from "@/lib/landingPricingSync";
 
 
 
@@ -77,6 +78,13 @@ export async function POST(request, {params}) {
 		if(servicePage.pageType === "service") {
 			revalidatePath(`/${params.slug}`);
 
+		}
+
+		// "landing-<slug>" pages price a landing page: copy the prices back to its pricing UI
+		const link = servicePage.link?.trim().toLowerCase() || params.slug;
+		if (link.startsWith("landing-") && Array.isArray(servicePage.prices)) {
+			const sync = await syncLandingFromServicePage(link, servicePage.prices);
+			if (sync) revalidatePath(`/services/${sync.slug}`);
 		}
 
 		return new Response(JSON.stringify(page), {

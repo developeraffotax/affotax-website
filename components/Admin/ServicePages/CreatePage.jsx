@@ -691,6 +691,16 @@ export default function CreatePage({ pageSlug }) {
 						Pricing Section{" "}
 					</Divider>
 
+					{startsWithLanding((url || "").split("/")[3]?.trim()) && (
+						<Alert
+							className="mb-4"
+							type="info"
+							showIcon
+							message="These prices belong to a landing page"
+							description={`Edit prices from the landing page's Pricing Section; they are copied here automatically. The first three prices here match its three packages in order, and any price, title or description you change here is copied back to /services/${(url || "").split("/")[3]?.trim().replace(/^landing-/i, "")}.`}
+						/>
+					)}
+
 					<div className="w-full gap-8 flex justify-center items-center ">
 						<div className="w-[70%]">
 							<label>Price-Title</label>

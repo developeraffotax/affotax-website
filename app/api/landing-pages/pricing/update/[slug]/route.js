@@ -1,98 +1,57 @@
-import { connectDB } from "@/lib/connectDB";
-import LandingPage from "@/lib/Model/LandingPage/LandingPage";
-import PricingPage from "@/lib/Model/PricingPage/PricingPage";
-import ServicePage from "@/lib/Model/ServicePage/ServicePage";
 import mongoose from "mongoose";
 import { revalidatePath } from "next/cache";
+import { connectDB } from "@/lib/connectDB";
+import LandingPage from "@/lib/Model/LandingPage/LandingPage";
+import { isAdminRequest, unauthorizedResponse } from "@/lib/verifyAdminRequest";
+import { TIERS, normalisePrice, syncServicePageFromLanding, validateTierPrices } from "@/lib/landingPricingSync";
 
-
-
-export async function POST(request, {params}) {
-
+// POST /api/landing-pages/pricing/update/:slug
+// Saves the landing page pricing UI and copies each package's price to the matching
+// "landing-<slug>" service page, which is what checkout/Stripe charges. Both writes share a transaction.
+export async function POST(request, { params }) {
+	if (!(await isAdminRequest())) return unauthorizedResponse();
 
 	const { slug } = params;
 
-
 	try {
-
 		const pricingSection = await request.json();
+		delete pricingSection.slug; // not part of the schema
 
-		const db = await connectDB();
+		const errors = validateTierPrices(pricingSection);
+		if (errors.length) {
+			return Response.json({ message: `Prices must be numbers, e.g. 99 or 149.50. ${errors.join("; ")}` }, { status: 400 });
+		}
+		TIERS.forEach((tier) => {
+			pricingSection[tier].pkgPrice = normalisePrice(pricingSection[tier].pkgPrice);
+		});
 
+		await connectDB();
 
-		// const prices = [
-		// 	{
-		// 		_id: '66e3edbe001f439adee69a87',
-		// 		priceTitle: pricingSection.first.pkgName,
-		// 		priceContent: pricingSection.first.pkgTurnover,
-		// 		price: pricingSection.first.pkgPrice,
-		// 		packageIncludes: pricingSection.first.packageIncludes
-		// 	},
-
-		// 	{
-		// 		_id: '66e3edbe001f439adee69a88',
-		// 		priceTitle: pricingSection.second.pkgName,
-		// 		priceContent: pricingSection.second.pkgTurnover,
-		// 		price: pricingSection.second.pkgPrice,
-		// 		packageIncludes: pricingSection.second.packageIncludes
-		// 	},
-
-		// 	{
-		// 		_id: '66e3edbe001f439adee69a89',
-		// 		priceTitle: pricingSection.third.pkgName,
-		// 		priceContent: pricingSection.third.pkgTurnover,
-		// 		price: pricingSection.third.pkgPrice,
-		// 		packageIncludes: pricingSection.third.packageIncludes
-		// 	},
-
-		// ]
-
-		// 	const updateRes = await ServicePage.updateOne({_id: '66e3edd95958a272b4d359c4'}, {
-		// 		$set: {
-		// 			 prices: prices
-
-		// 		}
-		// 	}) 
-
-		// 	console.log(updateRes)
-
-        
-
-		const res = await LandingPage.updateOne({slug: slug}, {
-            $set: {
-                PricingSection: pricingSection
-            }
-        })
-		
-
-
-		if(!res.acknowledged || (res.modifiedCount === 0)) {
-			return new Response(JSON.stringify({message: "Page Not Found"}), {
-				status: 404,
-				headers: { "Content-Type": "application/json" },
+		const session = await mongoose.startSession();
+		let sync;
+		let found = true;
+		try {
+			await session.withTransaction(async () => {
+				const res = await LandingPage.updateOne({ slug }, { $set: { PricingSection: pricingSection } }, { session });
+				if (res.matchedCount === 0) {
+					found = false;
+					return;
+				}
+				sync = await syncServicePageFromLanding(slug, pricingSection, session);
 			});
+		} finally {
+			await session.endSession();
 		}
 
-
-
-
-
+		if (!found) return Response.json({ message: "Page Not Found" }, { status: 404 });
 
 		revalidatePath(`/services/${slug}`);
-		// revalidatePath('/pricing');
 
-		return new Response(JSON.stringify(res), {
-			status: 201,
-			headers: { "Content-Type": "application/json" },
-		});
+		return Response.json({ success: true, sync }, { status: 201 });
 	} catch (error) {
-        console.log(error)
-        return new Response(JSON.stringify({message: 'Failed to update pricing Page'}), {
-			status: 500,
-			headers: { "Content-Type": "application/json" },
-		});
-
-    } 
+		console.log(error);
+		return Response.json({ message: "Failed to update pricing Page" }, { status: 500 });
+	}
 }
 
 

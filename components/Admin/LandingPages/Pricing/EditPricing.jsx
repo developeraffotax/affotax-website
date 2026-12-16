@@ -742,7 +742,12 @@ export default function EditPricingComponent() {
 
             console.log(res)
 
-            message.success('Pricing Page has been updated successfully!😎')
+            const sync = res.data?.sync;
+            if (sync?.synced) {
+                message.success(`Pricing updated! Checkout prices synced to "${sync.link}"${sync.changes?.length ? `: ${sync.changes.join(', ')}` : ' (no price changes)'}`, 6)
+            } else {
+                message.warning(`Pricing updated, but checkout prices were NOT synced: ${sync?.reason || 'unknown reason'}`, 8)
+            }
 
         } catch (error) {
                 console.log(error)

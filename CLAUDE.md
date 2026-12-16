@@ -72,7 +72,7 @@ Most pages are `force-static`. They use `generateStaticParams`, which reads Mong
   - Service-page links.
   - `Page` slugs.
   - A hardcoded list of predefined who-we-help slugs. Each has its own component under `components/WhoWeHelp/<Name>/` and its metadata inline.
-- `LandingPage` (`lib/Model/LandingPage`) is served at `/services/[slug]`.
+- `LandingPage` (`lib/Model/LandingPage`) is served at `/services/[slug]`. Its `PricingSection.first/second/third` (the UI) map by position to `prices[0..2]` of the `landing-<slug>` service page (what Stripe charges). `lib/landingPricingSync.js` keeps the two in step: saving landing pricing updates the service prices in place, keeping their `_id`s. Saving the service page copies them back. Synced fields: price, package name, and description (`pkgTurnover` ↔ `priceContent`).
 - `Homepage`, `PricingPage` and `Blog` back `/`, `/pricing` and `/blog/[slug]`.
 - `LocationPage` (`lib/Model/LocationPage`) is served at `/location/[slug]` through `components/Location/LocationTemplate.jsx`. It is edited at `/admin/location-pages` through `api/location-pages`, which revalidates `/location/<slug>` and the sitemap. `app/sitemap.js` lists these pages from the DB. The original JSX pages were migrated with `scripts/location-pages/` (`extract.mjs` → `location-pages.seed.json` → `seed.mjs`).
 - The `api/location-pages` routes check the admin JWT themselves (`lib/verifyAdminRequest.js`). Do the same in new admin APIs.
