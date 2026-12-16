@@ -8,7 +8,7 @@ import { Alert, Button, Divider, Input, Radio, Select, Spin, Switch, message } f
 import TextArea from "antd/es/input/TextArea";
 import { EyeOutlined, SaveOutlined } from "@ant-design/icons";
 import { CustomEditor } from "@/lib/Editor";
-import { HtmlInput, ImageField, KeywordsInput, Label, ListEditor } from "./fields";
+import { HtmlInput, ImageField, KeywordsInput, Label, ListEditor } from "@/components/Admin/shared/fields";
 
 const emptyImage = () => ({ url: "", alt: "", width: 0, height: 0 });
 const emptyItem = () => ({ title: "", content: "", icon: emptyImage() });

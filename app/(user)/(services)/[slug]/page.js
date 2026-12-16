@@ -21,7 +21,7 @@ import { connectDB } from "@/lib/connectDB";
 import ServicePage from "@/lib/Model/ServicePage/ServicePage";
 import Page from "@/lib/Model/Page/Page";
 import Template from "@/components/WhoWeHelp/Template";
-import { noIndexSlugs } from "@/data/constants";
+import { noIndexSlugs, predefinedWhoWeHelpSlugs } from "@/data/constants";
 
 export const dynamic = "force-static";
  
@@ -39,20 +39,7 @@ export async function generateStaticParams() {
   console.log("SERVICES", services)
   const pages = await Page.find({disabled: { $ne: true },}).select("slug");
 
-  const predefined = [
-    "sole-traders",
-    "limited-companies",
-    "partnerships",
-    "limited-liability-partnerships",
-    "contractor-accountants",
-    "small-business-accountants",
-    "xero-accountants",
-    "ecommerce-accountants",
-    "property-accountants",
-    "freelance-accountants",
-    "accountants-near-me",
-    "cheap-accountants",
-  ];
+  const predefined = predefinedWhoWeHelpSlugs;
 
   const dynamicSlugs = [
     ...services.map((s) => s.link),

@@ -43,7 +43,7 @@ function readImageSize(file) {
 	});
 }
 
-export function ImageField({ label, image = {}, onChange, previewClass = "h-20" }) {
+export function ImageField({ label, image = {}, onChange, previewClass = "h-20", showAlt = true }) {
 	const [uploading, setUploading] = useState(false);
 
 	const customRequest = async ({ file, onSuccess, onError }) => {
@@ -90,17 +90,24 @@ export function ImageField({ label, image = {}, onChange, previewClass = "h-20" 
 						value={image.url}
 						onChange={(e) => onChange({ ...image, url: e.target.value, width: 0, height: 0 })}
 					/>
-					<Input
-						size="small"
-						placeholder="Alt text"
-						value={image.alt}
-						onChange={(e) => onChange({ ...image, alt: e.target.value })}
-					/>
+					{showAlt && (
+						<Input
+							size="small"
+							placeholder="Alt text"
+							value={image.alt}
+							onChange={(e) => onChange({ ...image, alt: e.target.value })}
+						/>
+					)}
 				</div>
 			</div>
 		</div>
 	);
 }
+
+// For models that store an image as a plain URL string (landing and who-we-help pages)
+export const UrlImageField = ({ label, value, onChange, previewClass }) => (
+	<ImageField label={label} image={{ url: value || "" }} onChange={(img) => onChange(img.url)} previewClass={previewClass} showAlt={false} />
+);
 
 /* ---------------------------- list helpers ---------------------------- */
 

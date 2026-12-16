@@ -256,139 +256,35 @@ export default function RootLayout({ children }) {
 		},
 
 
-				{
+		{
 			key: `landing_page`,
 
 			icon: <LayoutOutlined />,
 			label: `Landing Pages`,
 			children: [
 				{
-					key: "landing_section",
-					label: "Create new",
-					children: [
-						{
-							key: "landing_section0",
-							label: " Create Page",
-							onClick: () => {
-								setDefaultSelectedKeys(["landing_section0"]);
-								setDefaultOpenKeys([
-									"landing_page",
-									"landing_section",
-								]);
+					key: "landing_create",
+					label: "Create Page",
+					onClick: () => {
+						setDefaultSelectedKeys(["landing_create"]);
+						setDefaultOpenKeys(["landing_page"]);
 
-								startTransition(() =>
-									router.push("/admin/landing-page/create"),
-								);
-							},
-						},
-
-						{
-							key: "landing_section1",
-							label: " Hero Section",
-							onClick: () => {
-								setDefaultSelectedKeys(["landing_section1"]);
-								setDefaultOpenKeys([
-									"landing_page",
-									"landing_section",
-								]);
-
-								startTransition(() =>
-									router.push(
-										"/admin/landing-page/hero-section",
-									),
-								);
-							},
-						},
-
-						{
-							key: "landing_section12",
-							label: " Pricing Section",
-							onClick: () => {
-								setDefaultSelectedKeys(["landing_section12"]);
-								setDefaultOpenKeys([
-									"landing_page",
-									"landing_section",
-								]);
-
-								startTransition(() =>
-									router.push(
-										"/admin/landing-page/pricing-section",
-									),
-								);
-							},
-						},
-
-						{
-							key: "landing_section13",
-							label: " How It Works Section",
-							onClick: () => {
-								setDefaultSelectedKeys(["landing_section13"]);
-								setDefaultOpenKeys([
-									"landing_page",
-									"landing_section",
-								]);
-
-								startTransition(() =>
-									router.push(
-										"/admin/landing-page/how-it-works-section",
-									),
-								);
-							},
-						},
-
-						{
-							key: "landing_section4",
-							label: " Why Us Section",
-							onClick: () => {
-								setDefaultSelectedKeys(["landing_section4"]);
-								setDefaultOpenKeys([
-									"landing_page",
-									"landing_section",
-								]);
-
-								startTransition(() =>
-									router.push(
-										"/admin/landing-page/why-choose-us-section",
-									),
-								);
-							},
-						},
-
-						{
-							key: "landing_section5",
-							label: " Faqs Section",
-							onClick: () => {
-								setDefaultSelectedKeys(["landing_section5"]);
-								setDefaultOpenKeys([
-									"landing_page",
-									"landing_section",
-								]);
-
-								startTransition(() =>
-									router.push(
-										"/admin/landing-page/faq-section",
-									),
-								);
-							},
-						},
-					],
+						startTransition(() => router.push("/admin/landing-page/edit"));
+					},
 				},
 
 				{
-					key: "sub6",
+					key: "landing_view",
 					label: "View Pages",
 					onClick: () => {
-						startTransition(() =>
-							router.push("/admin/landing-page/view"),
-						);
+						setDefaultSelectedKeys(["landing_view"]);
+						setDefaultOpenKeys(["landing_page"]);
+
+						startTransition(() => router.push("/admin/landing-page/view"));
 					},
 				},
 			],
 		},
-
-		
-
-
 
 		{
 			key: `page`,
@@ -397,107 +293,28 @@ export default function RootLayout({ children }) {
 			label: `Who we help`,
 			children: [
 				{
-					key: "section",
-					label: "Create new",
-					children: [
-						{
-							key: "section0",
-							label: " Create Page",
-							onClick: () => {
-								setDefaultSelectedKeys(["section0"]);
-								setDefaultOpenKeys(["page", "section"]);
+					key: "who_we_help_create",
+					label: "Create Page",
+					onClick: () => {
+						setDefaultSelectedKeys(["who_we_help_create"]);
+						setDefaultOpenKeys(["page"]);
 
-								startTransition(() =>
-									router.push("/admin/create-page/create"),
-								);
-							},
-						},
-
-						{
-							key: "section1",
-							label: " Hero Section",
-							onClick: () => {
-								setDefaultSelectedKeys(["section1"]);
-								setDefaultOpenKeys(["page", "section"]);
-
-								startTransition(() =>
-									router.push(
-										"/admin/create-page/hero-section",
-									),
-								);
-							},
-						},
-
-						{
-							key: "section2",
-							label: " Content With Image Section",
-							onClick: () => {
-								setDefaultSelectedKeys(["section2"]);
-								setDefaultOpenKeys(["page", "section"]);
-
-								startTransition(() =>
-									router.push(
-										"/admin/create-page/content-with-image-section",
-									),
-								);
-							},
-						},
-
-						{
-							key: "section3",
-							label: " Our Services Section",
-							onClick: () => {
-								setDefaultSelectedKeys(["section3"]);
-								setDefaultOpenKeys(["page", "section"]);
-
-								router.push(
-									"/admin/create-page/our-services-section",
-								);
-
-								startTransition(() =>
-									router.push(
-										"/admin/create-page/our-services-section",
-									),
-								);
-							},
-						},
-
-						{
-							key: "section4",
-							label: " Why Us Section",
-							onClick: () => {
-								setDefaultSelectedKeys(["section4"]);
-								setDefaultOpenKeys(["page", "section"]);
-
-								router.push(
-									"/admin/create-page/why-choose-us-section",
-								);
-
-								startTransition(() =>
-									router.push(
-										"/admin/create-page/why-choose-us-section",
-									),
-								);
-							},
-						},
-					],
+						startTransition(() => router.push("/admin/who-we-help/edit"));
+					},
 				},
 
 				{
-					key: "sub4",
+					key: "who_we_help_view",
 					label: "View Pages",
 					onClick: () => {
+						setDefaultSelectedKeys(["who_we_help_view"]);
+						setDefaultOpenKeys(["page"]);
+
 						startTransition(() => router.push("/admin/view-pages"));
 					},
 				},
 			],
 		},
-
-		
-
-		
-
-
 
 		{
 			key: `location_pages`,
