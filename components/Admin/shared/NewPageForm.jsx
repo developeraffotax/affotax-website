@@ -79,14 +79,14 @@ export default function NewPageForm({ heading, urlPrefix, titlePlaceholder, onCr
 }
 
 /** Title / URL / published / SEO block used at the top of every page editor. */
-export function PageSettingsFields({ doc, set, url }) {
+export function PageSettingsFields({ doc, set, url, titleHint = "shown in the admin list" }) {
 	const titleLen = (doc.metaTitle || "").length;
 	const descLen = (doc.metaDescription || "").length;
 
 	return (
 		<div className="grid grid-cols-1 gap-x-8 gap-y-1 lg:grid-cols-2">
 			<div className="flex flex-col gap-1">
-				<Label hint="shown in the admin list">Page title</Label>
+				<Label hint={titleHint}>Page title</Label>
 				<Input value={doc.title} onChange={(e) => set(["title"], e.target.value)} />
 
 				<Label hint="can't be changed after creation">URL</Label>

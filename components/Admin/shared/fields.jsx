@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, Input, Select, Upload, message } from "antd";
 import TextArea from "antd/es/input/TextArea";
 import { ArrowDownOutlined, ArrowUpOutlined, DeleteOutlined, PlusOutlined, UploadOutlined } from "@ant-design/icons";
@@ -154,6 +154,53 @@ export function ListEditor({ items = [], onChange, newItem, addLabel, renderItem
 			</div>
 			<div>
 				<Button icon={<PlusOutlined />} onClick={() => onChange([...items, newItem()])}>
+					{addLabel}
+				</Button>
+			</div>
+		</div>
+	);
+}
+
+// Editable list of single-line strings (e.g. "what's included"). Enter adds a new line below.
+export function StringListEditor({ items = [], onChange, placeholder, addLabel = "Add line" }) {
+	const refs = useRef([]);
+	const [focusIndex, setFocusIndex] = useState(null);
+
+	useEffect(() => {
+		if (focusIndex === null) return;
+		refs.current[focusIndex]?.focus();
+		setFocusIndex(null);
+	}, [focusIndex]);
+
+	const update = (i, value) => onChange(items.map((el, idx) => (idx === i ? value : el)));
+	const insertAfter = (i) => {
+		onChange([...items.slice(0, i + 1), "", ...items.slice(i + 1)]);
+		setFocusIndex(i + 1);
+	};
+
+	return (
+		<div className="flex flex-col gap-1.5">
+			{items.map((item, i) => (
+				<div key={i} className="flex items-center gap-1">
+					<Input
+						ref={(el) => (refs.current[i] = el)}
+						value={item}
+						placeholder={placeholder}
+						onChange={(e) => update(i, e.target.value)}
+						onKeyDown={(e) => {
+							if (e.key === "Enter") {
+								e.preventDefault();
+								insertAfter(i);
+							}
+						}}
+					/>
+					<Button size="small" type="text" icon={<ArrowUpOutlined />} disabled={i === 0} onClick={() => onChange(move(items, i, i - 1))} />
+					<Button size="small" type="text" icon={<ArrowDownOutlined />} disabled={i === items.length - 1} onClick={() => onChange(move(items, i, i + 1))} />
+					<Button size="small" type="text" danger icon={<DeleteOutlined />} onClick={() => onChange(items.filter((_, j) => j !== i))} />
+				</div>
+			))}
+			<div>
+				<Button size="small" type="dashed" icon={<PlusOutlined />} onClick={() => insertAfter(items.length - 1)}>
 					{addLabel}
 				</Button>
 			</div>

@@ -10,9 +10,22 @@ import { DeleteOutlined, EditOutlined, EyeOutlined, PlusOutlined } from "@ant-de
  * List of CMS pages with search, status and view / edit / delete actions.
  *   listUrl: GET endpoint returning [{ slug, title, metaTitle, disabled, updatedAt }]
  *   publicHref(slug), editHref(slug): links
- *   onDelete(slug): resolves truthy when deleted
+ *   onDelete(slug): resolves truthy when deleted, or throws (an error's response message is shown)
+ *   extraColumns: antd columns shown after the page column
+ *   dateField / dateLabel: which date to show (default updatedAt / "Updated")
  */
-export default function PagesTable({ listUrl, publicHref, editHref, createHref, createLabel, onDelete, emptyText }) {
+export default function PagesTable({
+	listUrl,
+	publicHref,
+	editHref,
+	createHref,
+	createLabel,
+	onDelete,
+	emptyText,
+	extraColumns = [],
+	dateField = "updatedAt",
+	dateLabel = "Updated",
+}) {
 	const [data, setData] = useState([]);
 	const [loading, setLoading] = useState(false);
 	const [search, setSearch] = useState("");
@@ -36,8 +49,8 @@ export default function PagesTable({ listUrl, publicHref, editHref, createHref, 
 			if (!ok) throw new Error();
 			setData((prev) => prev.filter((p) => p.slug !== slug));
 			message.success("Page deleted");
-		} catch {
-			message.error("Error occured while deleting the page!");
+		} catch (error) {
+			message.error(error?.response?.data?.message || "Error occured while deleting the page!", 6);
 		} finally {
 			setLoading(false);
 		}
@@ -58,6 +71,7 @@ export default function PagesTable({ listUrl, publicHref, editHref, createHref, 
 			),
 			sorter: (a, b) => (a.title || "").localeCompare(b.title || ""),
 		},
+		...extraColumns,
 		{
 			title: "Status",
 			key: "status",
@@ -65,12 +79,12 @@ export default function PagesTable({ listUrl, publicHref, editHref, createHref, 
 			render: (_, p) => (p.disabled ? <Tag>Hidden</Tag> : <Tag color="green">Published</Tag>),
 		},
 		{
-			title: "Updated",
-			dataIndex: "updatedAt",
-			key: "updatedAt",
+			title: dateLabel,
+			dataIndex: dateField,
+			key: dateField,
 			width: 130,
 			render: (v) => (v ? new Date(v).toLocaleDateString("en-GB") : "-"),
-			sorter: (a, b) => new Date(a.updatedAt || 0) - new Date(b.updatedAt || 0),
+			sorter: (a, b) => new Date(a[dateField] || 0) - new Date(b[dateField] || 0),
 		},
 		{
 			title: "",

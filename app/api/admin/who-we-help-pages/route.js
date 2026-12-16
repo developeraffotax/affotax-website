@@ -3,16 +3,10 @@ import { connectDB } from "@/lib/connectDB";
 import Page from "@/lib/Model/Page/Page";
 import ServicePage from "@/lib/Model/ServicePage/ServicePage";
 import { isAdminRequest, unauthorizedResponse } from "@/lib/verifyAdminRequest";
-import { SLUG_REGEX, cleanKeywords } from "@/lib/adminPageHelpers";
+import { RESERVED_SLUGS, SLUG_REGEX, cleanKeywords } from "@/lib/adminPageHelpers";
 import { predefinedWhoWeHelpSlugs } from "@/data/constants";
 
 export const dynamic = "force-dynamic";
-
-// Fixed routes under app/(user) win over /[slug], so a page with one of these slugs could never be shown.
-const RESERVED_SLUGS = [
-	"about-us", "blog", "cart", "checkout", "contact-us", "location", "order-success", "pricing",
-	"privacy-policy", "services", "terms-and-conditions", "thank-you", "whowehelp", "admin", "login", "api",
-];
 
 // POST /api/admin/who-we-help-pages -> create a who-we-help page (served at /<slug>)
 export async function POST(request) {
