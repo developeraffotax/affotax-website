@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import axios from "axios";
-import { Alert, Input, InputNumber, Spin, message } from "antd";
+import { Alert, Input, InputNumber, message } from "antd";
 import TextArea from "antd/es/input/TextArea";
 import RichTextField from "@/components/Admin/shared/RichTextField";
 import { KeywordsInput, Label, ListEditor, UrlImageField } from "@/components/Admin/shared/fields";
 import { EditorSection, EditorShell, useEditorDoc } from "@/components/Admin/shared/editor";
+import AdminSkeleton from "@/components/Admin/shared/AdminSkeleton";
 
 const SECTIONS = [
 	{ id: "seo", label: "SEO & reviews" },
@@ -72,7 +73,7 @@ export default function HomepageEditor() {
 	}, [loadPage]);
 
 	if (loadError) return <Alert type="error" showIcon message={loadError} />;
-	if (!doc) return <Spin size="large" className="!flex w-full justify-center py-20" />;
+	if (!doc) return <AdminSkeleton variant="editor" />;
 
 	const save = async () => {
 		setSaving(true);

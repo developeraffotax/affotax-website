@@ -3,11 +3,12 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
-import { Alert, Input, Radio, Select, Spin, Switch, message } from "antd";
+import { Alert, Input, Radio, Select, Switch, message } from "antd";
 import TextArea from "antd/es/input/TextArea";
 import RichTextField from "@/components/Admin/shared/RichTextField";
 import { HtmlInput, ImageField, KeywordsInput, Label, ListEditor } from "@/components/Admin/shared/fields";
 import { EditorSection, EditorShell, useEditorDoc } from "@/components/Admin/shared/editor";
+import AdminSkeleton from "@/components/Admin/shared/AdminSkeleton";
 
 const emptyImage = () => ({ url: "", alt: "", width: 0, height: 0 });
 const emptyItem = () => ({ title: "", content: "", icon: emptyImage() });
@@ -88,7 +89,7 @@ export default function LocationPageEditor({ slug }) {
 	};
 
 	if (loadError) return <Alert type="error" showIcon message={loadError} />;
-	if (isFetching || !page) return <Spin size="large" className="!flex w-full justify-center py-20" />;
+	if (isFetching || !page) return <AdminSkeleton variant="editor" />;
 
 	const { hero, howItWorks, whyChooseUs, cta, locations } = page;
 

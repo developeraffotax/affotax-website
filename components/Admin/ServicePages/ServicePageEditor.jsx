@@ -10,6 +10,7 @@ import { DeleteOutlined, PlusOutlined } from "@ant-design/icons";
 import RichTextField from "@/components/Admin/shared/RichTextField";
 import { Label, ListEditor, StringListEditor } from "@/components/Admin/shared/fields";
 import { EditorSection, EditorShell, useEditorDoc } from "@/components/Admin/shared/editor";
+import AdminSkeleton from "@/components/Admin/shared/AdminSkeleton";
 import NewPageForm, { PageSettingsFields } from "@/components/Admin/shared/NewPageForm";
 
 const SERVICE_SECTIONS = [
@@ -264,7 +265,7 @@ export default function ServicePageEditor({ slug }) {
 	}
 
 	if (loadError) return <Alert type="error" showIcon message={loadError} />;
-	if (loading || !doc) return <Spin size="large" className="!flex w-full justify-center py-20" />;
+	if (loading || !doc) return <AdminSkeleton variant="editor" />;
 
 	const pricingOnly = doc.pageType === "pricing_only";
 	const landingSlug = pricingOnly ? slug.replace(/^landing-/, "") : null;

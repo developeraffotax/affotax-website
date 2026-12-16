@@ -33,7 +33,7 @@ import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { LogoutForm } from "@/actions/auth";
 import { RiMenuUnfold2Line, RiMenuUnfoldLine } from "react-icons/ri";
 import axios from "axios";
-import GlobalLoader from "@/components/Admin/GlobalLoader";
+import TopProgressBar from "@/components/Admin/shared/TopProgressBar";
 
 export const OrdersContext = createContext(0);
 
@@ -257,7 +257,7 @@ function AdminShell({ children }) {
 
 	return (
 		<ConfigProvider theme={antdTheme}>
-			<GlobalLoader loading={isPending} />
+			<TopProgressBar active={isPending} />
 			<Layout className="min-h-screen w-full font-outfit">
 				{/* ---------------------------- Header ---------------------------- */}
 				<Header

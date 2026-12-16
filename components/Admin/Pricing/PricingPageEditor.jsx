@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { Alert, Spin, message } from "antd";
+import { Alert, message } from "antd";
 import { EditorSection, EditorShell, useEditorDoc } from "@/components/Admin/shared/editor";
+import AdminSkeleton from "@/components/Admin/shared/AdminSkeleton";
 import PricingTiersEditor, { pricingToEditor, pricingToPayload } from "@/components/Admin/shared/PricingTiersEditor";
 
 // Edits the three-package table on /pricing (also shown on the homepage)
@@ -20,7 +21,7 @@ export default function PricingPageEditor() {
 	}, [load]);
 
 	if (loadError) return <Alert type="error" showIcon message={loadError} />;
-	if (!doc) return <Spin size="large" className="!flex w-full justify-center py-20" />;
+	if (!doc) return <AdminSkeleton variant="editor" />;
 
 	const save = async () => {
 		setSaving(true);

@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic";
+import AdminSkeleton from "@/components/Admin/shared/AdminSkeleton";
 
-const ServicePageEditor = dynamic(() => import("@/components/Admin/ServicePages/ServicePageEditor"), { ssr: false });
+const ServicePageEditor = dynamic(() => import("@/components/Admin/ServicePages/ServicePageEditor"), { ssr: false, loading: () => <AdminSkeleton variant="editor" /> });
 
 // ?page=<link> edits that page; no ?page creates a new one
 export default function Create({ searchParams }) {

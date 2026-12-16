@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
-import { Alert, Input, Radio, Spin, message } from "antd";
+import { Alert, Input, Radio, message } from "antd";
 import TextArea from "antd/es/input/TextArea";
 import RichTextField from "@/components/Admin/shared/RichTextField";
 import { Label, ListEditor, UrlImageField } from "@/components/Admin/shared/fields";
 import { EditorSection, EditorShell, useEditorDoc } from "@/components/Admin/shared/editor";
+import AdminSkeleton from "@/components/Admin/shared/AdminSkeleton";
 import NewPageForm, { PageSettingsFields } from "@/components/Admin/shared/NewPageForm";
 
 const SECTIONS = [
@@ -85,7 +86,7 @@ export default function WhoWeHelpEditor({ slug }) {
 	}
 
 	if (loadError) return <Alert type="error" showIcon message={loadError} />;
-	if (loading || !doc) return <Spin size="large" className="!flex w-full justify-center py-20" />;
+	if (loading || !doc) return <AdminSkeleton variant="editor" />;
 
 	const toggle = (key) => (on) => {
 		if (on) {
