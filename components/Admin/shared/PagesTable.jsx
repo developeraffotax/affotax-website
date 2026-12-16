@@ -13,6 +13,8 @@ import { DeleteOutlined, EditOutlined, EyeOutlined, PlusOutlined } from "@ant-de
  *   onDelete(slug): resolves truthy when deleted, or throws (an error's response message is shown)
  *   extraColumns: antd columns shown after the page column
  *   dateField / dateLabel: which date to show (default updatedAt / "Updated")
+ *   rowKey: the field passed to editHref / onDelete (default slug); publicHref always gets the slug
+ *   showStatus: show the Published / Hidden column (default true)
  */
 export default function PagesTable({
 	listUrl,
@@ -25,6 +27,8 @@ export default function PagesTable({
 	extraColumns = [],
 	dateField = "updatedAt",
 	dateLabel = "Updated",
+	rowKey = "slug",
+	showStatus = true,
 }) {
 	const [data, setData] = useState([]);
 	const [loading, setLoading] = useState(false);
@@ -41,13 +45,13 @@ export default function PagesTable({
 	}, [listUrl]);
 
 	const confirmDelete = async () => {
-		const slug = toDelete;
+		const key = toDelete[rowKey];
 		setToDelete(null);
 		setLoading(true);
 		try {
-			const ok = await onDelete(slug);
+			const ok = await onDelete(key);
 			if (!ok) throw new Error();
-			setData((prev) => prev.filter((p) => p.slug !== slug));
+			setData((prev) => prev.filter((p) => p[rowKey] !== key));
 			message.success("Page deleted");
 		} catch (error) {
 			message.error(error?.response?.data?.message || "Error occured while deleting the page!", 6);
@@ -64,7 +68,7 @@ export default function PagesTable({
 			title: "Page",
 			key: "title",
 			render: (_, p) => (
-				<Link href={editHref(p.slug)} className="group block">
+				<Link href={editHref(p[rowKey])} className="group block">
 					<p className="m-0 font-poppins font-medium text-slate-800 group-hover:text-[#d9531a]">{p.title || p.slug}</p>
 					<p className="m-0 text-xs text-slate-400">{publicHref(p.slug)}</p>
 				</Link>
@@ -72,7 +76,7 @@ export default function PagesTable({
 			sorter: (a, b) => (a.title || "").localeCompare(b.title || ""),
 		},
 		...extraColumns,
-		{
+		showStatus && {
 			title: "Status",
 			key: "status",
 			width: 120,
@@ -92,7 +96,7 @@ export default function PagesTable({
 			width: 220,
 			render: (_, p) => (
 				<Space>
-					<Link href={editHref(p.slug)}>
+					<Link href={editHref(p[rowKey])}>
 						<Button type="primary" ghost size="small" icon={<EditOutlined />}>
 							Edit
 						</Button>
@@ -103,7 +107,7 @@ export default function PagesTable({
 						</Link>
 					</Tooltip>
 					<Tooltip title="Delete">
-						<Button size="small" danger icon={<DeleteOutlined />} onClick={() => setToDelete(p.slug)} />
+						<Button size="small" danger icon={<DeleteOutlined />} onClick={() => setToDelete(p)} />
 					</Tooltip>
 				</Space>
 			),
@@ -121,12 +125,12 @@ export default function PagesTable({
 				</Link>
 			</div>
 
-			<Table rowKey="slug" columns={columns} dataSource={rows} loading={loading} pagination={{ pageSize: 20, hideOnSinglePage: true }} locale={{ emptyText }} />
+			<Table rowKey={rowKey} columns={columns.filter(Boolean)} dataSource={rows} loading={loading} pagination={{ pageSize: 20, hideOnSinglePage: true }} locale={{ emptyText }} />
 
 			<Modal open={!!toDelete} title="Delete this page?" onOk={confirmDelete} okType="danger" okText="Delete" onCancel={() => setToDelete(null)}>
 				<p>
-					<strong>{toDelete && publicHref(toDelete)}</strong> will be removed from the site. This can&apos;t be undone. To take a page offline
-					temporarily, open it and set its status to Hidden instead.
+					<strong>{toDelete && publicHref(toDelete.slug)}</strong> will be removed from the site. This can&apos;t be undone.
+					{showStatus && " To take a page offline temporarily, open it and set its status to Hidden instead."}
 				</p>
 			</Modal>
 		</>
