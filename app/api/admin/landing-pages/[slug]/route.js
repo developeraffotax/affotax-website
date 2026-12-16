@@ -2,8 +2,9 @@ import mongoose from "mongoose";
 import { revalidatePath } from "next/cache";
 import { connectDB } from "@/lib/connectDB";
 import LandingPage from "@/lib/Model/LandingPage/LandingPage";
+import ServicePage from "@/lib/Model/ServicePage/ServicePage";
 import { isAdminRequest, unauthorizedResponse } from "@/lib/verifyAdminRequest";
-import { TIERS, normalisePrice, syncServicePageFromLanding, validateTierPrices } from "@/lib/landingPricingSync";
+import { TIERS, normalisePrice, servicePageLink, syncServicePageFromLanding, validateTierPrices } from "@/lib/landingPricingSync";
 import { cleanKeywords, pick } from "@/lib/adminPageHelpers";
 
 export const dynamic = "force-dynamic";
@@ -98,5 +99,40 @@ export async function PUT(request, { params }) {
 	} catch (error) {
 		console.log(error);
 		return Response.json({ message: "Failed to save landing page" }, { status: 500 });
+	}
+}
+
+// DELETE /api/admin/landing-pages/:slug -> the landing page and its landing-<slug> checkout prices
+export async function DELETE(request, { params }) {
+	if (!(await isAdminRequest())) return unauthorizedResponse();
+
+	const { slug } = params;
+
+	try {
+		await connectDB();
+		const session = await mongoose.startSession();
+		let found = false;
+		try {
+			await session.withTransaction(async () => {
+				const res = await LandingPage.deleteOne({ slug }, { session });
+				found = res.deletedCount > 0;
+				if (!found) return;
+
+				const prices = await ServicePage.findOneAndDelete({ link: servicePageLink(slug) }, { session, projection: { _id: 1 } }).lean();
+				if (prices) {
+					await ServicePage.updateMany({ "suggestedPackages.service": prices._id }, { $pull: { suggestedPackages: { service: prices._id } } }, { session });
+				}
+			});
+		} finally {
+			await session.endSession();
+		}
+		if (!found) return Response.json({ message: "Page not found" }, { status: 404 });
+
+		revalidatePath(`/services/${slug}`);
+		revalidatePath("/services");
+		return Response.json({ success: true });
+	} catch (error) {
+		console.log(error);
+		return Response.json({ message: "Failed to delete page" }, { status: 500 });
 	}
 }

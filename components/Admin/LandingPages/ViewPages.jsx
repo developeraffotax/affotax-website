@@ -1,7 +1,7 @@
 "use client";
 
 import PagesTable from "@/components/Admin/shared/PagesTable";
-import { deleteNewPage } from "@/actions/landingpage";
+import axios from "axios";
 
 export default function ViewPages() {
 	return (
@@ -13,10 +13,8 @@ export default function ViewPages() {
 			createLabel="Create landing page"
 			emptyText="No landing pages yet"
 			onDelete={async (slug) => {
-				const formData = new FormData();
-				formData.append("slug", slug);
-				const res = await deleteNewPage(formData);
-				return res?.success;
+				const { data } = await axios.delete(`/api/admin/landing-pages/${slug}`);
+				return data?.success;
 			}}
 		/>
 	);

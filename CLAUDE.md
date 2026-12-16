@@ -42,7 +42,7 @@ The `@/*` import alias points to the repo root (see `jsconfig.json`).
 - `app/(user)/`: the public site. Its `layout.js` is a client component. It provides `QuoteFormContext`, `TawkContext` and `CartContext`, and it mounts `AnalyticsTracker`.
 - `app/(admin)/admin/`: the admin CMS. It uses an antd layout and theme, and `OrdersContext` holds the unread order count. The sidebar, breadcrumb and header "New" menu come from the `NAV` and `NEW_ITEMS` config in `layout.js`; add new admin screens there (`match` lists the URL prefixes that highlight an item). `app/(admin)/login` is the login page.
 - `app/api/`: route handlers. They cover CMS CRUD, orders, Stripe and webhooks, and `chart/*` (stats for the dashboard and an external CRM).
-- `actions/`: server actions (`"use server"`) for auth, blog, contact and quote forms, landing pages, service pages and who-we-help pages.
+- `actions/`: server actions (`"use server"`) for auth, contact and quote forms, and the admin image upload (`blog.js`). Admin content is saved through the `api/admin/*` routes, not server actions. Server actions can be called by anyone, so check the admin token in any admin action.
 - `components/`: UI, grouped by feature. Some folder names contain spaces (`components/Landing Page`, `components/About Us`), so quote those paths in shell commands.
 - `lib/`:
   - `connectDB.js`: a cached Mongoose connection. Call `await connectDB()` before any query.
@@ -121,7 +121,7 @@ Most pages are `force-static`. They use `generateStaticParams`, which reads Mong
 ## Auth caveats
 
 - Admin login (`actions/auth.js`) looks up a `User` by email and password in plain text. It then signs an HS256 JWT that lasts 7 days and stores it in the `token` cookie.
-- The middleware only protects `/admin/*` pages. API routes outside `/api/chart` are not covered by its matcher. That includes the CMS update and order routes. Keep this in mind when you add or change admin APIs.
+- The middleware only protects `/admin/*` pages. API routes outside `/api/chart` are not covered by its matcher. The `api/admin/*`, `api/location-pages` and `api/orders/*` routes check the token themselves with `lib/verifyAdminRequest.js`; do the same in any new admin API.
 - `/api/chart/*` gets CORS headers, but there is no auth check.
 
 ## Conventions

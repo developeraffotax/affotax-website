@@ -1,7 +1,7 @@
 "use client";
 
 import PagesTable from "@/components/Admin/shared/PagesTable";
-import { deleteNewPage } from "@/actions/whoWeHelpPage";
+import axios from "axios";
 
 export default function ViewPages() {
 	return (
@@ -13,10 +13,8 @@ export default function ViewPages() {
 			createLabel="Create who-we-help page"
 			emptyText="No who-we-help pages yet"
 			onDelete={async (slug) => {
-				const formData = new FormData();
-				formData.append("slug", slug);
-				const res = await deleteNewPage(formData);
-				return res?.success;
+				const { data } = await axios.delete(`/api/admin/who-we-help-pages/${slug}`);
+				return data?.success;
 			}}
 		/>
 	);

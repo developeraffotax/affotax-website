@@ -60,3 +60,20 @@ export async function PUT(request, { params }) {
 		return Response.json({ message: "Failed to save page" }, { status: 500 });
 	}
 }
+
+// DELETE /api/admin/who-we-help-pages/:slug
+export async function DELETE(request, { params }) {
+	if (!(await isAdminRequest())) return unauthorizedResponse();
+
+	try {
+		await connectDB();
+		const res = await Page.deleteOne({ slug: params.slug });
+		if (res.deletedCount === 0) return Response.json({ message: "Page not found" }, { status: 404 });
+
+		revalidatePath(`/${params.slug}`);
+		return Response.json({ success: true });
+	} catch (error) {
+		console.log(error);
+		return Response.json({ message: "Failed to delete page" }, { status: 500 });
+	}
+}

@@ -2,13 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import axios from "axios";
-import { Alert, Button, Divider, Input, Radio, Select, Spin, Switch, message } from "antd";
+import { Alert, Input, Radio, Select, Spin, Switch, message } from "antd";
 import TextArea from "antd/es/input/TextArea";
-import { EyeOutlined, SaveOutlined } from "@ant-design/icons";
-import { CustomEditor } from "@/lib/Editor";
+import RichTextField from "@/components/Admin/shared/RichTextField";
 import { HtmlInput, ImageField, KeywordsInput, Label, ListEditor } from "@/components/Admin/shared/fields";
+import { EditorSection, EditorShell, useEditorDoc } from "@/components/Admin/shared/editor";
 
 const emptyImage = () => ({ url: "", alt: "", width: 0, height: 0 });
 const emptyItem = () => ({ title: "", content: "", icon: emptyImage() });
@@ -39,20 +38,21 @@ const emptyPage = () => ({
 	showEmailPhone: true,
 });
 
-const SectionTitle = ({ children, enabled, onToggle }) => (
-	<Divider style={{ borderColor: "#eb8110" }}>
-		<span className="flex items-center gap-3">
-			{children}
-			{onToggle && <Switch size="small" checked={enabled} onChange={onToggle} checkedChildren="On" unCheckedChildren="Off" />}
-		</span>
-	</Divider>
-);
+const SECTIONS = [
+	{ id: "general", label: "General & SEO" },
+	{ id: "hero", label: "Hero" },
+	{ id: "how", label: "How it works" },
+	{ id: "why", label: "Why choose us" },
+	{ id: "cta", label: "CTA box" },
+	{ id: "locations", label: "Locations served" },
+	{ id: "hidden", label: "Hidden SEO text" },
+];
 
 export default function LocationPageEditor({ slug }) {
 	const router = useRouter();
 	const isNew = !slug;
 
-	const [page, setPage] = useState(emptyPage);
+	const { doc: page, set, load, dirty } = useEditorDoc(isNew ? emptyPage() : null);
 	const [isFetching, setIsFetching] = useState(!isNew);
 	const [isSaving, setIsSaving] = useState(false);
 	const [loadError, setLoadError] = useState("");
@@ -62,23 +62,10 @@ export default function LocationPageEditor({ slug }) {
 		setIsFetching(true);
 		axios
 			.get(`/api/location-pages/${slug}`)
-			.then(({ data }) => setPage({ ...emptyPage(), ...data }))
+			.then(({ data }) => load({ ...emptyPage(), ...data }))
 			.catch((error) => setLoadError(error?.response?.data?.message || "Failed to load page"))
 			.finally(() => setIsFetching(false));
-	}, [slug, isNew]);
-
-	// set(["hero", "heading"], value)
-	const set = (path, value) =>
-		setPage((prev) => {
-			const next = structuredClone(prev);
-			let obj = next;
-			path.slice(0, -1).forEach((key) => {
-				obj[key] ??= {};
-				obj = obj[key];
-			});
-			obj[path[path.length - 1]] = value;
-			return next;
-		});
+	}, [slug, isNew, load]);
 
 	const save = async () => {
 		if (!page.slug) return message.error("Slug is required");
@@ -89,126 +76,108 @@ export default function LocationPageEditor({ slug }) {
 				? await axios.post("/api/location-pages", page)
 				: await axios.put(`/api/location-pages/${slug}`, page);
 
-			message.success(isNew ? "Location page created!" : "Location page updated and revalidated!");
+			message.success(isNew ? "Location page created." : "Page saved and published.");
 
-			if (isNew || data.slug !== slug) {
-				router.replace(`/admin/location-pages/edit?slug=${data.slug}`);
-			} else {
-				setPage({ ...emptyPage(), ...data });
-			}
+			load({ ...emptyPage(), ...data }); // clears the unsaved flag
+			if (isNew || data.slug !== slug) router.replace(`/admin/location-pages/edit?slug=${data.slug}`);
 		} catch (error) {
-			message.error(error?.response?.data?.message || "Failed to save page");
+			message.error(error?.response?.data?.message || "Failed to save page", 6);
 		} finally {
 			setIsSaving(false);
 		}
 	};
 
 	if (loadError) return <Alert type="error" showIcon message={loadError} />;
+	if (isFetching || !page) return <Spin size="large" className="!flex w-full justify-center py-20" />;
 
 	const { hero, howItWorks, whyChooseUs, cta, locations } = page;
 
 	return (
-		<>
-			<Spin spinning={isFetching} fullscreen />
+		<EditorShell
+			title={isNew ? "New location page" : page.name || page.slug}
+			subtitle={isNew ? "Not published yet" : `Location page · /location/${slug}`}
+			viewHref={isNew ? undefined : `/location/${slug}`}
+			saving={isSaving}
+			dirty={dirty}
+			onSave={save}
+			saveLabel={isNew ? "Create page" : "Save changes"}
+			sections={SECTIONS}
+		>
+			<EditorSection id="general" title="General & SEO">
+				<div className="flex w-full items-start gap-8 max-lg:flex-col">
+					<div className="flex w-1/2 flex-col gap-1 max-lg:w-full">
+						<Label hint="shown in the admin list">Name</Label>
+						<Input value={page.name} placeholder="Accountants in York" onChange={(e) => set(["name"], e.target.value)} />
 
-			<div className="sticky top-16 z-10 -mx-2 mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#f8f9fc]/95 px-2 py-2 backdrop-blur">
-				<h1 className="m-0 font-poppins text-xl font-semibold text-slate-800">
-					{isNew ? "Create Location Page" : `Edit: ${page.name || page.slug}`}
-				</h1>
-				<div className="flex gap-2">
-					{!isNew && (
-						<Link href={`/location/${slug}`} target="_blank">
-							<Button icon={<EyeOutlined />}>View live page</Button>
-						</Link>
-					)}
-					<Button type="primary" icon={<SaveOutlined />} loading={isSaving} onClick={save}>
-						{isNew ? "Create Page" : "Update Page"}
-					</Button>
-				</div>
-			</div>
+						<Label hint="lowercase-and-hyphens">Slug</Label>
+						<Input addonBefore="/location/" value={page.slug} placeholder="accountants-in-york" onChange={(e) => set(["slug"], e.target.value)} />
 
-			{/* ------------------------- General + SEO ------------------------- */}
-			<div className="flex w-full items-start gap-8 max-lg:flex-col">
-				<div className="flex w-1/2 flex-col gap-1 max-lg:w-full">
-					<SectionTitle>General</SectionTitle>
+						<div className="mt-3 flex flex-wrap gap-6">
+							<span className="flex items-center gap-2 text-sm">
+								<Switch checked={!page.disabled} onChange={(v) => set(["disabled"], !v)} /> Published
+							</span>
+							<span className="flex items-center gap-2 text-sm">
+								<Switch checked={page.showTrustPilotReviews} onChange={(v) => set(["showTrustPilotReviews"], v)} /> Trustpilot reviews
+							</span>
+							<span className="flex items-center gap-2 text-sm">
+								<Switch checked={page.showEmailPhone} onChange={(v) => set(["showEmailPhone"], v)} /> Email / phone block
+							</span>
+						</div>
+					</div>
 
-					<Label hint="shown in the admin list">Name</Label>
-					<Input value={page.name} placeholder="Accountants in York" onChange={(e) => set(["name"], e.target.value)} />
+					<div className="flex w-1/2 flex-col gap-1 max-lg:w-full">
+						<Label hint={`${(page.metaTitle || "").length} characters, aim for 50-60`}>Meta title</Label>
+						<Input value={page.metaTitle} onChange={(e) => set(["metaTitle"], e.target.value)} />
 
-					<Label hint="lowercase-and-hyphens">Slug</Label>
-					<Input addonBefore="/location/" value={page.slug} placeholder="accountants-in-york" onChange={(e) => set(["slug"], e.target.value)} />
+						<Label hint={`${(page.metaDescription || "").length} characters, aim for 140-160`}>Meta description</Label>
+						<TextArea rows={3} maxLength={800} value={page.metaDescription} onChange={(e) => set(["metaDescription"], e.target.value)} />
 
-					<div className="mt-3 flex flex-wrap gap-6">
-						<span className="flex items-center gap-2 text-sm">
-							<Switch checked={!page.disabled} onChange={(v) => set(["disabled"], !v)} /> Published
-						</span>
-						<span className="flex items-center gap-2 text-sm">
-							<Switch checked={page.showTrustPilotReviews} onChange={(v) => set(["showTrustPilotReviews"], v)} /> Trustpilot reviews
-						</span>
-						<span className="flex items-center gap-2 text-sm">
-							<Switch checked={page.showEmailPhone} onChange={(v) => set(["showEmailPhone"], v)} /> Email / phone block
-						</span>
+						<Label>Keywords</Label>
+						<KeywordsInput value={page.keywords} onChange={(v) => set(["keywords"], v)} />
+
+						<Label hint={`empty = /location/${page.slug || "<slug>"}`}>Canonical path</Label>
+						<Input value={page.canonical} onChange={(e) => set(["canonical"], e.target.value)} />
 					</div>
 				</div>
+			</EditorSection>
 
-				<div className="flex w-1/2 flex-col gap-1 max-lg:w-full">
-					<SectionTitle>SEO</SectionTitle>
-
-					<Label>Meta Title</Label>
-					<Input value={page.metaTitle} onChange={(e) => set(["metaTitle"], e.target.value)} />
-
-					<Label>Meta Description</Label>
-					<TextArea rows={3} maxLength={800} value={page.metaDescription} onChange={(e) => set(["metaDescription"], e.target.value)} />
-
-					<Label>Keywords</Label>
-					<KeywordsInput value={page.keywords} onChange={(v) => set(["keywords"], v)} />
-
-					<Label hint={`empty = /location/${page.slug || "<slug>"}`}>Canonical path</Label>
-					<Input value={page.canonical} onChange={(e) => set(["canonical"], e.target.value)} />
+			<EditorSection id="hero" title="Hero" description="The top of the page">
+				<div className="flex w-full items-start gap-8 max-lg:flex-col">
+					<div className="flex w-1/2 flex-col gap-1 max-lg:w-full">
+						<HtmlInput label="Heading (H1)" rows={2} value={hero.heading} onChange={(v) => set(["hero", "heading"], v)} />
+						<Label>Content</Label>
+						<RichTextField value={hero.content} onChange={(v) => set(["hero", "content"], v)} />
+					</div>
+					<div className="flex w-1/2 flex-col gap-3 max-lg:w-full">
+						<ImageField label="Hero image" image={hero.image} previewClass="h-32" onChange={(v) => set(["hero", "image"], v)} />
+						<Label>Buttons</Label>
+						<ListEditor
+							items={hero.buttons}
+							onChange={(v) => set(["hero", "buttons"], v)}
+							itemTitle="Button"
+							addLabel="Add button"
+							gridClass="grid grid-cols-1 gap-3"
+							newItem={() => ({ text: "", link: "", variant: "solid" })}
+							renderItem={(btn, setBtn) => (
+								<div className="grid grid-cols-3 gap-2">
+									<Input placeholder="Text" value={btn.text} onChange={(e) => setBtn({ ...btn, text: e.target.value })} />
+									<Input placeholder="/contact-us" value={btn.link} onChange={(e) => setBtn({ ...btn, link: e.target.value })} />
+									<Select
+										value={btn.variant}
+										onChange={(v) => setBtn({ ...btn, variant: v })}
+										options={[
+											{ value: "solid", label: "Solid (orange)" },
+											{ value: "outline", label: "Outline" },
+										]}
+									/>
+								</div>
+							)}
+						/>
+					</div>
 				</div>
-			</div>
+			</EditorSection>
 
-			{/* ------------------------------ Hero ----------------------------- */}
-			<SectionTitle>Hero Section</SectionTitle>
-			<div className="flex w-full items-start gap-8 max-lg:flex-col">
-				<div className="flex w-1/2 flex-col gap-1 max-lg:w-full">
-					<HtmlInput label="Heading (H1)" rows={2} value={hero.heading} onChange={(v) => set(["hero", "heading"], v)} />
-					<Label>Content</Label>
-					<CustomEditor value={hero.content} setValue={(v) => set(["hero", "content"], v)} />
-				</div>
-				<div className="flex w-1/2 flex-col gap-3 max-lg:w-full">
-					<ImageField label="Hero image" image={hero.image} previewClass="h-32" onChange={(v) => set(["hero", "image"], v)} />
-					<Label>Buttons</Label>
-					<ListEditor
-						items={hero.buttons}
-						onChange={(v) => set(["hero", "buttons"], v)}
-						itemTitle="Button"
-						addLabel="Add button"
-						gridClass="grid grid-cols-1 gap-3"
-						newItem={() => ({ text: "", link: "", variant: "solid" })}
-						renderItem={(btn, setBtn) => (
-							<div className="grid grid-cols-3 gap-2">
-								<Input placeholder="Text" value={btn.text} onChange={(e) => setBtn({ ...btn, text: e.target.value })} />
-								<Input placeholder="/contact-us" value={btn.link} onChange={(e) => setBtn({ ...btn, link: e.target.value })} />
-								<Select
-									value={btn.variant}
-									onChange={(v) => setBtn({ ...btn, variant: v })}
-									options={[
-										{ value: "solid", label: "Solid (orange)" },
-										{ value: "outline", label: "Outline" },
-									]}
-								/>
-							</div>
-						)}
-					/>
-				</div>
-			</div>
-
-			{/* --------------------------- How it works ------------------------- */}
-			<SectionTitle enabled={howItWorks.enabled} onToggle={(v) => set(["howItWorks", "enabled"], v)}>
-				How It Works Section (timeline)
-			</SectionTitle>
-			<div className={howItWorks.enabled ? "" : "pointer-events-none opacity-50"}>
+			<EditorSection id="how" title="How it works" description="Steps shown as a timeline" enabled={howItWorks.enabled} onToggle={(v) => set(["howItWorks", "enabled"], v)}>
 				<HtmlInput label="Heading" value={howItWorks.heading} onChange={(v) => set(["howItWorks", "heading"], v)} />
 				<HtmlInput label="Intro text (optional)" rows={2} value={howItWorks.intro} onChange={(v) => set(["howItWorks", "intro"], v)} />
 				<div className="mt-3">
@@ -228,13 +197,9 @@ export default function LocationPageEditor({ slug }) {
 						)}
 					/>
 				</div>
-			</div>
+			</EditorSection>
 
-			{/* ---------------------------- Services ---------------------------- */}
-			<SectionTitle enabled={whyChooseUs.enabled} onToggle={(v) => set(["whyChooseUs", "enabled"], v)}>
-				Why Choose Us Section (cards)
-			</SectionTitle>
-			<div className={whyChooseUs.enabled ? "" : "pointer-events-none opacity-50"}>
+			<EditorSection id="why" title="Why choose us" description="Icon cards or free content" enabled={whyChooseUs.enabled} onToggle={(v) => set(["whyChooseUs", "enabled"], v)}>
 				<Label>Layout</Label>
 				<Radio.Group
 					value={whyChooseUs.layout}
@@ -249,7 +214,7 @@ export default function LocationPageEditor({ slug }) {
 					<div className="mt-2 flex flex-col gap-1">
 						<HtmlInput label="Heading" value={whyChooseUs.heading} onChange={(v) => set(["whyChooseUs", "heading"], v)} />
 						<Label>Intro text (optional)</Label>
-						<CustomEditor value={whyChooseUs.intro} setValue={(v) => set(["whyChooseUs", "intro"], v)} />
+						<RichTextField value={whyChooseUs.intro} onChange={(v) => set(["whyChooseUs", "intro"], v)} />
 						<span className="mt-2 flex items-center gap-2 text-sm">
 							<Switch checked={whyChooseUs.cardsWrap} onChange={(v) => set(["whyChooseUs", "cardsWrap"], v)} />
 							Wrap cards, 3 per row (off: all cards in a single row on desktop)
@@ -275,36 +240,30 @@ export default function LocationPageEditor({ slug }) {
 				) : (
 					<div className="mt-2">
 						<Label>Content</Label>
-						<CustomEditor value={whyChooseUs.content} setValue={(v) => set(["whyChooseUs", "content"], v)} />
+						<RichTextField value={whyChooseUs.content} onChange={(v) => set(["whyChooseUs", "content"], v)} />
 					</div>
 				)}
-			</div>
+			</EditorSection>
 
-			{/* ------------------------------- CTA ------------------------------ */}
-			<SectionTitle enabled={cta.enabled} onToggle={(v) => set(["cta", "enabled"], v)}>
-				CTA Box
-			</SectionTitle>
-			<div className={`flex flex-col gap-1 ${cta.enabled ? "" : "pointer-events-none opacity-50"}`}>
-				<HtmlInput label="Heading" value={cta.heading} onChange={(v) => set(["cta", "heading"], v)} />
-				<Label>Text</Label>
-				<CustomEditor value={cta.content} setValue={(v) => set(["cta", "content"], v)} />
-				<div className="grid grid-cols-2 gap-4">
-					<div>
-						<Label>Button text</Label>
-						<Input value={cta.buttonText} onChange={(e) => set(["cta", "buttonText"], e.target.value)} />
-					</div>
-					<div>
-						<Label>Button link</Label>
-						<Input value={cta.buttonLink} onChange={(e) => set(["cta", "buttonLink"], e.target.value)} />
+			<EditorSection id="cta" title="CTA box" enabled={cta.enabled} onToggle={(v) => set(["cta", "enabled"], v)}>
+				<div className="flex flex-col gap-1">
+					<HtmlInput label="Heading" value={cta.heading} onChange={(v) => set(["cta", "heading"], v)} />
+					<Label>Text</Label>
+					<RichTextField value={cta.content} onChange={(v) => set(["cta", "content"], v)} />
+					<div className="grid grid-cols-2 gap-4">
+						<div>
+							<Label>Button text</Label>
+							<Input value={cta.buttonText} onChange={(e) => set(["cta", "buttonText"], e.target.value)} />
+						</div>
+						<div>
+							<Label>Button link</Label>
+							<Input value={cta.buttonLink} onChange={(e) => set(["cta", "buttonLink"], e.target.value)} />
+						</div>
 					</div>
 				</div>
-			</div>
+			</EditorSection>
 
-			{/* ---------------------------- Locations --------------------------- */}
-			<SectionTitle enabled={locations.enabled} onToggle={(v) => set(["locations", "enabled"], v)}>
-				Locations Served
-			</SectionTitle>
-			<div className={locations.enabled ? "" : "pointer-events-none opacity-50"}>
+			<EditorSection id="locations" title="Locations served" description="Links to other location pages" enabled={locations.enabled} onToggle={(v) => set(["locations", "enabled"], v)}>
 				<HtmlInput label="Heading" value={locations.heading} onChange={(v) => set(["locations", "heading"], v)} />
 				<div className="mt-3">
 					<ListEditor
@@ -322,18 +281,11 @@ export default function LocationPageEditor({ slug }) {
 						)}
 					/>
 				</div>
-			</div>
+			</EditorSection>
 
-			{/* --------------------------- Hidden SEO --------------------------- */}
-			<SectionTitle>Hidden SEO Text</SectionTitle>
-			<Label hint="in the page HTML but not shown to visitors">Text</Label>
-			<TextArea rows={6} value={page.hiddenContent} onChange={(e) => set(["hiddenContent"], e.target.value)} />
-
-			<div className="mt-6 flex justify-end">
-				<Button type="primary" size="large" icon={<SaveOutlined />} loading={isSaving} onClick={save}>
-					{isNew ? "Create Page" : "Update Page"}
-				</Button>
-			</div>
-		</>
+			<EditorSection id="hidden" title="Hidden SEO text" description="In the page HTML but not shown to visitors">
+				<TextArea rows={6} value={page.hiddenContent} onChange={(e) => set(["hiddenContent"], e.target.value)} />
+			</EditorSection>
+		</EditorShell>
 	);
 }
