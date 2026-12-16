@@ -2,6 +2,7 @@ import { noIndexSlugs } from "@/data/constants";
 import { connectDB } from "@/lib/connectDB";
 import Blog from "@/lib/Model/Blog";
 import ServicePage from "@/lib/Model/ServicePage/ServicePage";
+import LocationPage from "@/lib/Model/LocationPage/LocationPage";
 
 
 export const revalidate = 12 * 60 * 60;
@@ -9,44 +10,6 @@ export const revalidate = 12 * 60 * 60;
 
 export default async function sitemap() {
 	const locationUrls = [
-		"https://affotax.com/location/accountants-in-bradford",
-		"https://affotax.com/location/accountants-bridgend",
-		"https://affotax.com/location/accountants-in-bristol",
-		"https://affotax.com/location/accountants-cambridge",
-		"https://affotax.com/location/accountants-in-central-london",
-		"https://affotax.com/location/accountants-in-coventry",
-		"https://affotax.com/location/accountants-in-dundee",
-		"https://affotax.com/location/accountants-in-east-london",
-		"https://affotax.com/location/edinburgh-accountants",
-		"https://affotax.com/location/accountants-in-glasgow",
-		"https://affotax.com/location/accountants-in-greenwich",
-		"https://affotax.com/location/accountants-inverness",
-		"https://affotax.com/location/accountants-in-leeds",
-		"https://affotax.com/location/accountants-in-leicester",
-		"https://affotax.com/location/accountants-in-liverpool",
-		"https://affotax.com/location/accountants-in-newcastle",
-		"https://affotax.com/location/accountants-newport",
-		"https://affotax.com/location/accountants-in-north-london",
-		"https://affotax.com/location/accountants-in-norwich",
-		"https://affotax.com/location/accountants-in-nottingham",
-		"https://affotax.com/location/accountants-oxford",
-		"https://affotax.com/location/accountants-in-plymouth ",
-		"https://affotax.com/location/accountants-in-portsmouth",
-		"https://affotax.com/location/accountants-in-sheffield",
-		"https://affotax.com/location/accountants-in-southampton",
-		"https://affotax.com/location/accountants-in-swansea",
-		"https://affotax.com/location/accountants-in-west-london",
-		"https://affotax.com/location/accountants-in-wrexham",
-		"https://affotax.com/location/aberdeen-accountants",
-		"https://affotax.com/location/birmingham",
-		"https://affotax.com/location/cardiff",
-		"https://affotax.com/location/england",
-		"https://affotax.com/location/london",
-		"https://affotax.com/location/manchester",
-		"https://affotax.com/location/northern-ireland",
-		"https://affotax.com/location/scotland",
-		"https://affotax.com/location/wales",
-
 		//also adding the static who-we-help sitemap here
 		"https://affotax.com/sole-traders",
 		"https://affotax.com/limited-companies",
@@ -65,7 +28,7 @@ export default async function sitemap() {
 		"https://affotax.com/blog",
 	];
 
-	// Sitemap of Location Pages
+	// Sitemap of static who-we-help pages
 	const mappedLocationUrls = locationUrls.map((el) => {
 		return {
 			url: el,
@@ -77,6 +40,17 @@ export default async function sitemap() {
 
 	// Connecting to db
 	const db = await connectDB();
+
+	// Sitemap of Location Pages (stored in the DB, edited from /admin/location-pages)
+	const locationPages = await LocationPage.find({ disabled: { $ne: true } })
+		.select("slug updatedAt")
+		.lean();
+	const locationSitemap = locationPages.map((el) => ({
+		url: `https://affotax.com/location/${el.slug}`,
+		lastModified: el.updatedAt || new Date(),
+		changeFrequency: "monthly",
+		priority: 0.5,
+	}));
 
 	// Sitemap of Blogs Pages
 	 const blogsData = await Blog.find({});
@@ -155,6 +129,7 @@ export default async function sitemap() {
 		},
 
 		...mappedLocationUrls,
+		...locationSitemap,
 		...mappedArr,
 		...blogsSitemap
 	];

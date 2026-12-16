@@ -74,7 +74,8 @@ Most pages are `force-static`. They use `generateStaticParams`, which reads Mong
   - A hardcoded list of predefined who-we-help slugs. Each has its own component under `components/WhoWeHelp/<Name>/` and its metadata inline.
 - `LandingPage` (`lib/Model/LandingPage`) is served at `/services/[slug]`.
 - `Homepage`, `PricingPage` and `Blog` back `/`, `/pricing` and `/blog/[slug]`.
-- Location pages (`app/(user)/location/**`) are static JSX. They are also listed by hand in `app/sitemap.js`, so add new ones there too.
+- `LocationPage` (`lib/Model/LocationPage`) is served at `/location/[slug]` through `components/Location/LocationTemplate.jsx`. It is edited at `/admin/location-pages` through `api/location-pages`, which revalidates `/location/<slug>` and the sitemap. `app/sitemap.js` lists these pages from the DB. The original JSX pages were migrated with `scripts/location-pages/` (`extract.mjs` → `location-pages.seed.json` → `seed.mjs`).
+- The `api/location-pages` routes check the admin JWT themselves (`lib/verifyAdminRequest.js`). Do the same in new admin APIs.
 - `disabled: true` hides a page. Queries filter with `disabled: { $ne: true }`.
 - Images are uploaded to Vercel Blob. The blob host is allow-listed in `next.config.mjs` under `images.remotePatterns`.
 

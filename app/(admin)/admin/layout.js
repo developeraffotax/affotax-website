@@ -14,6 +14,7 @@ import {
 	BarChartOutlined,
 	DollarOutlined,
 	EditOutlined,
+	EnvironmentOutlined,
 	HistoryOutlined,
 	HomeOutlined,
 	LayoutOutlined,
@@ -251,145 +252,11 @@ export default function RootLayout({ children }) {
 		},
 
 		{
-			key: `page`,
-
-			icon: <TeamOutlined />,
-			label: `Who we help`,
-			children: [
-				{
-					key: "section",
-					label: "Create new",
-					children: [
-						{
-							key: "section0",
-							label: " Create Page",
-							onClick: () => {
-								setDefaultSelectedKeys(["section0"]);
-								setDefaultOpenKeys(["page", "section"]);
-
-								startTransition(() =>
-									router.push("/admin/create-page/create"),
-								);
-							},
-						},
-
-						{
-							key: "section1",
-							label: " Hero Section",
-							onClick: () => {
-								setDefaultSelectedKeys(["section1"]);
-								setDefaultOpenKeys(["page", "section"]);
-
-								startTransition(() =>
-									router.push(
-										"/admin/create-page/hero-section",
-									),
-								);
-							},
-						},
-
-						{
-							key: "section2",
-							label: " Content With Image Section",
-							onClick: () => {
-								setDefaultSelectedKeys(["section2"]);
-								setDefaultOpenKeys(["page", "section"]);
-
-								startTransition(() =>
-									router.push(
-										"/admin/create-page/content-with-image-section",
-									),
-								);
-							},
-						},
-
-						{
-							key: "section3",
-							label: " Our Services Section",
-							onClick: () => {
-								setDefaultSelectedKeys(["section3"]);
-								setDefaultOpenKeys(["page", "section"]);
-
-								router.push(
-									"/admin/create-page/our-services-section",
-								);
-
-								startTransition(() =>
-									router.push(
-										"/admin/create-page/our-services-section",
-									),
-								);
-							},
-						},
-
-						{
-							key: "section4",
-							label: " Why Us Section",
-							onClick: () => {
-								setDefaultSelectedKeys(["section4"]);
-								setDefaultOpenKeys(["page", "section"]);
-
-								router.push(
-									"/admin/create-page/why-choose-us-section",
-								);
-
-								startTransition(() =>
-									router.push(
-										"/admin/create-page/why-choose-us-section",
-									),
-								);
-							},
-						},
-					],
-				},
-
-				{
-					key: "sub4",
-					label: "View Pages",
-					onClick: () => {
-						startTransition(() => router.push("/admin/view-pages"));
-					},
-				},
-			],
-		},
-
-		{
 			type: "divider",
 		},
 
-		{
-			key: `blog`,
-
-			icon: <ReadOutlined />,
-			label: `Blogs`,
-
-			children: [
-				{
-					key: "blog1",
-					label: "Create a new Blog",
-					onClick: () => {
-						setDefaultSelectedKeys(["blog1"]);
-						setDefaultOpenKeys(["blog"]);
-						startTransition(() =>
-							router.push("/admin/create-blog"),
-						);
-					},
-				},
 
 				{
-					key: "blog2",
-					label: "View Blogs",
-					onClick: () => {
-						setDefaultSelectedKeys(["blog2"]);
-						setDefaultOpenKeys(["blog"]);
-
-						startTransition(() => router.push("/admin/view-blogs"));
-					},
-				},
-			],
-		},
-
-		{
 			key: `landing_page`,
 
 			icon: <LayoutOutlined />,
@@ -514,6 +381,185 @@ export default function RootLayout({ children }) {
 						startTransition(() =>
 							router.push("/admin/landing-page/view"),
 						);
+					},
+				},
+			],
+		},
+
+		
+
+
+
+		{
+			key: `page`,
+
+			icon: <TeamOutlined />,
+			label: `Who we help`,
+			children: [
+				{
+					key: "section",
+					label: "Create new",
+					children: [
+						{
+							key: "section0",
+							label: " Create Page",
+							onClick: () => {
+								setDefaultSelectedKeys(["section0"]);
+								setDefaultOpenKeys(["page", "section"]);
+
+								startTransition(() =>
+									router.push("/admin/create-page/create"),
+								);
+							},
+						},
+
+						{
+							key: "section1",
+							label: " Hero Section",
+							onClick: () => {
+								setDefaultSelectedKeys(["section1"]);
+								setDefaultOpenKeys(["page", "section"]);
+
+								startTransition(() =>
+									router.push(
+										"/admin/create-page/hero-section",
+									),
+								);
+							},
+						},
+
+						{
+							key: "section2",
+							label: " Content With Image Section",
+							onClick: () => {
+								setDefaultSelectedKeys(["section2"]);
+								setDefaultOpenKeys(["page", "section"]);
+
+								startTransition(() =>
+									router.push(
+										"/admin/create-page/content-with-image-section",
+									),
+								);
+							},
+						},
+
+						{
+							key: "section3",
+							label: " Our Services Section",
+							onClick: () => {
+								setDefaultSelectedKeys(["section3"]);
+								setDefaultOpenKeys(["page", "section"]);
+
+								router.push(
+									"/admin/create-page/our-services-section",
+								);
+
+								startTransition(() =>
+									router.push(
+										"/admin/create-page/our-services-section",
+									),
+								);
+							},
+						},
+
+						{
+							key: "section4",
+							label: " Why Us Section",
+							onClick: () => {
+								setDefaultSelectedKeys(["section4"]);
+								setDefaultOpenKeys(["page", "section"]);
+
+								router.push(
+									"/admin/create-page/why-choose-us-section",
+								);
+
+								startTransition(() =>
+									router.push(
+										"/admin/create-page/why-choose-us-section",
+									),
+								);
+							},
+						},
+					],
+				},
+
+				{
+					key: "sub4",
+					label: "View Pages",
+					onClick: () => {
+						startTransition(() => router.push("/admin/view-pages"));
+					},
+				},
+			],
+		},
+
+		
+
+		
+
+
+
+		{
+			key: `location_pages`,
+
+			icon: <EnvironmentOutlined />,
+			label: `Location Pages`,
+			children: [
+				{
+					key: "location_pages_create",
+					label: "Create Page",
+					onClick: () => {
+						setDefaultSelectedKeys(["location_pages_create"]);
+						setDefaultOpenKeys(["location_pages"]);
+
+						startTransition(() =>
+							router.push("/admin/location-pages/create"),
+						);
+					},
+				},
+
+				{
+					key: "location_pages_view",
+					label: "View Pages",
+					onClick: () => {
+						setDefaultSelectedKeys(["location_pages_view"]);
+						setDefaultOpenKeys(["location_pages"]);
+
+						startTransition(() =>
+							router.push("/admin/location-pages/view"),
+						);
+					},
+				},
+			],
+		},
+
+		{
+			key: `blog`,
+
+			icon: <ReadOutlined />,
+			label: `Blogs`,
+
+			children: [
+				{
+					key: "blog1",
+					label: "Create a new Blog",
+					onClick: () => {
+						setDefaultSelectedKeys(["blog1"]);
+						setDefaultOpenKeys(["blog"]);
+						startTransition(() =>
+							router.push("/admin/create-blog"),
+						);
+					},
+				},
+
+				{
+					key: "blog2",
+					label: "View Blogs",
+					onClick: () => {
+						setDefaultSelectedKeys(["blog2"]);
+						setDefaultOpenKeys(["blog"]);
+
+						startTransition(() => router.push("/admin/view-blogs"));
 					},
 				},
 			],
