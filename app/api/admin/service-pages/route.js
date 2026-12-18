@@ -4,7 +4,6 @@ import Page from "@/lib/Model/Page/Page";
 import ServicePage from "@/lib/Model/ServicePage/ServicePage";
 import { isAdminRequest, unauthorizedResponse } from "@/lib/verifyAdminRequest";
 import { RESERVED_SLUGS, SLUG_REGEX, cleanKeywords } from "@/lib/adminPageHelpers";
-import { predefinedWhoWeHelpSlugs } from "@/data/constants";
 
 export const dynamic = "force-dynamic";
 
@@ -50,7 +49,7 @@ export async function POST(request) {
 				{ status: 400 }
 			);
 		}
-		if (RESERVED_SLUGS.includes(slug) || predefinedWhoWeHelpSlugs.includes(slug)) {
+		if (RESERVED_SLUGS.includes(slug)) {
 			return Response.json({ message: `"/${slug}" is already used by another page on the site` }, { status: 409 });
 		}
 

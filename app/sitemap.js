@@ -3,6 +3,7 @@ import { connectDB } from "@/lib/connectDB";
 import Blog from "@/lib/Model/Blog";
 import ServicePage from "@/lib/Model/ServicePage/ServicePage";
 import LocationPage from "@/lib/Model/LocationPage/LocationPage";
+import Page from "@/lib/Model/Page/Page";
 
 
 export const revalidate = 12 * 60 * 60;
@@ -10,25 +11,9 @@ export const revalidate = 12 * 60 * 60;
 
 export default async function sitemap() {
 	const locationUrls = [
-		//also adding the static who-we-help sitemap here
-		"https://affotax.com/sole-traders",
-		"https://affotax.com/limited-companies",
-		"https://affotax.com/partnerships",
-		"https://affotax.com/limited-liability-partnerships",
-		"https://affotax.com/contractor-accountants",
-		"https://affotax.com/small-business-accountants",
-		"https://affotax.com/xero-accountants",
-		"https://affotax.com/ecommerce-accountants",
-		"https://affotax.com/property-accountants",
-		"https://affotax.com/freelance-accountants",
-		"https://affotax.com/accountants-near-me",
-		"https://affotax.com/cheap-accountants",
-		
-
 		"https://affotax.com/blog",
 	];
 
-	// Sitemap of static who-we-help pages
 	const mappedLocationUrls = locationUrls.map((el) => {
 		return {
 			url: el,
@@ -40,6 +25,19 @@ export default async function sitemap() {
 
 	// Connecting to db
 	const db = await connectDB();
+
+	// Sitemap of Who We Help Pages (stored in the DB, edited from /admin/view-pages)
+	const whoWeHelpPages = await Page.find({ disabled: { $ne: true } })
+		.select("slug updatedAt")
+		.lean();
+	const whoWeHelpSitemap = whoWeHelpPages
+		.filter((el) => el.slug && !noIndexSlugs.has(el.slug))
+		.map((el) => ({
+			url: `https://affotax.com/${el.slug}`,
+			lastModified: el.updatedAt || new Date(),
+			changeFrequency: "monthly",
+			priority: 0.5,
+		}));
 
 	// Sitemap of Location Pages (stored in the DB, edited from /admin/location-pages)
 	const locationPages = await LocationPage.find({ disabled: { $ne: true } })
@@ -129,6 +127,7 @@ export default async function sitemap() {
 		},
 
 		...mappedLocationUrls,
+		...whoWeHelpSitemap,
 		...locationSitemap,
 		...mappedArr,
 		...blogsSitemap

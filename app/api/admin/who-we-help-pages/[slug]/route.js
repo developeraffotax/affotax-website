@@ -3,23 +3,16 @@ import { connectDB } from "@/lib/connectDB";
 import Page from "@/lib/Model/Page/Page";
 import { isAdminRequest, unauthorizedResponse } from "@/lib/verifyAdminRequest";
 import { cleanKeywords, pick } from "@/lib/adminPageHelpers";
+import { PAGE_FONTS, normalizeHero, normalizeSection, normalizeWhoWeHelpPage } from "@/lib/whoWeHelpPage";
 
 export const dynamic = "force-dynamic";
 
-// HeroSection / OurServicesSection / WhyChooseUsSection may be null: null hides the section on the page.
-const EDITABLE = [
-	"title",
-	"metaTitle",
-	"metaDescription",
-	"keywords",
-	"disabled",
-	"HeroSection",
-	"ContentWithImageSection",
-	"OurServicesSection",
-	"WhyChooseUsSection",
-];
+const SETTINGS = ["title", "metaTitle", "metaDescription", "keywords", "disabled", "font"];
 
-// GET /api/admin/who-we-help-pages/:slug
+// The fixed layout a page had before `sections`; removed once the page is saved with sections.
+const LEGACY_FIELDS = { ContentWithImageSection: "", OurServicesSection: "", WhyChooseUsSection: "" };
+
+// GET /api/admin/who-we-help-pages/:slug -> the page in the editor's shape (see lib/whoWeHelpPage.js)
 export async function GET(request, { params }) {
 	if (!(await isAdminRequest())) return unauthorizedResponse();
 
@@ -27,34 +20,41 @@ export async function GET(request, { params }) {
 	const page = await Page.findOne({ slug: params.slug }).lean();
 	if (!page) return Response.json({ message: "Page not found" }, { status: 404 });
 
-	return Response.json(page);
+	return Response.json(normalizeWhoWeHelpPage(page));
 }
 
-// PUT /api/admin/who-we-help-pages/:slug -> save every section at once
+// PUT /api/admin/who-we-help-pages/:slug -> save the settings, the hero and the sections
 export async function PUT(request, { params }) {
 	if (!(await isAdminRequest())) return unauthorizedResponse();
 
 	const { slug } = params;
 
 	try {
-		const data = pick(await request.json(), EDITABLE);
+		const body = await request.json();
+		const data = pick(body, SETTINGS);
 		if (data.keywords !== undefined) data.keywords = cleanKeywords(data.keywords);
+		if (data.font !== undefined && !PAGE_FONTS.includes(data.font)) data.font = "default";
 
-		for (const key of ["HeroSection", "OurServicesSection", "WhyChooseUsSection"]) {
-			if (data[key]) data[key].slug = slug;
-		}
-		if (Array.isArray(data.ContentWithImageSection)) {
-			data.ContentWithImageSection = data.ContentWithImageSection.map((s) => ({ ...s, slug }));
+		// null hides the hero
+		if (body.HeroSection !== undefined) data.HeroSection = normalizeHero(body.HeroSection);
+
+		const update = { $set: data };
+		if (body.sections !== undefined) {
+			if (!Array.isArray(body.sections)) return Response.json({ message: "sections must be a list" }, { status: 400 });
+			data.sections = body.sections.map(normalizeSection).filter(Boolean);
+			update.$unset = LEGACY_FIELDS;
 		}
 
 		await connectDB();
-		const res = await Page.updateOne({ slug }, { $set: data }, { runValidators: true });
+		// strict "throw": refuse to save rather than silently drop a field the loaded schema doesn't know
+		const res = await Page.updateOne({ slug }, update, { runValidators: true, strict: "throw" });
 		if (res.matchedCount === 0) return Response.json({ message: "Page not found" }, { status: 404 });
 
 		revalidatePath(`/${slug}`);
+		revalidatePath("/sitemap.xml"); // a page hidden or shown again changes the sitemap
 
 		const page = await Page.findOne({ slug }).lean();
-		return Response.json({ success: true, page });
+		return Response.json({ success: true, page: normalizeWhoWeHelpPage(page) });
 	} catch (error) {
 		console.log(error);
 		return Response.json({ message: "Failed to save page" }, { status: 500 });
@@ -71,6 +71,7 @@ export async function DELETE(request, { params }) {
 		if (res.deletedCount === 0) return Response.json({ message: "Page not found" }, { status: 404 });
 
 		revalidatePath(`/${params.slug}`);
+		revalidatePath("/sitemap.xml");
 		return Response.json({ success: true });
 	} catch (error) {
 		console.log(error);

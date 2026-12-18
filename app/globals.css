@@ -280,3 +280,77 @@ body {
 .location-content ol + * {
 	margin-top: 1rem;
 }
+
+/* Who-we-help pages: HTML stored in the DB (components/WhoWeHelp/Template) */
+.who-we-help-rich a,
+.who-we-help-card-text a {
+	color: #f27941;
+	text-decoration: underline;
+}
+.who-we-help-rich ul,
+.who-we-help-rich ol {
+	margin-top: 0.5rem;
+	padding-left: 1.25rem;
+}
+/* A block opens with large text. Lists, sub-headings and any paragraph after them are body size. */
+.who-we-help-rich ul,
+.who-we-help-rich ol,
+.who-we-help-rich ul ~ p,
+.who-we-help-rich ol ~ p,
+.who-we-help-rich h3 ~ p {
+	font-size: 1rem;
+	line-height: 1.5rem;
+	color: #000;
+}
+.who-we-help-rich ul {
+	list-style-type: disc;
+}
+.who-we-help-rich ol {
+	list-style-type: decimal;
+}
+.who-we-help-rich li + li {
+	margin-top: 0.25rem;
+}
+.who-we-help-rich h3 {
+	margin-top: 1rem;
+	font-size: 1.125rem;
+	line-height: 1.75rem;
+	font-weight: 600;
+	color: #000;
+}
+/* a second heading inside a block, drawn like the block's own heading */
+.who-we-help-rich h2 {
+	margin-top: 1rem;
+	font-size: 1.5rem;
+	line-height: 1.625;
+	font-weight: 700;
+	color: transparent;
+	background-image: linear-gradient(to bottom right, #c2410c, #f97316 50%, #9a3412);
+	-webkit-background-clip: text;
+	background-clip: text;
+}
+@media (min-width: 640px) {
+	.who-we-help-rich h2 {
+		font-size: 2.25rem;
+		line-height: 2.5rem;
+	}
+}
+.who-we-help-rich .ql-align-center {
+	text-align: center;
+}
+.who-we-help-rich .ql-align-right {
+	text-align: right;
+}
+/* text of a why-choose-us card: centred, with any list left-aligned underneath */
+.who-we-help-card-text ul,
+.who-we-help-card-text ol {
+	margin-top: 1rem;
+	margin-left: 2rem;
+	text-align: start;
+}
+.who-we-help-card-text ul {
+	list-style-type: disc;
+}
+.who-we-help-card-text ol {
+	list-style-type: decimal;
+}

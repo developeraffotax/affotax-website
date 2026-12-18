@@ -6,6 +6,7 @@ import SubmitBtn from "./SubmitBtn";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { useFormState } from "react-dom";
+import { QUOTE_FORM_ID } from "@/lib/whoWeHelpPage";
 
 
 
@@ -48,7 +49,7 @@ export default function InstantQuoteForm({bg_gradient= 'bg-gradient-to-br'}) {
   };
 	return (
 		<>
-			<div className={`flex flex-col items-center  py-12 px-80 max-2xl:px-40 max-xl:px-10    ${bg_gradient} from-orange-300/5 to-orange-900/20`} ref={ref}>
+			<div className={`flex flex-col items-center  py-12 px-80 max-2xl:px-40 max-xl:px-10    ${bg_gradient} from-orange-300/5 to-orange-900/20`} ref={ref} id={QUOTE_FORM_ID}>
 				<div>
 					<h2 className="font-poppins  text-transparent font-bold text-4xl leading-relaxed text-center bg-gradient-to-br from-orange-700 via-orange-500 via-50% to-orange-800 bg-clip-text">
                     Instant Quote!
@@ -206,12 +207,19 @@ export default function InstantQuoteForm({bg_gradient= 'bg-gradient-to-br'}) {
 										<option>No</option>
 									</select>
 								</div>
+
+								{/* honeypot: people never fill this in, bots do */}
+								<div className="flex items-center w-full ">
+									<input type="hidden" name="hidden" />
+								</div>
 							</div>
 
 							<SubmitBtn />
 						</form>
 					</div>
 				</div>
+
+				{formState?.error && <p className="text-red-500 text-sm">Failed to send message! Please fill all the fields</p>}
 
 				{success && (
 					<p className="text-sm font-poppins text-emerald-500  ">
