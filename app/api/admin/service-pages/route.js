@@ -15,6 +15,10 @@ export async function GET() {
 	// a page without a link holds the /pricing page's checkout prices; the Pricing Page editor manages it
 	const pages = await ServicePage.find({ link: { $nin: [null, ""] } }, { link: 1, title: 1, metaTitle: 1, disabled: 1, pageType: 1, "prices._id": 1 }).lean();
 
+	// service pages first, then the landing pages' prices; the sort is stable, so each group keeps its order
+	const typeRank = (p) => (p.pageType === "pricing_only" ? 1 : 0);
+	pages.sort((a, b) => typeRank(a) - typeRank(b));
+
 	return Response.json(
 		pages.map((p) => ({
 			_id: p._id,
