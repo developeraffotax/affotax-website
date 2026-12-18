@@ -46,7 +46,7 @@ The `@/*` import alias points to the repo root (see `jsconfig.json`).
 - `components/`: UI, grouped by feature. Some folder names contain spaces (`components/Landing Page`, `components/About Us`), so quote those paths in shell commands.
 - `lib/`:
   - `connectDB.js`: a cached Mongoose connection. Call `await connectDB()` before any query.
-  - `Model/`: the Mongoose schemas. Always export them as `mongoose.models.X || mongoose.model("X", schema)`.
+  - `Model/`: the Mongoose schemas. Always export them as `mongoose.models.X || mongoose.model("X", schema)`. That export keeps the first compiled model for as long as the dev server runs, so restart `npm run dev` after changing a schema; until then fields the old schema lacks are not saved.
   - Mail helpers: `sendMail`, `sendQuoteMail`, `sendInstantQuoteMail`, `sendPaymentMail`. They use nodemailer over Gmail.
   - Editors: `Editor.jsx`, `TinyMCE.jsx`, `CustomEditor/`.
   - Traffic-source helpers (see below).
@@ -54,7 +54,7 @@ The `@/*` import alias points to the repo root (see `jsconfig.json`).
 - `data/`: static data:
   - `schemaLD.js`: the JSON-LD schema.
   - `constants.js`: `noIndexSlugs`.
-  - Who-we-help metadata.
+  - `metadataWhowehelp.js`: old who-we-help metadata, no longer used (it is now on the `Page` documents).
   - Legacy service and package data.
 - `middleware.js`: two jobs:
   - It guards `/admin/*` by checking the JWT in the `token` cookie.
@@ -67,17 +67,19 @@ Most pages are `force-static`. They use `generateStaticParams`, which reads Mong
 - `ServicePage` (`lib/Model/ServicePage`) has a `pageType` of either `service` or `pricing_only`. It holds `prices[]`, which contain `addOns[]`, plus benefits, FAQs and `suggestedPackages`.
   - Service pages are served at `/<link>`.
   - Pricing-only pages for landing pages use a `landing-<slug>` link (see `lib/getPageSlug.js`).
-- `Page` (`lib/Model/Page`) holds the who-we-help pages that the CMS builds. They are rendered with `components/WhoWeHelp/Template`.
-- `app/(user)/(services)/[slug]/page.js` handles three kinds of slug:
-  - Service-page links.
-  - `Page` slugs.
-  - A hardcoded list of predefined who-we-help slugs. Each has its own component under `components/WhoWeHelp/<Name>/` and its metadata inline.
+- `Page` (`lib/Model/Page`) holds every who-we-help page. They are served at `/<slug>`, rendered with `components/WhoWeHelp/Template` and listed in `app/sitemap.js` from the DB.
+  - A page is a hero plus an ordered list of `sections`. Each section has a `kind` (`content`, `steps`, `services` or `whyChooseUs`) and, for some kinds, a layout. `lib/whoWeHelpPage.js` lists the kinds and layouts and holds `normalizeWhoWeHelpPage`; the route, the admin API and the editor all read pages through it.
+  - Read `Page` documents with `.lean()`. Pages saved before sections existed keep the old fields (`ContentWithImageSection`, `OurServicesSection`, `WhyChooseUsSection`). `normalizeWhoWeHelpPage` reads those as sections, and the first save in the editor converts the page.
+  - Fields that hold HTML are styled by the `.who-we-help-rich` and `.who-we-help-card-text` rules in `app/globals.css`.
+  - The 12 original hand-written pages were migrated with `scripts/who-we-help-pages/` (`extract.mjs` → `who-we-help-pages.seed.json` → `seed.mjs`). **Seed a database before deploying this code against it.** These URLs now exist only as `Page` documents, and a URL requested while its page is missing stays cached as a 404 until the page is saved in the admin or the site is rebuilt.
+- `app/(user)/(services)/[slug]/page.js` handles two kinds of slug: service-page links first, then `Page` slugs.
 - `LandingPage` (`lib/Model/LandingPage`) is served at `/services/[slug]`. Its `PricingSection.first/second/third` (the UI) map by position to `prices[0..2]` of the `landing-<slug>` service page (what Stripe charges). `lib/landingPricingSync.js` keeps the two in step: saving landing pricing updates the service prices in place, keeping their `_id`s. Saving the service page's packages copies them back. Synced fields: price, package name, and description (`pkgTurnover` ↔ `priceContent`).
 - `Blog` posts are written at `/admin/create-blog` and edited at `/admin/view-blogs/edit/<_id>` (`components/Admin/Blogs/BlogEditor.jsx`, TinyMCE). They save through `api/admin/blogs` and `api/admin/blogs/[id]`, which revalidate the post URL (old and new when the slug changes), `/blog` and the sitemap. There is no draft state: a post is public once created.
 - `UploadImage` in `actions/blog.js` is the upload action every admin image field uses, and it checks the admin token.
 - `Homepage`, `PricingPage` and `Blog` back `/`, `/pricing` and `/blog/[slug]`. The homepage editor (`/admin/homepage/update`, `api/admin/homepage`) shows only fields the homepage renders. The hero heading and image are hard-coded in `components/Home/Subpages/HomeTop.jsx`; the API saves section fields one by one, so stored fields it doesn't show are kept.
 - `LocationPage` (`lib/Model/LocationPage`) is served at `/location/[slug]` through `components/Location/LocationTemplate.jsx`. It is edited at `/admin/location-pages` through `api/location-pages`, which revalidates `/location/<slug>` and the sitemap. `app/sitemap.js` lists these pages from the DB. The original JSX pages were migrated with `scripts/location-pages/` (`extract.mjs` → `location-pages.seed.json` → `seed.mjs`).
-- Landing and who-we-help pages are each edited on one screen: `/admin/landing-page/edit?slug=` and `/admin/who-we-help/edit?slug=`. With no slug, the screen creates a new page. They save the whole document through `api/admin/landing-pages/[slug]` and `api/admin/who-we-help-pages/[slug]`. Who-we-help sections set to `null` are hidden. Landing sections must never be `null`, because the landing components crash on it. The old step-by-step pages under `/admin/create-page/*` and `/admin/landing-page/<section>` were removed; `next.config.mjs` redirects them to these editors.
+- `app/sitemap.js` is cached for 12 hours. The admin APIs call `revalidatePath("/sitemap.xml")`, but under `next start` Next 14.2 revalidates only pages on demand, not cached route handlers. A new or removed page can take up to 12 hours to change the sitemap.
+- Landing and who-we-help pages are each edited on one screen: `/admin/landing-page/edit?slug=` and `/admin/who-we-help/edit?slug=`. With no slug, the screen creates a new page. They save the whole document through `api/admin/landing-pages/[slug]` and `api/admin/who-we-help-pages/[slug]`. On a who-we-help page the editor adds, removes and reorders the sections, and a hero set to `null` is hidden. Landing sections must never be `null`, because the landing components crash on it. The old step-by-step pages under `/admin/create-page/*` and `/admin/landing-page/<section>` were removed; `next.config.mjs` redirects them to these editors.
 - Service pages are edited on one screen at `/admin/service-page/create?page=<link>` (no `page` creates one) through `api/admin/service-pages` and `api/admin/service-pages/[slug]` (GET, PUT, DELETE). The editor sends only the top-level fields that changed. The PUT normalises prices (they must be plain numbers for Stripe) and keeps price and add-on `_id`s. When packages are removed, it pulls them from other pages' `suggestedPackages`. For `landing-` links it copies the prices back to the landing page. DELETE refuses a `landing-` page whose landing page still exists. The ServicePage with no `link` holds the `/pricing` page's checkout prices, and the service list hides it. `/admin/pricing-page/edit` saves through `api/admin/pricing-page`, which updates `PricingPage` and those three prices in place in one transaction. The price `_id`s are hard-coded in `components/Home/Subpages/ChoosePackage/ChoosePackage.jsx`.
 - Shared admin editor building blocks live in `components/Admin/shared/`: `editor.jsx` (`useEditorDoc`, `EditorShell`, `EditorSection`), `fields.jsx`, `RichTextField.jsx`, `NewPageForm.jsx`, `PagesTable.jsx` and `PricingTiersEditor.jsx` (the three-package table used by landing pages and the pricing page).
 - The `api/location-pages` routes check the admin JWT themselves (`lib/verifyAdminRequest.js`). Do the same in new admin APIs.

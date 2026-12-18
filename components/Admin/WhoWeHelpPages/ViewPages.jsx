@@ -6,7 +6,7 @@ import axios from "axios";
 export default function ViewPages() {
 	return (
 		<PagesTable
-			listUrl="/api/get-all-pages"
+			listUrl="/api/admin/who-we-help-pages"
 			publicHref={(slug) => `/${slug}`}
 			editHref={(slug) => `/admin/who-we-help/edit?slug=${slug}`}
 			createHref="/admin/who-we-help/edit"

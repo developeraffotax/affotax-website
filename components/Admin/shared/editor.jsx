@@ -109,8 +109,11 @@ export function EditorShell({ title, subtitle, viewHref, saving, dirty, onSave, 
 	);
 }
 
-/** One card per page section. Pass `enabled` + `onToggle` to show an on/off switch. */
-export function EditorSection({ id, title, description, enabled, onToggle, children }) {
+/**
+ * One card per page section. Pass `enabled` + `onToggle` to show an on/off switch;
+ * `extra` is shown at the right of the card header (e.g. move / remove buttons).
+ */
+export function EditorSection({ id, title, description, enabled, onToggle, extra, children }) {
 	const hasToggle = typeof onToggle === "function";
 	const off = hasToggle && !enabled;
 
@@ -121,6 +124,7 @@ export function EditorSection({ id, title, description, enabled, onToggle, child
 					<h2 className="m-0 font-poppins text-base font-semibold text-slate-800">{title}</h2>
 					{description && <p className="m-0 mt-0.5 text-xs text-slate-400">{description}</p>}
 				</div>
+				{extra}
 				{hasToggle && (
 					<span className="flex items-center gap-2 text-xs text-slate-500">
 						{enabled ? "Shown on page" : "Hidden"}

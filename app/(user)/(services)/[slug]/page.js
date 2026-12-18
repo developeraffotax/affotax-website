@@ -2,31 +2,26 @@
 
 
 
+import { cache } from "react";
 import Service from "@/components/Services/Service/Service";
-import ContractorAccountants from "@/components/WhoWeHelp/ContractorAccountants";
-import LimitedCompanies from "@/components/WhoWeHelp/LimitedCompanies";
-import LimitedLiabilityPartnership from "@/components/WhoWeHelp/LimitedLiabilityPartnership";
-import Partnerships from "@/components/WhoWeHelp/Partnerships";
-import SmallBusinessAccountants from "@/components/WhoWeHelp/SmallBusinessAccountants";
-import SoleTraders from "@/components/WhoWeHelp/SoleTraders";
-import XeroAccountants from "@/components/WhoWeHelp/XeroAccountants";
-import EcommerceAccountants from "@/components/WhoWeHelp/EcommerceAccountants";
-import PropertyAccountants from "@/components/WhoWeHelp/PropertyAccountants";
-import FreelanceAccountants from "@/components/WhoWeHelp/FreelanceAccountants";
-import AccountantsNearMe from "@/components/WhoWeHelp/AccountantsNearMe";
-import CheapAccountants from "@/components/WhoWeHelp/CheapAccountants";
 
 import { notFound } from "next/navigation";
 import { connectDB } from "@/lib/connectDB";
 import ServicePage from "@/lib/Model/ServicePage/ServicePage";
 import Page from "@/lib/Model/Page/Page";
 import Template from "@/components/WhoWeHelp/Template";
-import { noIndexSlugs, predefinedWhoWeHelpSlugs } from "@/data/constants";
+import { noIndexSlugs } from "@/data/constants";
+import { normalizeWhoWeHelpPage } from "@/lib/whoWeHelpPage";
 
 export const dynamic = "force-static";
- 
 
- 
+// A who-we-help page from the DB, in the shape the template takes. Cached, so generateMetadata
+// and the page share one query.
+const getWhoWeHelpPage = cache(async (slug) => {
+  await connectDB();
+  const page = await Page.findOne({ slug, disabled: { $ne: true } }).lean();
+  return page ? normalizeWhoWeHelpPage(page) : null;
+});
 
 /* ======================================================
    STATIC PARAMS
@@ -39,14 +34,9 @@ export async function generateStaticParams() {
   console.log("SERVICES", services)
   const pages = await Page.find({disabled: { $ne: true },}).select("slug");
 
-  const predefined = predefinedWhoWeHelpSlugs;
-
-  const dynamicSlugs = [
-    ...services.map((s) => s.link),
-    ...pages.map((p) => p.slug),
+  const allSlugs = [
+    ...new Set([...services.map((s) => s.link), ...pages.map((p) => p.slug)]),
   ];
-
-  const allSlugs = [...new Set([...predefined, ...dynamicSlugs])];
 
   return allSlugs.map((slug) => ({ slug }));
 }
@@ -54,81 +44,6 @@ export async function generateStaticParams() {
 /* ======================================================
    METADATA
 ====================================================== */
-
-const staticMeta = {
-  "sole-traders": {
-    title: "UK Sole Traders Services for Accounting & Tax Filing",
-    description:
-      "UK sole trader business with Affotax's expert accounting and tax filing services.",
-    keywords: ["sole traders"],
-  },
-  "limited-companies": {
-    title: "Expert Accounting & Tax Services for Limited Companies",
-    description:
-      "Limited Company accounting, VAT returns, bookkeeping & tax services.",
-    keywords: ["limited companies"],
-  },
-  "partnerships": {
-    title: "Affordable Accounting Solutions for UK Partnerships",
-    description:
-      "Personalised accounting services for partnerships in the UK.",
-    keywords: ["partnerships"],
-  },
-  "limited-liability-partnerships": {
-    title: "Accounting & Tax Services for LLPs in the UK",
-    description:
-      "Expert accounting and tax solutions for UK LLPs.",
-    keywords: ["limited liability partnerships"],
-  },
-  "contractor-accountants": {
-    title: "Contractor Accounting & Tax Filing Services",
-    description:
-      "IR35 compliance, tax planning, and contractor accounting services.",
-    keywords: ["contractor accountants"],
-  },
-  "small-business-accountants": {
-    title: "UK Accounting & Tax Services for Small Businesses",
-    description:
-      "Expert accounting and tax planning for small businesses.",
-    keywords: ["accountants for small business"],
-  },
-  "xero-accountants": {
-    title: "Xero Accountants UK - Tax Filing Experts",
-    description:
-      "Certified Xero accountants helping with HMRC compliance.",
-    keywords: ["xero accountants"],
-  },
-  "ecommerce-accountants": {
-    title: "Accountants For Ecommerce Businesses",
-    description:
-      "Specialist ecommerce accountants for Amazon, Shopify & online sellers.",
-    keywords: ["ecommerce accountants"],
-  },
-  "property-accountants": {
-    title: "Property Accountants in UK",
-    description:
-      "Property accounting services for landlords and investors.",
-    keywords: ["property accountant"],
-  },
-  "freelance-accountants": {
-    title: "Expert Accountants for Freelancers",
-    description:
-      "Dedicated accounting support for freelancers.",
-    keywords: ["freelance accountant"],
-  },
-  "accountants-near-me": {
-    title: "Affordable Accounting Services Near You",
-    description:
-      "Find professional accountants near you in the UK.",
-    keywords: ["accountancy near me"],
-  },
-  "cheap-accountants": {
-    title: "Cheap Online Accountants in the UK",
-    description:
-      "Affordable accounting services for individuals and businesses.",
-    keywords: ["cheap accountants"],
-  },
-};
 
 export async function generateMetadata({ params }) {
   const slug = params.slug;
@@ -141,14 +56,6 @@ export async function generateMetadata({ params }) {
         index: false,
         follow: true,
       },
-    };
-  }
-
-  if (staticMeta[slug]) {
-    return {
-      ...staticMeta[slug],
-      metadataBase: new URL("https://affotax.com"),
-      alternates: { canonical: `/${slug}` },
     };
   }
 
@@ -169,7 +76,7 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  const page = await Page.findOne({ slug , disabled: { $ne: true },});
+  const page = await getWhoWeHelpPage(slug);
   if (page) {
     return {
       title: page.metaTitle,
@@ -187,29 +94,8 @@ export async function generateMetadata({ params }) {
    PAGE RENDERING
 ====================================================== */
 
-const staticPages = {
-  "sole-traders": SoleTraders,
-  "limited-companies": LimitedCompanies,
-  partnerships: Partnerships,
-  "limited-liability-partnerships": LimitedLiabilityPartnership,
-  "contractor-accountants": ContractorAccountants,
-  "small-business-accountants": SmallBusinessAccountants,
-  "xero-accountants": XeroAccountants,
-  "ecommerce-accountants": EcommerceAccountants,
-  "property-accountants": PropertyAccountants,
-  "freelance-accountants": FreelanceAccountants,
-  "accountants-near-me": AccountantsNearMe,
-  "cheap-accountants": CheapAccountants,
-};
-
 export default async function ServicesPage({ params }) {
   const slug = params.slug;
-
-  // Static components
-  if (staticPages[slug]) {
-    const Component = staticPages[slug];
-    return <Component />;
-  }
 
   await connectDB();
 
@@ -221,12 +107,10 @@ export default async function ServicesPage({ params }) {
     );
   }
 
-  // CMS Page
-  const page = await Page.findOne({ slug, disabled: { $ne: true }, });
+  // Who-we-help page
+  const page = await getWhoWeHelpPage(slug);
   if (page) {
-    return (
-      <Template jsonPage={JSON.stringify(page)} />
-    );
+    return <Template page={page} />;
   }
 
   notFound();

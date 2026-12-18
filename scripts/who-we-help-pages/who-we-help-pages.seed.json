@@ -1,0 +1,1809 @@
+[
+	{
+		"slug": "sole-traders",
+		"title": "Sole Traders",
+		"disabled": false,
+		"metaTitle": "UK Sole Traders Services for Accounting & Tax Filing",
+		"metaDescription": "UK sole trader business with Affotax's expert accounting and tax filing services.",
+		"keywords": [
+			"sole traders"
+		],
+		"font": "default",
+		"HeroSection": {
+			"heading": "UK Sole Traders Services for Accounting & Tax Filing",
+			"html": "<p>Are you a sole trader navigating the excitement of owning your own business and the challenge of managing paperwork? <strong>At Affotax,</strong> we understand your unique needs and are here to simplify your accounting and tax filing processes. Get a quote today and let us help you focus on growing your business.</p><p><br></p><p>Register as soon as you start trading or receiving income to comply with HMRC regulations and avoid penalties.</p>",
+			"image": {
+				"url": "/Accountant1.png",
+				"alt": "",
+				"width": 2000,
+				"height": 2000
+			},
+			"btnText": "Get a Quote",
+			"btnLink": "/contact-us",
+			"btnAnimate": true
+		},
+		"sections": [
+			{
+				"kind": "content",
+				"layout": "blob",
+				"heading": "What is a Sole Trader?",
+				"html": "<p>A sole trader is the simplest form of business structure in the UK, where a single individual owns and operates the business. This structure offers full control over decision-making and management but also means personal responsibility for all business debts and liabilities.</p><h3>Tax Payments and Key Dates for Sole Traders</h3><ul><li><strong>31st January:</strong> Deadline for filing self-assessment tax returns and paying any due tax for the previous tax year.</li><li><strong>31st July:</strong> Second payment on account due.</li><li><strong>5th October:</strong> Deadline for registering as a sole trader with HMRC.</li></ul>",
+				"image": {
+					"url": "/soleTraderman.png",
+					"alt": "",
+					"width": 890,
+					"height": 1200
+				},
+				"imagePosition": "Left",
+				"imageWidth": 30
+			},
+			{
+				"kind": "steps",
+				"heading": "How to Get Started as a Sole Trader?",
+				"description": "We can have you all set up in just in four simple steps…",
+				"items": [
+					{
+						"title": "Registration",
+						"content": "Register as a sole trader with HMRC"
+					},
+					{
+						"title": "Bank Account",
+						"content": "Open a separate bank account for business transactions"
+					},
+					{
+						"title": "Insurance",
+						"content": "Obtain necessary insurance coverage"
+					},
+					{
+						"title": "Record Keeping",
+						"content": "Set up a system for accurate financial records"
+					}
+				]
+			},
+			{
+				"kind": "whyChooseUs",
+				"heading": "Why Choose Us for Your Sole Trader Accounting Needs?",
+				"description": "We have helped over 3,000+ businesses in the UK to thrive.",
+				"items": [
+					{
+						"title": "Simplified Accounting",
+						"content": "We take the burden of accounting off your shoulders, managing your daily business transactions, including receipts and invoices, through user-friendly cloud-based applications.",
+						"image": {
+							"url": "/1.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Tax-Related Expertise",
+						"content": "We ensure you receive all applicable deductions and allowances, reducing your tax burden. Stay updated with the latest tax laws affecting sole traders in the UK.",
+						"image": {
+							"url": "/2.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "HMRC Compliance",
+						"content": "We handle all communication with HMRC, ensuring you never miss a deadline or incur penalties.",
+						"image": {
+							"url": "/3.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Strategic Planning",
+						"content": "Receive valuable financial advice tailored to your business, helping you set realistic goals, make informed decisions, and plan for the future.",
+						"image": {
+							"url": "/4.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Simple bookkeeping software",
+						"content": "Pandle was developed for our clients, and is now used by over 90,000 businesses around the world. Our bookkeeping team will regularly review your entries to ensure they're accurate.",
+						"image": {
+							"url": "/6.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Unlimited Support",
+						"content": "At Affotax, we understand that your financial journey doesn't stop after our initial consultation. That's why we offer unlimited support to our clients, ensuring you have peace of mind knowing that expert guidance is always just a phone call or email away.",
+						"image": {
+							"url": "/5.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					}
+				]
+			},
+			{
+				"kind": "services",
+				"layout": "grid",
+				"heading": "Our Services for Sole Traders",
+				"description": "We provide comprehensive online accountancy services for sole traders",
+				"items": [
+					{
+						"title": "Accounts",
+						"content": "Maintaining accurate financial records to meet regulatory requirements."
+					},
+					{
+						"title": "Corporation Tax",
+						"content": "Guidance on corporation tax for potential future incorporation."
+					},
+					{
+						"title": "Booking & VAT",
+						"content": "Efficient payroll management to ensure compliance"
+					},
+					{
+						"title": "Payroll",
+						"content": "Detailed bookkeeping services and VAT management"
+					},
+					{
+						"title": "Self Assessment",
+						"content": "Assistance in preparing and filing self-assessment tax returnss"
+					},
+					{
+						"title": "Company Formation",
+						"content": "Support in transitioning from a sole trader to a limited company."
+					}
+				],
+				"note": ""
+			},
+			{
+				"kind": "content",
+				"layout": "plain",
+				"heading": "Pros and Cons of Setting Your Business Up as a Sole Trader",
+				"html": "<h3>Pros</h3><ul><li>Full control over business decisions.</li><li>Simple and cost-effective setup process.</li><li>Fewer administrative burdens.</li></ul><h3>Cons</h3><ul><li>Unlimited liability for business debts.</li><li>Potentially higher personal tax rates on profits.</li><li>Challenges in raising capital and expanding.</li></ul>",
+				"image": {
+					"url": "/pros.png",
+					"alt": "",
+					"width": 2000,
+					"height": 2000
+				},
+				"imagePosition": "Right",
+				"imageWidth": 30
+			},
+			{
+				"kind": "content",
+				"layout": "card",
+				"heading": "Benefits You Can Expect",
+				"html": "<ul><li><strong>Focus on Your Business :</strong> Free up your time and energy by letting us handle accounting and tax complexities.</li><li><strong>Reduce Stress :</strong> Rest easy knowing your finances are in good hands and compliant with HMRC regulations.</li><li><strong>Maximise Profits :</strong> Benefit from our tax optimisation strategies and financial insights.</li><li><strong>Gain Control: :</strong> Our comprehensive reports provide an accurate picture of your business's financial performance.</li><li><strong>Make Informed Decisions :</strong> Strategic financial advice tailored to your business goals.</li></ul>",
+				"image": {
+					"url": "/smallbiz2.png",
+					"alt": "",
+					"width": 2000,
+					"height": 2000
+				},
+				"imagePosition": "Left",
+				"imageWidth": 30
+			},
+			{
+				"kind": "content",
+				"layout": "card",
+				"heading": "Company Registration Issues",
+				"html": "<p>If planning to transition to a limited company, consider the implications of company formation, corporation tax, and the benefits of limited liability protection.</p>",
+				"image": {
+					"url": "/problems.png",
+					"alt": "",
+					"width": 2000,
+					"height": 2000
+				},
+				"imagePosition": "Left",
+				"imageWidth": 30
+			}
+		]
+	},
+	{
+		"slug": "limited-companies",
+		"title": "Limited Companies",
+		"disabled": false,
+		"metaTitle": "Expert Accounting & Tax Services for Limited Companies",
+		"metaDescription": "Limited Company accounting, VAT returns, bookkeeping & tax services.",
+		"keywords": [
+			"limited companies"
+		],
+		"font": "poppins",
+		"HeroSection": {
+			"heading": "Expert Accounting & Accountant for Limited Company",
+			"html": "<p>Operating a Limited Company in the UK brings with it exciting opportunities, yet also complicated financial responsibilities. Staying abreast of bookkeeping deadlines and regulations can become overwhelming, taking your valuable time and keeping you away from <strong>expanding your business.</strong></p><p><br></p><p>At Affotax, our team of chartered accountants is dedicated to offering comprehensive accounting and tax filing services designed specifically to Limited Companies. Let us ease your burden, making sure your finances are in order and you maximise tax efficiency - while staying informed and in control!</p>",
+			"image": {
+				"url": "/Accountant1.png",
+				"alt": "",
+				"width": 2000,
+				"height": 2000
+			},
+			"btnText": "Get a Quote",
+			"btnLink": "/contact-us",
+			"btnAnimate": true
+		},
+		"sections": [
+			{
+				"kind": "content",
+				"layout": "blob",
+				"heading": "What is a Limited Company?",
+				"html": "<p>A limited company is a type of business structure where the company is considered a separate legal entity from its owners (shareholders). This means that the company itself can own assets, incur liabilities, and is responsible for its debts. The main advantage of a limited company is the protection it offers to its shareholders, limiting their personal liability to the amount they invested in the company. This structure is popular among businesses looking to grow and scale due to its flexibility in raising capital and the professional image it projects.</p>",
+				"image": {
+					"url": "/soleTraderman.png",
+					"alt": "",
+					"width": 890,
+					"height": 1200
+				},
+				"imagePosition": "Left",
+				"imageWidth": 30
+			},
+			{
+				"kind": "steps",
+				"heading": "Why choose Affotax for your Limited Company?",
+				"description": "",
+				"items": [
+					{
+						"title": "Dedicated account manager",
+						"content": "You will have a dedicated point of contact within our firm who knows about and understands your business, ready to address your queries or concerns."
+					},
+					{
+						"title": "Proactive & timely service",
+						"content": "We stay informed about deadlines and will keep you up-to-date about upcoming filings and tax obligations, providing regular updates so you won't have to worry about missed dates or penalties."
+					},
+					{
+						"title": "Cloud-based technology",
+						"content": "We use secure and user-friendly cloud accounting software that facilitates seamless collaboration and real-time access to your financial data."
+					},
+					{
+						"title": "Competitive fees & transparent pricing",
+						"content": "We offer various service packages to meet the needs of businesses at highly competitive fees and transparent pricing structures."
+					},
+					{
+						"title": "Focus on your business growth",
+						"content": "By handling all accounting and tax matters efficiently, we give you more time to devote yourself to growing and running a successful Limited Company."
+					}
+				]
+			},
+			{
+				"kind": "whyChooseUs",
+				"heading": "Why Choose Us for Your Sole Trader Accounting Needs?",
+				"description": "We have helped over 3,000+ businesses in the UK to thrive.",
+				"items": [
+					{
+						"title": "Simplified bookkeeping & payroll",
+						"content": "We handle all your bookkeeping needs from recording transactions to reconciling accounts to managing payroll and auto-enrolment pensions, all using cloud accounting software for easy access and real-time financial insights.",
+						"image": {
+							"url": "/1.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Dividend planning & tax advice",
+						"content": "At Affotax, we specialise in structuring businesses finances to maximise tax efficiency. We help you find your way around dividend payments efficiently to reduce overall tax liabilities.",
+						"image": {
+							"url": "/2.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Annual accounts & corporation tax returns",
+						"content": "Our experienced accountants will ensure your annual accounts (including CT600 forms) comply with Companies House and HMRC regulations while also identifying all available tax deductions to reduce your corporation tax bill..",
+						"image": {
+							"url": "/3.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "VAT returns",
+						"content": "We take care in managing and filing for VAT calculations and submissions on time - whether standard-rated, flat rate or VAT registered overseas. We're here to guide you through complex VAT rules while helping to avoid penalties along the way.",
+						"image": {
+							"url": "/4.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Financial reporting & business insights",
+						"content": "At Affotax, we go beyond simple bookkeeping by translating your financial data into clear, actionable insights so you can make informed business decisions and track growth effectively.",
+						"image": {
+							"url": "/6.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Unlimited Support",
+						"content": "At Affotax, we understand that your financial journey doesn't stop after our initial consultation. That's why we offer unlimited support to our clients, ensuring you have peace of mind knowing that expert guidance is always just a phone call or email away.",
+						"image": {
+							"url": "/5.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					}
+				]
+			},
+			{
+				"kind": "services",
+				"layout": "grid",
+				"heading": "Our Services for Limited Companies",
+				"description": "We provide comprehensive online accountancy services for Limited Companies",
+				"items": [
+					{
+						"title": "Accounts",
+						"content": "Maintaining accurate financial records to meet regulatory requirements."
+					},
+					{
+						"title": "Corporation Tax",
+						"content": "Guidance on corporation tax for potential future incorporation."
+					},
+					{
+						"title": "Booking & VAT",
+						"content": "Efficient payroll management to ensure compliance"
+					},
+					{
+						"title": "Payroll",
+						"content": "Detailed bookkeeping services and VAT management"
+					},
+					{
+						"title": "Self Assessment",
+						"content": "Assistance in preparing and filing self-assessment tax returnss"
+					},
+					{
+						"title": "Company Formation",
+						"content": "Support in transitioning from a sole trader to a limited company."
+					}
+				],
+				"note": ""
+			}
+		]
+	},
+	{
+		"slug": "partnerships",
+		"title": "Partnerships",
+		"disabled": false,
+		"metaTitle": "Affordable Accounting Solutions for UK Partnerships",
+		"metaDescription": "Personalised accounting services for partnerships in the UK.",
+		"keywords": [
+			"partnerships"
+		],
+		"font": "default",
+		"HeroSection": {
+			"heading": "Empowering Partnerships | Affordable Accounting Solutions",
+			"html": "<p>Affotax recognizes the distinct financial requirements of partnerships, regardless of their stage. Our skilled accountants, based in the UK, offer a full range of services to enhance your financial processes and optimise profits. Whether you're just starting out or have an established partnership, Affotax is here to help.</p><p><br></p>",
+			"image": {
+				"url": "/Accountant1.png",
+				"alt": "",
+				"width": 2000,
+				"height": 2000
+			},
+			"btnText": "Get a Quote",
+			"btnLink": "/contact-us",
+			"btnAnimate": true
+		},
+		"sections": [
+			{
+				"kind": "whyChooseUs",
+				"heading": "Here's how we can help your partnership thrive",
+				"description": "We have helped over 3,000+ businesses in the UK to thrive.",
+				"items": [
+					{
+						"title": "Personalised accounting solutions",
+						"content": "<p>We offer personalised accounting solutions that align precisely with your requirements. We'll collaborate with you to design a tailored system that includes:</p><ul><li>A well-defined profit-sharing structure</li><li>Efficient management of partner contributions and distributions</li><li>Streamlined record-keeping practices to enhance operations</li></ul>",
+						"image": {
+							"url": "/1.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Tax planning and compliance",
+						"content": "Navigating UK tax rules can be tricky and time-wasting. Our team of experts will make sure your partnership meets all tax obligations, such as Self Assessment and Corporation Tax. We'll also work hard to reduce your tax bill and find ways to save you money.",
+						"image": {
+							"url": "/2.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Profit and loss management",
+						"content": "Get a clear picture of how your partnership is doing financially with our timely and accurate Profit and Loss statements. We'll help you analyse your income, expenses, and partner distributions so you can make smart decisions about your finances and boost performance.",
+						"image": {
+							"url": "/3.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Succession planning",
+						"content": "Prepare for the future by having a succession plan in place. We can assist in developing strategies to minimise disruption and protect your business in case a partner leaves or retires. This plan ensures a smooth transition and protects your business's long-term success.",
+						"image": {
+							"url": "/4.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Business partnership agreements",
+						"content": "Protect your business with a comprehensive partnership agreement. Our team can help create or review existing agreements, clarifying roles, duties, profit distribution, and conflict resolution processes. This ensures everyone knows their place and how disputes will be handled.",
+						"image": {
+							"url": "/6.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Cash flow management",
+						"content": "Our experts will help you keep your cash flow healthy. We'll develop strategies to improve your cash flow forecasts and help you control your expenses.",
+						"image": {
+							"url": "/pay.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					}
+				]
+			},
+			{
+				"kind": "services",
+				"layout": "grid",
+				"heading": "Beyond the numbers, we offer",
+				"description": "We provide comprehensive online accountancy services for Partnerships",
+				"items": [
+					{
+						"title": "Personalised support",
+						"content": "Get a specialised accountant who serves as your go-to contact, providing tailored advice to suit your specific business needs."
+					},
+					{
+						"title": "Regular updates",
+						"content": "Stay up-to-date with essential information such as approaching tax deadlines, industry regulations, and financial analysis, delivered through regular communications."
+					},
+					{
+						"title": "Cloud-based accounting software",
+						"content": "Leverage our recommendation for reliable cloud-based accounting software that promotes seamless collaboration and gives you instant access to vital financial data."
+					}
+				],
+				"note": ""
+			}
+		]
+	},
+	{
+		"slug": "limited-liability-partnerships",
+		"title": "Limited Liability Partnerships",
+		"disabled": false,
+		"metaTitle": "Accounting & Tax Services for LLPs in the UK",
+		"metaDescription": "Expert accounting and tax solutions for UK LLPs.",
+		"keywords": [
+			"limited liability partnerships"
+		],
+		"font": "default",
+		"HeroSection": {
+			"heading": "Accounting & Tax Services for LLPs in the UK",
+			"html": "<p>At Affotax, we recognize the distinct needs and obstacles that Limited Liability Partnerships (LLPs) in the UK face. Our expertise allows us to provide customised solutions to meet the specific requirements of our clients’ businesses. We provide­ services that take care­ of your accounting and taxes.</p><p><br></p><p>This way, your finances run smoothly and legally. You can boost profits and follow rule­s set by HMRC. Our solutions cover eve­rything related to accounts and taxes. So, you don't have­ to worry about financial complexities. We handle­ all the nitty-gritty for you.</p>",
+			"image": {
+				"url": "/Accountant1.png",
+				"alt": "",
+				"width": 2000,
+				"height": 2000
+			},
+			"btnText": "Get a Quote",
+			"btnLink": "/contact-us",
+			"btnAnimate": true
+		},
+		"sections": [
+			{
+				"kind": "whyChooseUs",
+				"heading": "Why Choose Us for Your LLP Accounting and Tax Needs?",
+				"description": "We have helped over 3,000+ businesses in the UK to thrive.",
+				"items": [
+					{
+						"title": "Streamlined Bookkeeping and Accounting",
+						"content": "Simplify your workflow by letting us manage your bookkeeping and accounting needs. We use advanced cloud-based tools to ensure accurate data entry, provide real-time financial insights, and facilitate seamless collaboration.",
+						"image": {
+							"url": "/1.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Tax Planning and Minimization Strategies",
+						"content": "Our tax experts collaborate closely with your limited liability partnership (LLP) to identify all possible tax deductions and allowances. We'll create a proactive tax planning strategy to reduce your tax obligations and boost your profits.",
+						"image": {
+							"url": "/2.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Partnership Tax Return Completion",
+						"content": "Our team will make sure your Partnership Tax Return is done right and turned in on time with HMRC.",
+						"image": {
+							"url": "/3.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Partner Self-Assessment Support",
+						"content": "Each partner in the­ LLP (Limited Liability Partnership) is responsible­ for filing their own self-assessme­nt tax return. We'll guide and assist you throughout the­ process, making sure you mee­t all your filing responsibilities.",
+						"image": {
+							"url": "/4.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Deep Expertise in LLP Structures",
+						"content": "Our skilled accountants have­ deep expe­rtise in LLP setup, accounting rules, and tax matte­rs. We'll guide you through the details of LLP finances, keeping your re­cords precise and compliant.",
+						"image": {
+							"url": "/6.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Annual Accounts Preparation and Filing",
+						"content": "Staying on top of annual filing deadlines is esse­ntial for limited liability partnerships (LLPs). We'll take­ care of preparing and submitting your yearly financial state­ments to Companies House, making sure­ they comply with all relevant re­gulations.",
+						"image": {
+							"url": "/timeperiod.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					}
+				]
+			},
+			{
+				"kind": "content",
+				"layout": "card",
+				"heading": "Benefits of Partnering with Affotax",
+				"html": "<ul><li><strong>Peace of Mind:</strong> Focus on running your business with the confidence of knowing your finances are in expert hands.</li><li><strong>Increased Profitability:</strong> Our tax planning strategies and financial insights will help optimise your finances and maximise profits.</li><li><strong>Improved Efficiency:</strong> Be efficient by saving time and resources with the help of our cloud-based solutions.</li><li><strong>Reduced Risk of Errors:</strong> We ensure your financial records are accurate and compliant with regulations.</li><li><strong>Strategic Financial Guidance:</strong> We provide valuable insights and recommendations to help you make informed business decisions.</li></ul><h3>Ready to Streamline Your LLP's Finances?</h3><p>Contact Affotax today for a free consultation. We'll discuss your specific needs and tailor a service package that empowers your LLP for long-term success.</p>",
+				"image": {
+					"url": "/smallbiz2.png",
+					"alt": "",
+					"width": 2000,
+					"height": 2000
+				},
+				"imagePosition": "Right",
+				"imageWidth": 40
+			},
+			{
+				"kind": "services",
+				"layout": "grid",
+				"heading": "Our Services for LLP's",
+				"description": "We provide comprehensive online accountancy services for LLP's",
+				"items": [
+					{
+						"title": "Accounts",
+						"content": "Maintaining accurate financial records to meet regulatory requirements."
+					},
+					{
+						"title": "Corporation Tax",
+						"content": "Guidance on corporation tax for potential future incorporation."
+					},
+					{
+						"title": "Booking & VAT",
+						"content": "Efficient payroll management to ensure compliance"
+					},
+					{
+						"title": "Payroll",
+						"content": "Detailed bookkeeping services and VAT management"
+					},
+					{
+						"title": "Self Assessment",
+						"content": "Assistance in preparing and filing self-assessment tax returnss"
+					},
+					{
+						"title": "Company Formation",
+						"content": "Support in transitioning from a sole trader to a limited company."
+					}
+				],
+				"note": ""
+			}
+		]
+	},
+	{
+		"slug": "contractor-accountants",
+		"title": "Contractor Accountants",
+		"disabled": false,
+		"metaTitle": "Contractor Accounting & Tax Filing Services",
+		"metaDescription": "IR35 compliance, tax planning, and contractor accounting services.",
+		"keywords": [
+			"contractor accountants"
+		],
+		"font": "default",
+		"HeroSection": {
+			"heading": "Contractors Accounting & Tax Filing Services",
+			"html": "<p>Alright, fellow contractor! Fancy a cuppa while we chat finances? We understand that you're a whizz at what you do – smashing deadlines, building empires (well, one happy client at a time), and revelling in the freedom of being your own boss, but when it comes to the murky world of tax and accounting, things can get rough, mate.</p><p><br></p><p>Here at Affotax, we're a bunch of friendly (and dare we say, competent) accountants with years of experience in helping contractors. You need to sit back and relax now as we know how to find our way around in the IR35 jungle. So let us help you stay tax-efficient and be victorious.</p>",
+			"image": {
+				"url": "/Accountant1.png",
+				"alt": "",
+				"width": 2000,
+				"height": 2000
+			},
+			"btnText": "Get a Quote",
+			"btnLink": "/contact-us",
+			"btnAnimate": true
+		},
+		"sections": [
+			{
+				"kind": "whyChooseUs",
+				"heading": "Top Reasons to Select Our Contractor Accountancy Service",
+				"description": "We have helped over 3,000+ businesses in the UK to thrive.",
+				"items": [
+					{
+						"title": "Your Personal Accountant, Not a Chatbot",
+						"content": "You won't be dealing with robots here. You'll have a dedicated contractor accountant who understands the joys (and tribulations) of freelancing and can give you personalised advice customised specifically for your situation.",
+						"image": {
+							"url": "/1.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Limited Company Champions",
+						"content": "Setting up and running a limited company can be a right faff. But fear not! We'll help you navigate the process, ensuring proper bookkeeping and tax filing for maximum financial gain (because, let's be honest, that's why you went limited in the first place!",
+						"image": {
+							"url": "/3.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Tax Efficiency, Our Middle Name (Almost)",
+						"content": "We don't just file your tax return – we're tax planning ninjas! We'll find every allowable deduction under the sun (well, not literally, but you get the idea) to keep your hard-earned cash where it belongs – in your pocket.",
+						"image": {
+							"url": "/2.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Free Up Your Time to Slay Dragons (or Clients)",
+						"content": "Leave the number-crunching to us. We'll handle all your accounting and tax needs efficiently, freeing you up to focus on what you do best – rocking your freelance world.",
+						"image": {
+							"url": "/4.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Transparent Pricing, No Haggling",
+						"content": "We offer competitive, fixed-fee packages that are clear as day. No hidden costs, just expert service at a fair and affordable price, because who doesn’t need that?",
+						"image": {
+							"url": "/6.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "IR35? More like IRI-Relax!",
+						"content": "We'll assess your status and guide you through the off-payroll working rules, making sure you're squeaky clean with HMRC. No nasty surprises here.",
+						"image": {
+							"url": "/pay.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					}
+				]
+			},
+			{
+				"kind": "services",
+				"layout": "grid",
+				"heading": "Our Services for Sole Traders",
+				"description": "We provide comprehensive online accountancy services for sole traders",
+				"items": [
+					{
+						"title": "Accounts",
+						"content": "Maintaining accurate financial records to meet regulatory requirements."
+					},
+					{
+						"title": "Corporation Tax",
+						"content": "Guidance on corporation tax for potential future incorporation."
+					},
+					{
+						"title": "Booking & VAT",
+						"content": "Efficient payroll management to ensure compliance"
+					},
+					{
+						"title": "Payroll",
+						"content": "Detailed bookkeeping services and VAT management"
+					},
+					{
+						"title": "Self Assessment",
+						"content": "Assistance in preparing and filing self-assessment tax returnss"
+					},
+					{
+						"title": "Company Formation",
+						"content": "Support in transitioning from a sole trader to a limited company."
+					}
+				],
+				"note": "We at Affotax understand, you are busy constructing your freelance empire. Don't get bogged down inside the economic facet of things. Let our group of contractor accountant superheroes take care of it all. We'll be your monetary wingman, ensuring you navigate the complexities of self-employment with confidence and hold more of your tough-earned cash."
+			}
+		]
+	},
+	{
+		"slug": "small-business-accountants",
+		"title": "Small Business Accountants",
+		"disabled": false,
+		"metaTitle": "UK Accounting & Tax Services for Small Businesses",
+		"metaDescription": "Expert accounting and tax planning for small businesses.",
+		"keywords": [
+			"accountants for small business"
+		],
+		"font": "default",
+		"HeroSection": {
+			"heading": "Accountants for Small Business & Tax Filing Services",
+			"html": "<p>Running a small commercial enterprise is exhilarating. It means; you're the captain of your ship, charting your direction to success. But budget, taxes, and guidelines can end up overwhelming, diverting your attention from success. That's where we come in.</p><p><br></p><p>At Affotax, we're captivated with empowering small businesses in the UK. We don't just cope with your numbers; we lift you up financially, providing expert help and a proactive technique to keep your price range on course.</p>",
+			"image": {
+				"url": "/Accountant1.png",
+				"alt": "",
+				"width": 2000,
+				"height": 2000
+			},
+			"btnText": "Get a Quote",
+			"btnLink": "/contact-us",
+			"btnAnimate": true
+		},
+		"sections": [
+			{
+				"kind": "content",
+				"layout": "card",
+				"heading": "Beyond the Numbers",
+				"html": "<p>We believe in constructing lengthy-time period relationships with our customers. We're here for you every step of the way, having clear conversation, active responses, and a proactive approach that anticipates your needs.</p>",
+				"image": {
+					"url": "/timeperiod.png",
+					"alt": "",
+					"width": 2000,
+					"height": 2000
+				},
+				"imagePosition": "Right",
+				"imageWidth": 30
+			},
+			{
+				"kind": "content",
+				"layout": "card",
+				"heading": "Additionally, consider incorporating these elements:",
+				"html": "<ul><li><strong>Client testimonials:</strong> Showcase the positive experiences of satisfied small business clients.</li><li><strong>Free downloadable resources:</strong> Offer valuable guides or whitepapers on common small business accounting and tax topics.</li><li><strong>Case studies:</strong> Share success stories of how you've helped other businesses overcome challenges.</li></ul><p><strong>By highlighting these aspects, you'll establish your firm as a trusted resource for small businesses in the UK, empowering them to achieve sustainable growth.</strong></p>",
+				"image": {
+					"url": "/smallbiz2.png",
+					"alt": "",
+					"width": 2000,
+					"height": 2000
+				},
+				"imagePosition": "Right",
+				"imageWidth": 30
+			},
+			{
+				"kind": "steps",
+				"heading": "Who We Help in Small Business Accounting",
+				"description": "",
+				"items": [
+					{
+						"title": "Start-ups",
+						"content": "We understand the unique challenges faced by new businesses. We'll guide you through setting up your accounting systems, ensuring compliance from day one."
+					},
+					{
+						"title": "Established Businesses",
+						"content": "As your business grows, so do your financial needs. We'll adapt and evolve alongside you, providing ongoing support and helping you navigate the complexities of a maturing business"
+					},
+					{
+						"title": "Freelancers & Contractors",
+						"content": "We understand the complexities of self-employment. We'll ensure you maintain accurate records, claim all allowable expenses, and pay the correct taxes."
+					}
+				]
+			},
+			{
+				"kind": "whyChooseUs",
+				"heading": "Why choose our small business accounting services?",
+				"description": "Our small business accounting services are designed to handle all your financial management needs, allowing you to focus on what you do best – running your business. We provide a full suite of services to help you stay compliant, manage cash flow, and plan for future growth.",
+				"items": [
+					{
+						"title": "Accounts Management",
+						"content": "Keeping accurate accounts is fundamental for any business. Our team will ensure your accounts are meticulously maintained and updated regularly. This includes preparing your annual accounts, managing ledgers, and ensuring all financial records are accurate and compliant with UK standards.",
+						"image": {
+							"url": "/1.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Corporation Tax",
+						"content": "Navigating the complexities of corporation tax can be daunting. We offer comprehensive corporation tax services, including tax planning, preparation, and filing. Our experts will work to minimize your tax liabilities while ensuring compliance with HMRC regulations.",
+						"image": {
+							"url": "/2.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Self-Assessment",
+						"content": "Self-assessment can be time-consuming and complex. We simplify this process by managing your self-assessment tax returns, ensuring all income and expenditures are accurately reported. Our goal is to help you avoid any penalties and optimize your tax situation.",
+						"image": {
+							"url": "/3.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Bookkeeping",
+						"content": "Effective bookkeeping is the backbone of any successful business. Our small business bookkeeping services ensure that your financial records are kept up to date, accurate, and compliant. We manage your day-to-day financial transactions, maintain ledgers, and provide regular financial reports.",
+						"image": {
+							"url": "/4.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Payroll Services",
+						"content": "Managing payroll can be a complex and time-consuming task. Our payroll services ensure that your employees are paid accurately and on time, every time. We handle all aspects of payroll management, including PAYE, National Insurance, and statutory deductions, freeing you from the administrative burden.",
+						"image": {
+							"url": "/6.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "VAT Services",
+						"content": "VAT can be one of the most complex areas of tax compliance. Our VAT services cover everything from registration, preparation, and submission of VAT returns to dealing with HMRC on your behalf. We ensure that your VAT obligations are met accurately and on time.",
+						"image": {
+							"url": "/vat2.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "xero-accountants",
+		"title": "Xero Accountants",
+		"disabled": false,
+		"metaTitle": "Xero Accountants UK - Tax Filing Experts",
+		"metaDescription": "Certified Xero accountants helping with HMRC compliance.",
+		"keywords": [
+			"xero accountants"
+		],
+		"font": "poppins",
+		"HeroSection": {
+			"heading": "Online Xero Accountants: UK Tax Filing & Accounts Services",
+			"html": "<p>We at Affotax are a team of passionate accountants in the UK who absolutely love what Xero's cloud accounting platform can do for businesses.</p><p><br></p><p>Whether you've been a Xero champion for years or are just dipping your feet in the cloud, we understand the precise wishes that include the usage of this powerful tool. That's why we've constructed a crew of Xero-licensed accountants who are dedicated to supporting you, streamline your budget and take your business to the next stage.</p>",
+			"image": {
+				"url": "/Accountant1.png",
+				"alt": "",
+				"width": 2000,
+				"height": 2000
+			},
+			"btnText": "Get a Quote",
+			"btnLink": "#instant-quote",
+			"btnAnimate": false
+		},
+		"sections": [
+			{
+				"kind": "content",
+				"layout": "plain",
+				"heading": "Are You Looking for Xero Accountants?",
+				"html": "<p>If you are searching for professional accountants who specialize in Xero, you’ve come to the right place. Our team is highly skilled in utilizing Xero accounting software to streamline your financial processes, making it easier for you to focus on growing your business.</p><p><br></p><p>With Xero's robust features and our expertise, we ensure that your accounting tasks are handled efficiently and accurately.</p>",
+				"image": {
+					"url": "/xero1.png",
+					"alt": "",
+					"width": 1250,
+					"height": 1251
+				},
+				"imagePosition": "Right",
+				"imageWidth": 30
+			},
+			{
+				"kind": "content",
+				"layout": "card",
+				"heading": "Why Your Business May Need an Accountant",
+				"html": "<p>Having a professional accountant is crucial for any business, regardless of its size. Accountants provide invaluable services such as financial reporting, tax compliance, and strategic planning. They help you understand your financial health, ensuring you make informed decisions. With their expertise, you can avoid costly mistakes, optimize your expenses, and stay compliant with ever-changing tax laws. In short, accountants help secure your busi ness's financial future.</p>",
+				"image": {
+					"url": "/smallbiz.png",
+					"alt": "",
+					"width": 2000,
+					"height": 2000
+				},
+				"imagePosition": "Left",
+				"imageWidth": 30
+			},
+			{
+				"kind": "content",
+				"layout": "card",
+				"heading": "Why Choose Us for Xero Online Accounting Services?",
+				"html": "<p>Choosing us for your Xero online accounting services means opting for excellence and reliability. Our team of certified Xero accountants brings extensive experience and a deep understanding of the software. We offer personalized services tailored to your business needs, ensuring you get the most out of Xero. Our commitment to continuous learning and customer satisfaction sets us apart, making us the ideal partner for your accounting needs.</p>",
+				"image": {
+					"url": "/smallbiz2.png",
+					"alt": "",
+					"width": 2000,
+					"height": 2000
+				},
+				"imagePosition": "Right",
+				"imageWidth": 30
+			},
+			{
+				"kind": "content",
+				"layout": "bordered",
+				"heading": "What is Xero Cloud Accounting?",
+				"html": "<p>Xero Cloud Accounting is an innovative solution that allows businesses to manage their accounting online. This cloud-based platform provides secure access to your financial data from any device with an internet connection. With Xero, you can perform various accounting tasks, such as invoicing, payroll, and bank reconciliation, in a seamless and efficient manner.</p>",
+				"image": {
+					"url": "/cloudacc.png",
+					"alt": "",
+					"width": 2938,
+					"height": 2463
+				},
+				"imagePosition": "Left",
+				"imageWidth": 30
+			},
+			{
+				"kind": "steps",
+				"heading": "Advantages of Using Xero Accounting Software",
+				"description": "",
+				"items": [
+					{
+						"title": "Easy invoicing and payment reminders",
+						"content": "Create and send invoices quickly and set up automatic reminders to ensure timely payments."
+					},
+					{
+						"title": "Financial reports",
+						"content": "Generate insightful financial reports with ease."
+					},
+					{
+						"title": "Cloud-based convenience",
+						"content": "Access your accounts from anywhere, anytime, and collaborate seamlessly with your bookkeeper without sharing files."
+					},
+					{
+						"title": "Real-time insights",
+						"content": "Monitor your business performance in real-time."
+					}
+				]
+			},
+			{
+				"kind": "services",
+				"layout": "grid",
+				"heading": "What Can Xero Do for Me?",
+				"description": "Xero offers a comprehensive suite of features designed to simplify your accounting processes:",
+				"items": [
+					{
+						"title": "One-stop dashboard",
+						"content": "View all your key financial information in one place."
+					},
+					{
+						"title": "Automatic bank feeds",
+						"content": "Streamline your bank reconciliation with daily automatic feeds."
+					},
+					{
+						"title": "Making Tax Digital Ready",
+						"content": "Stay compliant with the latest tax regulations effortlessly."
+					},
+					{
+						"title": "Automatic, secure backups",
+						"content": "Your data is always safe and recoverable."
+					},
+					{
+						"title": "Unlimited, free 24/7 support",
+						"content": "Access expert help whenever you need it."
+					},
+					{
+						"title": "Integrate with 800+ apps",
+						"content": "Enhance Xero’s functionality with a wide range of integrations."
+					},
+					{
+						"title": "Access for unlimited users",
+						"content": "Collaborate easily with your team and advisors."
+					},
+					{
+						"title": "Unprecedented availability",
+						"content": "Enjoy reliable access to your financial data."
+					},
+					{
+						"title": "Free customer-oriented updates",
+						"content": "Benefit from continuous improvements and new features."
+					}
+				],
+				"note": ""
+			},
+			{
+				"kind": "content",
+				"layout": "plain",
+				"heading": "Use Xero Accounting Software to Make Your Small Business Better",
+				"html": "<p>Xero is designed to cater to the unique needs of small businesses. Its powerful features and intuitive interface make it the perfect tool for <strong>managing your finances efficiently.</strong></p><p><br></p><p>By leveraging Xero, you can streamline your accounting processes, reduce administrative burdens, and gain valuable insights into your business performance. This allows you to focus on growth and <strong>profitability,</strong> ensuring your small business thrives in a competitive market.</p><h2>Reasons You’ll Love Xero</h2><ul><li><strong>Faster payments:</strong> Get paid faster with online invoicing and reminders.</li><li><strong>Online file storage:</strong> Manage your documents with secure online storage.</li></ul>",
+				"image": {
+					"url": "/xero1.png",
+					"alt": "",
+					"width": 1250,
+					"height": 1251
+				},
+				"imagePosition": "Right",
+				"imageWidth": 40
+			}
+		]
+	},
+	{
+		"slug": "ecommerce-accountants",
+		"title": "Ecommerce Accountants",
+		"disabled": false,
+		"metaTitle": "Accountants For Ecommerce Businesses",
+		"metaDescription": "Specialist ecommerce accountants for Amazon, Shopify & online sellers.",
+		"keywords": [
+			"ecommerce accountants"
+		],
+		"font": "default",
+		"HeroSection": {
+			"heading": "Accountants For Ecommerce Businesses",
+			"html": "<p>Welcome to our dedicated accountancy services tailored specifically for ecommerce businesses. Whether you're a thriving Amazon seller, a budding Shopify entrepreneur, or operating on other online platforms, our expert accountants are here to support you.</p><p><br></p><p>We specialize in understanding the unique financial challenges ecommerce businesses face, offering tailored solutions to optimize your financial management.</p>",
+			"image": {
+				"url": "/ecom2.png",
+				"alt": "",
+				"width": 2000,
+				"height": 2000
+			},
+			"btnText": "Get a Quote",
+			"btnLink": "/contact-us",
+			"btnAnimate": true
+		},
+		"sections": [
+			{
+				"kind": "services",
+				"layout": "slider",
+				"heading": "Our Services for Ecommerce Businesses",
+				"description": "Explore our comprehensive suite of services",
+				"items": [
+					{
+						"title": "Accounts",
+						"content": "Accurate and timely accounting is crucial for ecommerce businesses to thrive. Our experienced accountants for ecommerce meticulously manage your financial records, ensuring all transactions are accurately recorded and categorized. Whether it's reconciling sales, tracking expenses, or managing inventory, our team is equipped to handle it all. We provide detailed financial reports that give you insights into your business's performance, helping you make informed decisions to drive growth."
+					},
+					{
+						"title": "Corporation Tax",
+						"content": "Navigating corporation tax requirements can be daunting, especially for ecommerce businesses operating across different jurisdictions. Our Amazon accounting and Shopify accountant services include expert tax planning and compliance. We help you minimize tax liabilities while ensuring compliance with local tax regulations. Whether you're dealing with VAT, sales tax, or international tax issues, our specialists provide proactive advice tailored to your ecommerce business's unique circumstances."
+					},
+					{
+						"title": "Booking & VAT",
+						"content": "Accurate bookkeeping and VAT compliance are essential for ecommerce businesses selling across borders. Our accountants provide meticulous bookkeeping services, ensuring your financial records are up-to-date and accurate. We manage your VAT obligations, including registration, filing, and compliance with local VAT regulations. Our Amazon accounting and Shopify accountant services use advanced software to streamline bookkeeping processes, giving you real-time visibility into your financial health."
+					},
+					{
+						"title": "Payroll",
+						"content": "Managing payroll for your ecommerce business requires attention to detail and compliance with employment laws. Our accountants offer comprehensive payroll services, handling everything from employee wage calculations to statutory deductions. Whether you have contractors, freelancers, or full-time employees, we ensure payroll is processed accurately and on time. Our Amazon accounting and Shopify accountant services also cover auto-enrolment for pension schemes and compliance with payroll tax requirements."
+					},
+					{
+						"title": "Self Assessment",
+						"content": "As an ecommerce entrepreneur, filing accurate self-assessment tax returns is crucial to avoid penalties and ensure compliance. Our dedicated team of accountants simplifies the self-assessment process for you. We gather all necessary income and expense information, complete your tax return accurately, and submit it on time. Our Amazon accounting and Shopify accountant services ensure you maximize allowable expenses and deductions, optimizing your tax position."
+					},
+					{
+						"title": "Company Formation",
+						"content": "Starting an ecommerce business requires careful planning and compliance with legal requirements. Our accountancy services include comprehensive company formation assistance. Whether you're incorporating a new business or expanding internationally, we guide you through the process step-by-step. From registering your company to setting up your accounting systems, our Amazon accounting and Shopify accountant services ensure you start off on the right foot."
+					}
+				],
+				"note": ""
+			},
+			{
+				"kind": "whyChooseUs",
+				"heading": "Why Choose Us for Your Ecommerce Business Accounting Needs?",
+				"description": "Choosing our specialized accountancy services for ecommerce businesses means partnering with a team that understands the unique challenges and opportunities of online selling platforms. Here's why we stand out:",
+				"items": [
+					{
+						"title": "Expertise and Experience",
+						"content": "Our accountants have extensive experience working with ecommerce businesses of all sizes. We understand the complexities of online sales platforms like Amazon and Shopify, enabling us to provide tailored advice and solutions.",
+						"image": {
+							"url": "/1.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Proactive Tax Planning",
+						"content": "We help you navigate complex tax landscapes, ensuring you comply with regulations while minimizing tax liabilities. Our proactive tax planning strategies are designed to optimize your ecommerce business's financial efficiency.",
+						"image": {
+							"url": "/2.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Personalized Service",
+						"content": "We believe in building long-term relationships with our clients. Our accountants offer personalized service, taking the time to understand your business goals and challenges. We're committed to helping you achieve success in your ecommerce ventures.",
+						"image": {
+							"url": "/3.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Transparent Pricing",
+						"content": "We offer transparent pricing with no hidden fees. Our accountancy services for ecommerce businesses are designed to provide excellent value for money, ensuring you receive the highest quality service at competitive rates. s",
+						"image": {
+							"url": "/transparentPricing.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Technology-Driven Solutions",
+						"content": "We leverage cutting-edge accounting software and technology to streamline processes and provide real-time financial insights. Our Amazon accounting and Shopify accountant services use automation to enhance accuracy and efficiency.",
+						"image": {
+							"url": "/6.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Unlimited Support",
+						"content": "Our friendly team is always available to answer queries and offer guidance on business decisions.",
+						"image": {
+							"url": "/5.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "property-accountants",
+		"title": "Property Accountants",
+		"disabled": false,
+		"metaTitle": "Property Accountants in UK",
+		"metaDescription": "Property accounting services for landlords and investors.",
+		"keywords": [
+			"property accountant"
+		],
+		"font": "default",
+		"HeroSection": {
+			"heading": "UK Property Accountants",
+			"html": "<p>Welcome to our premier property accountancy services, your trusted partner in managing all your property-related financial needs. Whether you are a landlord, a property investor, or need expert advice on property taxation, our experienced property accountants are here to assist you.</p><p><br></p><p>As UK property accountants, we help you navigate the complexities of property accounting, ensuring you meet all financial obligations and maximize investment returns.</p>",
+			"image": {
+				"url": "/propertyAcc2.png",
+				"alt": "",
+				"width": 2000,
+				"height": 2000
+			},
+			"btnText": "Get a Quote",
+			"btnLink": "/contact-us",
+			"btnAnimate": true
+		},
+		"sections": [
+			{
+				"kind": "content",
+				"layout": "plain",
+				"heading": "Why Choose Our Property Accountants?",
+				"html": "<p>Our specialized property accountants offer tailored services to meet your unique needs, including Accounts, Corporation Tax, Self-Assessment, Company Secretarial, Payroll, VAT, Bookkeeping, and Company Formation.</p><p><br></p><p>With a strong local presence, we understand the UK's property market challenges and opportunities, making us the ideal choice for property owners and investors seeking reliable accounting support. Trust us for expert and dedicated service.</p>",
+				"image": {
+					"url": "/propertyAcc.png",
+					"alt": "",
+					"width": 2000,
+					"height": 2000
+				},
+				"imagePosition": "Right",
+				"imageWidth": 30
+			},
+			{
+				"kind": "content",
+				"layout": "card",
+				"heading": "Discover the Difference with Our Landlord Accountancy Services",
+				"html": "<p>Owning properties as a landlord comes with its challenges. Managing your portfolio efficiently while ensuring compliance with HMRC can be overwhelming. At Affotax, we specialize in landlord accountancy services tailored to simplify your financial management. Whether you're handling <strong>residential or commercial properties,</strong> we offer unlimited support and expert advice every step of the way.</p><p><br></p><p>From navigating tax implications to ensuring accurate documentation and timely submissions, our team is dedicated to minimizing your tax liabilities and avoiding penalties. Let us handle the complexities while you focus on growing your property portfolio with confidence. Partner with us today and experience peace of mind in managing your landlord finances effectively.</p>",
+				"image": {
+					"url": "/smallbiz.png",
+					"alt": "",
+					"width": 2000,
+					"height": 2000
+				},
+				"imagePosition": "Left",
+				"imageWidth": 40
+			},
+			{
+				"kind": "content",
+				"layout": "card",
+				"heading": "Property Accounting Solutions for Residential and Commercial Landlords",
+				"html": "<p>At our firm, we specialize in providing comprehensive accounting services for both residential and commercial landlords. Whether you're managing a <strong>single property or a diverse portfolio,</strong> our tiered pricing structure ensures you receive value that scales with your needs. Our expert team of property accountants is dedicated to optimizing your financial management, from rental income declarations to <strong>tax compliance and strategic advice.</strong></p><p><br></p><p>Whether you're a residential buy-to-let investor or a commercial property owner, we offer tailored solutions that cater to your unique circumstances. Count on us to keep you compliant with HMRC regulations, including Making Tax Digital and Capital Gains Tax, while offering insights into business rates, stamp duty land tax, and optimal business structuring. Trust us to manage your property finances effectively, so you can focus on growing your portfolio with confidence.</p>",
+				"image": {
+					"url": "/smallbiz2.png",
+					"alt": "",
+					"width": 2000,
+					"height": 2000
+				},
+				"imagePosition": "Right",
+				"imageWidth": 40
+			},
+			{
+				"kind": "services",
+				"layout": "slider",
+				"heading": "Comprehensive Property Accounting Services in UK",
+				"description": "",
+				"items": [
+					{
+						"title": "Accounts",
+						"content": "Our property accountants ensure your financial statements are prepared in compliance with UK accounting standards, providing you with a clear and accurate picture of your financial position."
+					},
+					{
+						"title": "Corporation Tax",
+						"content": "Our experts provide comprehensive corporation tax services, ensuring you meet all tax obligations while maximizing tax efficiency."
+					},
+					{
+						"title": "VAT",
+						"content": "Our property accountants provide expert advice on VAT registration, compliance, and planning, helping you manage your VAT obligations effectively."
+					},
+					{
+						"title": "Payroll",
+						"content": "We offer a full range of payroll solutions, including processing payroll, managing PAYE and NICs, and ensuring compliance with auto-enrolment pensions."
+					},
+					{
+						"title": "Self Assessment",
+						"content": "We handle everything from tax return preparation to filing, ensuring your tax returns are accurate and submitted on time."
+					},
+					{
+						"title": "Company Formation",
+						"content": "Our property accountants provide expert guidance on company formation, ensuring your new company is structured in the most tax-efficient way."
+					},
+					{
+						"title": "Company Secretarial",
+						"content": "Our company secretarial services ensure all statutory obligations are met, including company formation, maintaining statutory registers, and filing annual returns."
+					},
+					{
+						"title": "Bookkeeping",
+						"content": "Our bookkeeping services ensure your financial records are maintained accurately and up-to-date, using the latest accounting software."
+					}
+				],
+				"note": ""
+			}
+		]
+	},
+	{
+		"slug": "freelance-accountants",
+		"title": "Freelance Accountants",
+		"disabled": false,
+		"metaTitle": "Expert Accountants for Freelancers",
+		"metaDescription": "Dedicated accounting support for freelancers.",
+		"keywords": [
+			"freelance accountant"
+		],
+		"font": "default",
+		"HeroSection": {
+			"heading": "Expert Accountants for Freelancers\nYour Financial Partner",
+			"html": "<p>Welcome to our dedicated page for freelancers! As a freelancer, managing your finances can be overwhelming, but you don’t have to do it alone. Our team of expert accountants for freelancers is here to provide you with the support and guidance you need to keep your finances in order.</p><p><br></p><p>With our affordable accountants, you can focus on what you do best while we handle the rest. .</p>",
+			"image": {
+				"url": "/free1.png",
+				"alt": "",
+				"width": 2000,
+				"height": 2000
+			},
+			"btnText": "Get a Quote",
+			"btnLink": "#instant-quote",
+			"btnAnimate": false
+		},
+		"sections": [
+			{
+				"kind": "services",
+				"layout": "cards",
+				"heading": "Explore our comprehensive range of services",
+				"description": "Designed specifically for freelancers, including accounts, corporation tax, self-assessment, payroll, bookkeeping & VAT, and company formation.",
+				"items": [
+					{
+						"title": "Accounts",
+						"content": "As a freelancer, maintaining accurate accounts is crucial for understanding your financial health and meeting regulatory requirements. Our accountants for freelancers offer tailored accounting services to suit your unique needs. We handle everything from setting up your accounting systems to preparing financial statements and reports. Our affordable accountants ensure that your accounts are up-to-date and compliant with all relevant regulations, giving you peace of mind and freeing you to focus on your work.",
+						"image": {
+							"url": "/freelance1.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						},
+						"link": "/annual-accounts"
+					},
+					{
+						"title": "Corporation Tax",
+						"content": "Navigating corporation tax can be complex, especially for freelancers who have set up limited companies. Our accountants for freelancers specialize in corporation tax and can help you optimize your tax position. We provide comprehensive tax planning and compliance services, ensuring you take advantage of all available tax reliefs and incentives. Our affordable accountants work diligently to minimize your tax liabilities while ensuring full compliance with HMRC regulations. Let us handle your corporation tax so you can focus on growing your business.",
+						"image": {
+							"url": "/freelance2.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						},
+						"link": "/corporation-tax-ct600"
+					},
+					{
+						"title": "Booking & VAT",
+						"content": "Keeping your books in order and managing VAT can be time-consuming tasks for freelancers. Our accountants for freelancers provide expert bookkeeping and VAT services, ensuring your financial records are accurate and up-to-date. We manage your VAT returns, ensuring compliance with all regulations and deadlines. Our affordable accountants use the latest software and technology to streamline your bookkeeping processes, providing you with real-time financial information and insights. With our freelance bookkeeping UK services, you can stay on top of your finances and focus on your work.",
+						"image": {
+							"url": "/freelance3.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						},
+						"link": "/vat-registration"
+					},
+					{
+						"title": "Payroll",
+						"content": "If you employ others or operate through a limited company, managing payroll can be challenging. Our accountants for freelancers offer comprehensive payroll services to ensure your payroll is accurate and compliant. We handle everything from payslip generation to tax calculations and submissions to HMRC. Our affordable accountants manage auto-enrolment, statutory payments, and year-end reporting, giving you peace of mind and freeing up your time to focus on your business. Let us take care of your payroll so you can concentrate on what you do best.",
+						"image": {
+							"url": "/freelance4.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						},
+						"link": "/register-for-paye"
+					},
+					{
+						"title": "Self Assessment",
+						"content": "Filing self-assessment tax returns can be daunting for freelancers, but our accountants for freelancers are here to simplify the process. We gather all necessary information, accurately complete your tax return, and submit it on time to HMRC. Our affordable accountants ensure that you meet all deadlines and avoid any penalties. We also provide ongoing advice on how to manage your finances and optimize your tax position. With our expertise, self-assessment becomes a hassle-free experience.",
+						"image": {
+							"url": "/freelance5.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						},
+						"link": "/self-assessment-tax-return-sa100"
+					},
+					{
+						"title": "Company Formation",
+						"content": "Thinking of setting up a limited company? Our accountants for freelancers can guide you through the entire company formation process. We provide expert advice on the best structure for your business and handle all the legal requirements and paperwork. Our affordable accountants ensure that your company is set up correctly from the start, giving you a solid foundation for success. Let us help you navigate the complexities of company formation so you can focus on building your business.",
+						"image": {
+							"url": "/freelance6.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						},
+						"link": "/uk-company-registration-(uk-resident)"
+					}
+				],
+				"note": ""
+			},
+			{
+				"kind": "whyChooseUs",
+				"heading": "Why Choose Our Freelancer Accountant Services?",
+				"description": "Choosing our accountants for freelancers means you get expert financial advice and support at an affordable price. We understand the unique challenges freelancers face, and our goal is to provide you with the best possible service tailored to your needs. Our team of professional accountants is dedicated to helping you succeed, offering personalized services and practical advice to optimize your financial position.",
+				"items": [
+					{
+						"title": "Expertise and Experience",
+						"content": "Our accountants for freelancers have years of experience in the accounting industry and are well-versed in the latest regulations and tax laws. Our affordable accountants stay up-to-date with industry changes, providing you with the most current information and strategies to manage your finances effectively. With our expertise, you can be confident that your financial matters are in capable hands.",
+						"image": {
+							"url": "/1.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Personalized Service",
+						"content": "We believe that every freelancer is unique, and we tailor our services to meet your specific requirements. Our accountants for freelancers take the time to understand your business and financial goals, offering personalized advice and solutions. Our affordable accountants are always available to answer your questions and provide support, ensuring you feel confident and informed about your financial matters.",
+						"image": {
+							"url": "/2.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Transparent Pricing",
+						"content": "We believe in transparency and honesty in all our dealings. Our accountants for freelancers provide clear and upfront pricing, with no hidden fees or surprises. Our affordable accountants offer flexible payment plans to suit your budget, ensuring you get the services you need without breaking the bank.",
+						"image": {
+							"url": "/3.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Client Satisfaction",
+						"content": "Our clients are our top priority, and we strive to exceed their expectations in every way. Our accountants for freelancers are committed to providing high-quality services and excellent customer support. Our affordable accountants have built a reputation for reliability and trustworthiness, and we are proud to have a long list of satisfied clients.",
+						"image": {
+							"url": "/4.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Technology-Driven Solutions",
+						"content": "We leverage the latest technology to provide efficient and effective accounting services. Our accountants for freelancers use advanced software for bookkeeping, payroll, and tax management, ensuring accuracy and compliance. Our affordable accountants provide you with access to real-time financial information, helping you make informed decisions and stay on top of your finances.",
+						"image": {
+							"url": "/6.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Unlimited Support",
+						"content": "Our friendly team is always available to answer queries and offer guidance on business decisions. Send us a message today or get a quote. Our expert accountants for freelancer in the UK are ready to manage your accounting and tax filings with expertise.",
+						"image": {
+							"url": "/5.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					}
+				]
+			}
+		]
+	},
+	{
+		"slug": "accountants-near-me",
+		"title": "Accountants Near Me",
+		"disabled": false,
+		"metaTitle": "Affordable Accounting Services Near You",
+		"metaDescription": "Find professional accountants near you in the UK.",
+		"keywords": [
+			"accountancy near me"
+		],
+		"font": "default",
+		"HeroSection": {
+			"heading": "Accountants Near Me\nYour Local Financial Experts",
+			"html": "<p>When searching for \"accountants near me,\" it's essential to choose professionals who understand the local financial landscape and can offer personalized services.</p><p><br></p><p>Whether you're an individual needing help with tax returns or a business looking for comprehensive accountancy services, finding a nearby accountant can provide the convenience and expertise you need.</p>",
+			"image": {
+				"url": "/localacc.png",
+				"alt": "",
+				"width": 2000,
+				"height": 2000
+			},
+			"btnText": "Get a Quote",
+			"btnLink": "/contact-us",
+			"btnAnimate": false
+		},
+		"sections": [
+			{
+				"kind": "services",
+				"layout": "grid",
+				"heading": "Comprehensive Accountancy Services",
+				"description": "Our firm offers a wide range of accountancy services designed to meet all your financial needs. We pride ourselves on being the top choice when searching for \"accountancy near me,\" and we provide expert services in:",
+				"items": [
+					{
+						"title": "Accounts",
+						"content": "From small businesses to large corporations, we handle all aspects of accounts management, ensuring your financial records are accurate and up-to-date."
+					},
+					{
+						"title": "Corporation Tax",
+						"content": "Navigating the complexities of corporation tax can be challenging. Our expert accountants can help you minimize your tax liabilities while ensuring full compliance with all regulations."
+					},
+					{
+						"title": "VAT",
+						"content": "Our VAT services include registration, returns, and compliance, helping your business navigate the complexities of VAT regulations."
+					},
+					{
+						"title": "Payroll",
+						"content": "We manage payroll services for businesses of all sizes, ensuring your employees are paid correctly and on time, and handling all associated tax and compliance issues."
+					},
+					{
+						"title": "Self Assessment",
+						"content": "We offer self-assessment services to help individuals accurately report their income and expenses, ensuring you pay the correct amount of tax and avoid penalties."
+					},
+					{
+						"title": "Company Formation",
+						"content": "Starting a new business? We can help you with company formation, ensuring all legal requirements are met and providing you with a solid foundation for your new venture."
+					},
+					{
+						"title": "Bookkeeping",
+						"content": "Accurate bookkeeping is crucial for any business. Our bookkeeping services ensure your financial transactions are recorded correctly, helping you make informed business decisions."
+					},
+					{
+						"title": "Company Secretarial",
+						"content": "Our company secretarial services include maintaining statutory registers, preparing and filing annual returns, and ensuring compliance with corporate governance requirements."
+					}
+				],
+				"note": ""
+			},
+			{
+				"kind": "content",
+				"layout": "plain",
+				"heading": "Accountant Near Me for Tax Return",
+				"html": "<p>Filing a tax return can be stressful and time-consuming. If you need an <strong>\"accountant near me for tax return,\"</strong> our specialists can take the burden off your shoulders.</p><p><br></p><p>We ensure your <strong>tax return</strong> is completed accurately and submitted on time, helping you avoid penalties and maximize any potential refunds.</p>",
+				"image": {
+					"url": "/taxlocal.png",
+					"alt": "",
+					"width": 2000,
+					"height": 2000
+				},
+				"imagePosition": "Right",
+				"imageWidth": 30
+			},
+			{
+				"kind": "whyChooseUs",
+				"heading": "Why Choose Our Local Accountants?",
+				"description": "We have helped over 3,000+ businesses in the UK to thrive.",
+				"items": [
+					{
+						"title": "Expertise",
+						"content": "Our team comprises highly qualified accountants with extensive experience in various areas of accountancy and taxation.",
+						"image": {
+							"url": "/1.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Personalized Service",
+						"content": "We take the time to understand your unique financial situation and tailor our services to meet your specific needs.",
+						"image": {
+							"url": "/4.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Local Knowledge",
+						"content": "Being a local firm, we have a deep understanding of the regional financial landscape and can offer insights that larger, more distant firms might not.",
+						"image": {
+							"url": "/local.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Comprehensive Services",
+						"content": "From basic bookkeeping to complex tax planning and corporate finance, we provide a full range of accountancy services under one roof.",
+						"image": {
+							"url": "/2.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Client-Focused Approach",
+						"content": "Our clients are at the heart of everything we do. We are committed to building long-term relationships based on trust and mutual respect.",
+						"image": {
+							"url": "/6.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Unlimited Support",
+						"content": "Our friendly team is always available to answer queries and offer guidance on business decisions.",
+						"image": {
+							"url": "/5.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					}
+				]
+			},
+			{
+				"kind": "content",
+				"layout": "bordered",
+				"heading": "Tax Accountants Near Me",
+				"html": "<p>Taxation can be a daunting area for many individuals and businesses. When searching for \"tax accountants near me,\" it’s crucial to find a firm that can offer expert advice and practical solutions.</p><p><br></p><p>Our <strong>tax accountants</strong> provide comprehensive tax planning and compliance services, helping you manage your tax obligations efficiently.</p>",
+				"image": {
+					"url": "/location4.png",
+					"alt": "",
+					"width": 2000,
+					"height": 2000
+				},
+				"imagePosition": "Left",
+				"imageWidth": 30
+			}
+		]
+	},
+	{
+		"slug": "cheap-accountants",
+		"title": "Cheap Accountants",
+		"disabled": false,
+		"metaTitle": "Cheap Online Accountants in the UK",
+		"metaDescription": "Affordable accounting services for individuals and businesses.",
+		"keywords": [
+			"cheap accountants"
+		],
+		"font": "default",
+		"HeroSection": {
+			"heading": "Affordable and Cheap Accounting Services",
+			"html": "<p>Welcome to Affotax, your reliable destination for professional cheap accounting services. Whether you're a small business, freelancer, contractor, or an individual, our experienced team of cheap accountants is dedicated to delivering top-notch services tailored to your needs. With our expertise, you get comprehensive financial management that’s both effective and budget-friendly.</p>",
+			"image": {
+				"url": "/cheap.png",
+				"alt": "",
+				"width": 2000,
+				"height": 2000
+			},
+			"btnText": "Get a Quote",
+			"btnLink": "/contact-us",
+			"btnAnimate": false
+		},
+		"sections": [
+			{
+				"kind": "services",
+				"layout": "cards",
+				"heading": "Comprehensive Cheap Accounting Services in UK",
+				"description": "We provide comprehensive online accountancy services for UK Businesses",
+				"items": [
+					{
+						"title": "Expert Bookkeeping",
+						"content": "Managing your accounts effectively is crucial for the success of your business. Our cheap accountants specialize in delivering comprehensive account management services that ensure your financial records are accurate, up-to-date, and compliant with all statutory requirements. We prepare annual accounts and financial statements, offering you clear insights into your business’s financial health. With our affordable accountants, you can rest assured that your accounts are in capable hands, allowing you to focus on what matters most – growing your business.",
+						"image": {
+							"url": "/freelance1.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						},
+						"link": "/annual-accounts"
+					},
+					{
+						"title": "Reliable VAT Returns",
+						"content": "Corporation tax can be a complex and daunting aspect of running a business. Our cheap accountants are well-versed in all aspects of corporation tax, ensuring that your business remains compliant while optimizing your tax position. We provide detailed tax planning and advisory services, helping you navigate the intricacies of tax regulations and take advantage of available tax reliefs. With our affordable accountants handling your corporation tax, you can minimize your tax liabilities and maximize your profitability.",
+						"image": {
+							"url": "/freelance2.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						},
+						"link": "/corporation-tax-ct600"
+					},
+					{
+						"title": "Payroll Services",
+						"content": "Accurate bookkeeping and VAT compliance are essential for any business. Our cheap accountants provide reliable bookkeeping services, maintaining your financial records with precision and attention to detail. We manage your VAT returns, ensuring that you meet all deadlines and comply with regulations. Our affordable accountants use the latest software and technology to streamline your bookkeeping processes, providing you with real-time financial information and insights that help you make informed business decisions.",
+						"image": {
+							"url": "/freelance3.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						},
+						"link": "/vat-registration"
+					},
+					{
+						"title": "Limited Company Accounting",
+						"content": "Managing payroll can be a challenging and error-prone task. Our cheap accountants offer comprehensive payroll services tailored to your business needs. We handle everything from payslip generation to tax calculations, ensuring compliance with all relevant regulations. Our affordable accountants take care of auto-enrolment, statutory payments, and year-end reporting, giving you peace of mind and freeing up your time to focus on running your business. Trust our experts to manage your payroll efficiently and accurately.",
+						"image": {
+							"url": "/freelance4.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						},
+						"link": "/register-for-paye"
+					},
+					{
+						"title": "Self Assessment",
+						"content": "Corporation tax can be a complex and daunting aspect of running a business. Our cheap accountants are well-versed in all aspects of corporation tax, ensuring that your business remains compliant while optimizing your tax position. We provide detailed tax planning and advisory services, helping you navigate the intricacies of tax regulations and take advantage of available tax reliefs. With our affordable accountants handling your corporation tax, you can minimize your tax liabilities and maximize your profitability.",
+						"image": {
+							"url": "/freelance5.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						},
+						"link": "/self-assessment-tax-return-sa100"
+					},
+					{
+						"title": "Support for Freelancers and Contractors",
+						"content": "Starting a new business can be an overwhelming process, but our cheap accountants are here to make it easy for you. We offer complete company formation services, from registering your company to setting up your financial systems. Our affordable accountants provide expert advice on the best structure for your business and ensure you meet all legal requirements. Let us help you lay a solid foundation for your new venture and set you on the path to success.",
+						"image": {
+							"url": "/freelance6.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						},
+						"link": "/uk-company-registration-(uk-resident)"
+					}
+				],
+				"note": ""
+			},
+			{
+				"kind": "content",
+				"layout": "plain",
+				"heading": "Why Cheap Doesn’t Mean Low Quality",
+				"html": "<p>Choosing a cheap accountant shouldn’t mean sacrificing quality. At Affotax, we’ve redefined cheap accounting by combining affordability with high standards of service.</p><ul><li><strong>Efficient Technology:</strong> By leveraging cloud-based tools, we streamline processes and reduce costs, passing the savings to you.</li><li><strong>Transparent Practices:</strong> With no hidden fees, you can trust that what you see is what you get.</li><li><strong>Experienced Professionals:</strong> Our cheap accountants have years of expertise, ensuring accuracy and reliability in all services.</li></ul><h3>Dedicated Cheap Accountants for Every Client</h3><p>At Affotax, we prioritize building lasting relationships with our clients. Every client is paired with a dedicated cheap accountant who provides personalized support and guidance. This ensures:</p><ul><li>Consistency in service delivery.</li><li>Tailored advice that aligns with your financial goals .</li><li>A single point of contact for all your queries and concerns.</li></ul>",
+				"image": {
+					"url": "/taxlocal.png",
+					"alt": "",
+					"width": 2000,
+					"height": 2000
+				},
+				"imagePosition": "Right",
+				"imageWidth": 30
+			},
+			{
+				"kind": "whyChooseUs",
+				"heading": "Why Choose Affotax for Cheap Accounting Services?",
+				"description": "When it comes to managing your finances, affordability and reliability matter. Here’s why businesses and individuals choose our cheap accountants:",
+				"items": [
+					{
+						"title": "Dedicated Support:",
+						"content": "Work with a knowledgeable, cheap accountant who understands your unique needs.",
+						"image": {
+							"url": "/1.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Comprehensive Solutions",
+						"content": "From bookkeeping to tax returns, our services cover every aspect of cheap accounting.",
+						"image": {
+							"url": "/4.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Unlimited Guidance",
+						"content": "Get answers to all your accounting queries without worrying about extra charges.",
+						"image": {
+							"url": "/local.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Clear Processes",
+						"content": "We believe in straightforward and transparent services that make financial management hassle-free.",
+						"image": {
+							"url": "/2.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					},
+					{
+						"title": "Real-Time Tools",
+						"content": "Access cutting-edge accounting software for better control over your finances.",
+						"image": {
+							"url": "/6.png",
+							"alt": "",
+							"width": 2000,
+							"height": 2000
+						}
+					}
+				]
+			},
+			{
+				"kind": "content",
+				"layout": "bordered",
+				"heading": "How We Simplify Cheap Accounting",
+				"html": "<h3>Cutting-Edge Tools</h3><p>We provide access to top-tier accounting software that makes managing your finances easy and efficient. From generating invoices to tracking expenses, our tools are designed to save time and reduce effort.</p><h3>Step-by-Step Guidance</h3><p>Whether you’re a new business or an established company, our cheap accountants offer step-by-step support to simplify even the most complex accounting processes.</p><h3>Proactive Advice</h3><p>We go beyond basic accounting by providing actionable insights and recommendations to help you optimize your finances and achieve long-term success.</p>",
+				"image": {
+					"url": "/accountantCheap.png",
+					"alt": "",
+					"width": 2000,
+					"height": 2000
+				},
+				"imagePosition": "Left",
+				"imageWidth": 30
+			}
+		]
+	}
+]
