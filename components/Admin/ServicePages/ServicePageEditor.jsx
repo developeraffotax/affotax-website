@@ -12,9 +12,11 @@ import { Label, ListEditor, StringListEditor } from "@/components/Admin/shared/f
 import { EditorSection, EditorShell, useEditorDoc } from "@/components/Admin/shared/editor";
 import AdminSkeleton from "@/components/Admin/shared/AdminSkeleton";
 import NewPageForm, { PageSettingsFields } from "@/components/Admin/shared/NewPageForm";
+import DiscountBarEditor, { discountBarToEditor } from "@/components/Admin/shared/DiscountBarEditor";
 
 const SERVICE_SECTIONS = [
 	{ id: "settings", label: "Settings & SEO" },
+	{ id: "discount", label: "Discount bar" },
 	{ id: "content", label: "Top content" },
 	{ id: "packages", label: "Packages" },
 	{ id: "benefits", label: "Benefits" },
@@ -56,6 +58,7 @@ function toEditor(page) {
 		benefits: (page.benefits || []).map((b) => keepId(b, { heading: s(b.heading), paragraph: s(b.paragraph) })),
 		faqs: (page.faqs || []).map((f) => keepId(f, { question: s(f.question), answer: s(f.answer) })),
 		suggestedPackages: (page.suggestedPackages || []).map((sp) => ({ service: s(sp.service), priceId: s(sp.priceId) })),
+		discountBar: discountBarToEditor(page.discountBar),
 	};
 }
 
@@ -336,6 +339,11 @@ export default function ServicePageEditor({ slug }) {
 					</>
 				)}
 			</EditorSection>
+
+			{/* a landing page's prices get their discount bar in the landing page editor */}
+			{!pricingOnly && (
+				<DiscountBarEditor value={doc.discountBar} onChange={(v) => set(["discountBar"], v)} appliesTo="the packages of this page" />
+			)}
 
 			{!pricingOnly && (
 				<EditorSection id="content" title="Top content" description="The text under the page heading">

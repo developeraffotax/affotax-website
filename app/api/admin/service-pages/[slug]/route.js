@@ -6,6 +6,7 @@ import LandingPage from "@/lib/Model/LandingPage/LandingPage";
 import { isAdminRequest, unauthorizedResponse } from "@/lib/verifyAdminRequest";
 import { cleanKeywords, pick } from "@/lib/adminPageHelpers";
 import { landingSlugFromLink, normalisePrice, syncLandingFromServicePage } from "@/lib/landingPricingSync";
+import { cleanDiscountBar } from "@/lib/discount";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,7 @@ const EDITABLE = [
 	"benefits",
 	"faqs",
 	"suggestedPackages",
+	"discountBar",
 ];
 
 const str = (v) => (v === undefined || v === null ? "" : String(v));
@@ -99,6 +101,11 @@ export async function PUT(request, { params }) {
 			const { prices, error } = cleanPrices(data.prices);
 			if (error) return Response.json({ message: error }, { status: 400 });
 			data.prices = prices;
+		}
+		if (data.discountBar !== undefined) {
+			const { discountBar, error } = cleanDiscountBar(data.discountBar);
+			if (error) return Response.json({ message: error }, { status: 400 });
+			data.discountBar = discountBar;
 		}
 		if (data.benefits !== undefined) {
 			data.benefits = (data.benefits || [])

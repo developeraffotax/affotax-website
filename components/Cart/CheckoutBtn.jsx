@@ -7,11 +7,14 @@ import { useState } from 'react';
 
 
 
-export default function CheckoutBtn({cartItemsArr, totalPrice}) {
+// discountCode / discountPence: the discount the cart is showing. The server works it out again and
+// refuses to start the payment if it differs, so the customer never pays more than the cart said.
+export default function CheckoutBtn({cartItemsArr, totalPrice, discountCode, discountPence = 0, discountPending, onDiscountChanged}) {
 
   
     
         const [isLoading, setIsLoading] = useState(false)
+        const [errorMessage, setErrorMessage] = useState('')
 
 
 //     const selectedPriceIds = cartItemsArr.map((el) => {
@@ -37,7 +40,10 @@ export default function CheckoutBtn({cartItemsArr, totalPrice}) {
 
         e.preventDefault()
 
+        // wait for the discount to be worked out, so the total sent matches the total shown
+        if (isLoading || discountPending) return;
 
+        setErrorMessage('')
         setIsLoading(true)
 
 
@@ -77,7 +83,10 @@ export default function CheckoutBtn({cartItemsArr, totalPrice}) {
                     totalPrice: (+totalPrice).toFixed(2),
 
                     selectedPriceIds: selectedPriceIds,
-                    addOnIds: addOnIds
+                    addOnIds: addOnIds,
+
+                    discountCode: discountCode || '',
+                    expectedDiscountPence: discountCode ? discountPence : 0,
 
             })
     
@@ -89,6 +98,11 @@ export default function CheckoutBtn({cartItemsArr, totalPrice}) {
 
         } catch (error) {
             console.log(error)
+
+            // messages written for the customer (e.g. the discount changed since the cart was loaded)
+            const message = error?.response?.data?.message;
+            if (message) setErrorMessage(message);
+            if (error?.response?.status === 409) onDiscountChanged?.();
         } finally {
             setIsLoading(false)
         }
@@ -116,6 +130,7 @@ export default function CheckoutBtn({cartItemsArr, totalPrice}) {
                             stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
         </button>
+        {errorMessage && <p className="mt-3 max-w-[280px] text-center text-sm font-medium text-red-600" role="alert">{errorMessage}</p>}
       </section>
     </form>
 

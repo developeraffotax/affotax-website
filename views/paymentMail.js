@@ -120,6 +120,13 @@ _%>
 
 								<% }); %>
 
+								<% if (orderData.discountCode && Number(orderData.discountAmount) > 0) { %>
+								<tr>
+									<td style="padding: 12px 16px; background-color: #f0fdf4; border-bottom: 1px solid #dcfce7; font-size: 14px; line-height: 20px; font-weight: 700; color: #15803d;">Discount code <%= orderData.discountCode %></td>
+									<td align="right" style="padding: 12px 16px; background-color: #f0fdf4; border-bottom: 1px solid #dcfce7; font-size: 15px; font-weight: 700; color: #15803d; white-space: nowrap;">-£<%= orderData.discountAmount %></td>
+								</tr>
+								<% } %>
+
 								<tr>
 									<td style="padding: 16px; background-color: #fff7ed; border-radius: 0 0 0 10px; font-size: 16px; font-weight: 700; color: #111827;">Total Price</td>
 									<td align="right" style="padding: 16px; background-color: #fff7ed; border-radius: 0 0 10px 0; font-size: 18px; font-weight: 700; color: #ea580c;">£<%= orderData.totalPrice %></td>
@@ -370,6 +377,13 @@ _%>
 								<% } %>
 
 								<% }); %>
+
+								<% if (orderData.discountCode && Number(orderData.discountAmount) > 0) { %>
+								<tr>
+									<td style="padding: 12px 16px; background-color: #f0fdf4; border-bottom: 1px solid #dcfce7; font-size: 14px; line-height: 20px; font-weight: 700; color: #15803d;">Discount code <%= orderData.discountCode %></td>
+									<td align="right" style="padding: 12px 16px; background-color: #f0fdf4; border-bottom: 1px solid #dcfce7; font-size: 15px; font-weight: 700; color: #15803d; white-space: nowrap;">-£<%= orderData.discountAmount %></td>
+								</tr>
+								<% } %>
 
 								<tr>
 									<td style="padding: 16px; background-color: #fff7ed; border-radius: 0 0 0 10px; font-size: 16px; font-weight: 700; color: #111827;">Total Price</td>

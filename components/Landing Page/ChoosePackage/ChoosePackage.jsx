@@ -4,8 +4,12 @@ import Link from 'next/link'
 import React from 'react'
 import PricingTemplate from './PricingTemplate';
 import PricingTemplateMobile from './PricingTemplateMobile';
+import { useAppliedDiscount } from '@/lib/discountCode';
 
-export default function ChoosePackage({pricingPage, pricing}) {
+export default function ChoosePackage({pricingPage, pricing, discount}) {
+
+    // the page's discount once the visitor has applied its code (clicked the discount bar)
+    const appliedDiscount = useAppliedDiscount(discount);
 
     const pricingPageData = JSON.parse(pricingPage);
     
@@ -83,7 +87,7 @@ export default function ChoosePackage({pricingPage, pricing}) {
                 <div className="lg:w-1/3 lg:mt-px w-full mb-10 lg:mb-0 border-2 border-gray-300 lg:border-none rounded-none">
                 
                
-               <PricingTemplate {...first} finalArr={finalArr} onClick={onClickLocalStorageHandler.bind(null, parsedPricing?.prices[0]?._id)}/>
+               <PricingTemplate {...first} finalArr={finalArr} discount={appliedDiscount} onClick={onClickLocalStorageHandler.bind(null, parsedPricing?.prices[0]?._id)}/>
                
                 
                
@@ -98,7 +102,7 @@ export default function ChoosePackage({pricingPage, pricing}) {
                 
                 
                
-                <PricingTemplate {...second} finalArr={finalArr} onClick={onClickLocalStorageHandler.bind(null,  parsedPricing?.prices[1]?._id)}/>
+                <PricingTemplate {...second} finalArr={finalArr} discount={appliedDiscount} onClick={onClickLocalStorageHandler.bind(null,  parsedPricing?.prices[1]?._id)}/>
                
               
                 
@@ -109,7 +113,7 @@ export default function ChoosePackage({pricingPage, pricing}) {
                 
                
                 
-                <PricingTemplate {...third} finalArr={finalArr} onClick={onClickLocalStorageHandler.bind(null,  parsedPricing?.prices[2]?._id)}/>
+                <PricingTemplate {...third} finalArr={finalArr} discount={appliedDiscount} onClick={onClickLocalStorageHandler.bind(null,  parsedPricing?.prices[2]?._id)}/>
               
                
                 

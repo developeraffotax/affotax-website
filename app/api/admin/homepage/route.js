@@ -3,6 +3,7 @@ import { connectDB } from "@/lib/connectDB";
 import Homepage from "@/lib/Model/Homepage/Homepage";
 import { isAdminRequest, unauthorizedResponse } from "@/lib/verifyAdminRequest";
 import { cleanKeywords } from "@/lib/adminPageHelpers";
+import { cleanDiscountBar } from "@/lib/discount";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +47,12 @@ export async function PUT(request) {
 			$set.googleReviewsCount = n;
 		}
 
+		if (body.discountBar !== undefined) {
+			const { discountBar, error } = cleanDiscountBar(body.discountBar);
+			if (error) return Response.json({ message: error }, { status: 400 });
+			$set.discountBar = discountBar;
+		}
+
 		for (const [section, fields] of Object.entries(SECTIONS)) {
 			const value = body[section];
 			if (!value || typeof value !== "object") continue;
@@ -63,6 +70,8 @@ export async function PUT(request) {
 		}
 
 		revalidatePath("/");
+		// /pricing sells the homepage's packages and shows the homepage's discount on them
+		if ($set.discountBar) revalidatePath("/pricing");
 
 		const page = await Homepage.findOne().lean();
 		return Response.json({ success: true, page });

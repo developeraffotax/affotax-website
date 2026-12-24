@@ -5,13 +5,12 @@ import PricingPage from "@/lib/Model/PricingPage/PricingPage";
 import ServicePage from "@/lib/Model/ServicePage/ServicePage";
 import { isAdminRequest, unauthorizedResponse } from "@/lib/verifyAdminRequest";
 import { TIERS, normalisePrice, validateTierPrices } from "@/lib/landingPricingSync";
+import { PRICING_PRICE_IDS as PRICE_IDS, PRICING_SERVICE_ID } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
-// The /pricing page (and its copy on the homepage) charges through this link-less service page.
-// Its three price _ids are hard-coded in components/Home/Subpages/ChoosePackage/ChoosePackage.jsx.
-const PRICING_SERVICE_ID = "66e3edd95958a272b4d359c4";
-const PRICE_IDS = ["66e3edbe001f439adee69a87", "66e3edbe001f439adee69a88", "66e3edbe001f439adee69a89"];
+// The /pricing page (and its copy on the homepage) charges through the link-less service page
+// PRICING_SERVICE_ID (lib/constants.js).
 
 const str = (v) => (v === undefined || v === null ? "" : String(v));
 

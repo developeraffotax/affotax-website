@@ -113,6 +113,15 @@ export default function Order({ orderData }) {
 							</td>
 						</tr>
 
+						{order.discountCode && (
+							<tr className=" font-poppins border-b  font-[500]  ">
+								<td className="px-2">Discount code {order.discountCode}</td>
+								<td className="bg-gray-100 px-4 py-2 w-[50%] text-green-700 ">
+									-£{order.discountAmount}
+								</td>
+							</tr>
+						)}
+
 						<tr className=" font-poppins border-b  font-[500]  ">
 							<td className="px-2">Total Price without VAT</td>
 							<td className="bg-gray-100 px-4 py-2 w-[50%]  ">

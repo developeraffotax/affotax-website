@@ -6,6 +6,7 @@ import ServicePage from "@/lib/Model/ServicePage/ServicePage";
 import { isAdminRequest, unauthorizedResponse } from "@/lib/verifyAdminRequest";
 import { TIERS, normalisePrice, servicePageLink, syncServicePageFromLanding, validateTierPrices } from "@/lib/landingPricingSync";
 import { cleanKeywords, pick } from "@/lib/adminPageHelpers";
+import { cleanDiscountBar } from "@/lib/discount";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +21,7 @@ const EDITABLE = [
 	"HowItWorksSection",
 	"WhyChooseUsSection",
 	"FaqSection",
+	"discountBar",
 ];
 
 // A new page's packages are "Default"/empty until the admin enters prices.
@@ -50,6 +52,12 @@ export async function PUT(request, { params }) {
 	try {
 		const data = pick(await request.json(), EDITABLE);
 		if (data.keywords !== undefined) data.keywords = cleanKeywords(data.keywords);
+
+		if (data.discountBar !== undefined) {
+			const { discountBar, error } = cleanDiscountBar(data.discountBar);
+			if (error) return Response.json({ message: error }, { status: 400 });
+			data.discountBar = discountBar;
+		}
 
 		// keep the legacy per-section slug fields filled in
 		for (const key of ["HeroSection", "HowItWorksSection", "WhyChooseUsSection"]) {

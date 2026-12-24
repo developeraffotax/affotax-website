@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { v4 as uuid } from "uuid";
 import { RxCross1 } from "react-icons/rx";
+import { formatPence, toPence } from "@/lib/discount";
 
-const CartItem = ({ priceTitle, priceContent, price, packageIncludes, pageTitle, _id, addOns, removeFromCartHandler, isDrawer}) => {
+const CartItem = ({ priceTitle, priceContent, price, packageIncludes, pageTitle, _id, addOns, removeFromCartHandler, isDrawer, discountPence}) => {
+	// discountPence: what the cart's discount code takes off this item
+	const reducedPrice = discountPence > 0 ? formatPence(Math.max(0, toPence(price) - discountPence)) : null;
+
 	return (
 		<>
 			<div className={`${isDrawer ? 'bg-white/20' : 'bg-gray-50'} shadow-sm rounded-lg  p-8 w-full mb-8 ]`}>
@@ -68,7 +72,8 @@ const CartItem = ({ priceTitle, priceContent, price, packageIncludes, pageTitle,
 				<div className="flex items-center gap-2 justify-between max-lg:w-full">
                     <h6 className="  w-full max-w-[176px] hidden max-lg:block font-normal text-xl leading-8 text-gray-400">Price  </h6>
 					<h6 className=" font-manrope font-bold text-2xl leading-9 w-full max-w-[176px] text-end max-lg:border-l">
-					£{price}
+					{reducedPrice !== null && <s className="mr-2 text-base font-medium text-gray-400">£{price}</s>}
+					£{reducedPrice ?? price}
 					</h6>
 				</div>
 			</div>

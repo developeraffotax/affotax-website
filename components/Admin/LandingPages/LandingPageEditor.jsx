@@ -11,9 +11,11 @@ import { EditorSection, EditorShell, useEditorDoc } from "@/components/Admin/sha
 import AdminSkeleton from "@/components/Admin/shared/AdminSkeleton";
 import NewPageForm, { PageSettingsFields } from "@/components/Admin/shared/NewPageForm";
 import PricingTiersEditor, { pricingToEditor, pricingToPayload } from "@/components/Admin/shared/PricingTiersEditor";
+import DiscountBarEditor, { discountBarToEditor } from "@/components/Admin/shared/DiscountBarEditor";
 
 const SECTIONS = [
 	{ id: "settings", label: "Settings & SEO" },
+	{ id: "discount", label: "Discount bar" },
 	{ id: "hero", label: "Hero" },
 	{ id: "pricing", label: "Pricing" },
 	{ id: "how", label: "How it works" },
@@ -45,6 +47,7 @@ function toEditor(page) {
 			arr: page.WhyChooseUsSection?.arr || [],
 		},
 		FaqSection: page.FaqSection || [],
+		discountBar: discountBarToEditor(page.discountBar),
 	};
 }
 
@@ -124,6 +127,8 @@ export default function LandingPageEditor({ slug }) {
 			<EditorSection id="settings" title="Settings & SEO">
 				<PageSettingsFields doc={doc} set={set} url={`/services/${slug}`} />
 			</EditorSection>
+
+			<DiscountBarEditor value={doc.discountBar} onChange={(v) => set(["discountBar"], v)} appliesTo="the three packages of this page" />
 
 			<EditorSection id="hero" title="Hero" description="The top of the page">
 				<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

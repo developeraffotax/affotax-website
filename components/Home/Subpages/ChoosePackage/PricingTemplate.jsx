@@ -3,13 +3,17 @@ import Tick from "./Tick";
 import Cross from "./Cross";
 import { BsCheckCircle } from "react-icons/bs";
 import { RxCrossCircled } from "react-icons/rx";
+import { discountedPrice } from "@/lib/discount";
 
 
 
 
 
 
-export default function PricingTemplate({_id, pkgName, pkgPrice, pkgTurnover, packageIncludes, footerText, finalArr, onClick}) {
+export default function PricingTemplate({_id, pkgName, pkgPrice, pkgTurnover, packageIncludes, footerText, finalArr, onClick, discount}) {
+	// `discount` is set once the visitor has applied the page's discount code: show what they will pay
+	const reduced = discountedPrice(discount, pkgPrice);
+
 	return (
 		
 			<>
@@ -17,11 +21,12 @@ export default function PricingTemplate({_id, pkgName, pkgPrice, pkgTurnover, pa
             <div className="px-2 text-center h-48 flex flex-col items-center justify-center">
                 <h3 className="tracking-widest">{pkgName}</h3>
 					<h2 className="text-5xl text-gray-900 font-medium flex items-center justify-center leading-none mb-4 mt-2">
-                    <span >£{pkgPrice}</span>
+                    <span >£{reduced ? reduced.now : pkgPrice}</span>
 						{/* <span className="text-gray-600 text-base ml-1">
 							+ VAT
 						</span> */}
 					</h2>
+                    {reduced && <p className="-mt-2 mb-2 text-sm"><s className="text-gray-500">£{reduced.was}</s> <span className="ml-1 font-semibold text-green-600">{discount.code} applied</span></p>}
                     <span className="text-sm text-orange-500 font-semibold" > {pkgTurnover} </span>
 				</div>
 

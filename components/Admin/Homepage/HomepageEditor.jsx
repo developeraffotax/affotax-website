@@ -8,9 +8,11 @@ import RichTextField from "@/components/Admin/shared/RichTextField";
 import { KeywordsInput, Label, ListEditor, UrlImageField } from "@/components/Admin/shared/fields";
 import { EditorSection, EditorShell, useEditorDoc } from "@/components/Admin/shared/editor";
 import AdminSkeleton from "@/components/Admin/shared/AdminSkeleton";
+import DiscountBarEditor, { discountBarToEditor } from "@/components/Admin/shared/DiscountBarEditor";
 
 const SECTIONS = [
 	{ id: "seo", label: "SEO & reviews" },
+	{ id: "discount", label: "Discount bar" },
 	{ id: "hero", label: "Hero" },
 	{ id: "how", label: "How it works" },
 	{ id: "why", label: "Why choose us" },
@@ -29,6 +31,7 @@ function toEditor(page) {
 		metaDescription: s(page.metaDescription),
 		keywords: (page.keywords || []).map((k) => k.trim()).filter(Boolean),
 		googleReviewsCount: page.googleReviewsCount ?? 0,
+		discountBar: discountBarToEditor(page.discountBar),
 		HeroSection: { html: s(page.HeroSection?.html) },
 		HowItWorksSection: {
 			heading: s(page.HowItWorksSection?.heading),
@@ -110,6 +113,12 @@ export default function HomepageEditor() {
 					</div>
 				</div>
 			</EditorSection>
+
+			<DiscountBarEditor
+				value={doc.discountBar}
+				onChange={(v) => set(["discountBar"], v)}
+				appliesTo="the three packages shown on the homepage (the same ones as on the pricing page)"
+			/>
 
 			<EditorSection id="hero" title="Hero" description="The text under the main heading. The heading and image are part of the page design.">
 				<RichTextField value={doc.HeroSection.html} onChange={(v) => set(["HeroSection", "html"], v)} />
