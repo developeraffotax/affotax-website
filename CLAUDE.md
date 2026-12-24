@@ -120,6 +120,16 @@ A service page, a landing page and the homepage can each show a discount bar: a 
 - The bar pushes the header and the page content down through the `site-header` and `site-content` classes (see the `.discount-bar` rules in `app/globals.css`). Keep those classes on the header and on the content wrapper in `app/(user)/layout.js`.
 - Saving the homepage's bar also revalidates `/pricing`.
 
+### Discount codes without a bar
+
+A discount code that customers type into the cart needs no bar. These are made at `/admin/discount-codes` (`components/Admin/DiscountCodes/DiscountCodes.jsx`), saved through `api/admin/discount-codes` and `api/admin/discount-codes/[id]`, and stored in the `DiscountCode` model (`lib/Model/DiscountCode.js`).
+
+- A code has the same `code`, `type`, `value`, `endsOn` and `enabled` fields as a bar, plus `appliesTo` (`all` packages, or `pages`: only the packages of the service pages in `pages`) and a `note` for the admin. `cleanDiscountCode` in `lib/discount.js` validates what is saved.
+- `quoteDiscount` looks up both the bars and the `DiscountCode` of the typed name. Where a bar and a code share a name, the bar's discount is used for that page's packages and the code for the others it covers.
+- A code's fixed amount comes off the order once (it is used up line by line). A bar's fixed amount comes off each package.
+- Pages are static and don't know these codes, so their price tags don't change. The discount shows in the cart.
+- The "Used" column counts completed orders by `Order.discountCode`.
+
 ## Analytics and traffic source
 
 - `lib/getTrafficSource.js` runs in the browser. It sets the `traffic_source` cookie from:
