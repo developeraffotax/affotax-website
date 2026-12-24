@@ -24,6 +24,7 @@ import {
 	PlusOutlined,
 	ReadOutlined,
 	SnippetsOutlined,
+	TagOutlined,
 	TeamOutlined,
 } from "@ant-design/icons";
 import { Badge, Breadcrumb, ConfigProvider, Dropdown, Layout, Menu } from "antd";
@@ -126,6 +127,7 @@ const NAV = [
 		items: [
 			{ key: "/admin/dashboard", label: "Dashboard", icon: <BarChartOutlined /> },
 			{ key: "/admin/orders", label: "Orders", icon: <HistoryOutlined />, badge: "orders" },
+			{ key: "/admin/discount-codes", label: "Discount Codes", icon: <TagOutlined /> },
 		],
 	},
 	{
@@ -156,6 +158,7 @@ const NEW_ITEMS = [
 	{ key: "/admin/who-we-help/edit", label: "Who-we-help page" },
 	{ key: "/admin/location-pages/create", label: "Location page" },
 	{ key: "/admin/create-blog", label: "Blog post" },
+	{ key: "/admin/discount-codes?new=1", label: "Discount code" },
 ];
 
 const ALL_ITEMS = NAV.flatMap((g) => g.items);

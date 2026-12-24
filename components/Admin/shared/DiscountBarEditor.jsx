@@ -1,6 +1,7 @@
 "use client";
 
 import dayjs from "dayjs";
+import Link from "next/link";
 import { DatePicker, Input, InputNumber, Segmented } from "antd";
 import DiscountBar from "@/components/DiscountBar/DiscountBar";
 import { isDiscountExpired, publicDiscountBar } from "@/lib/discount";
@@ -105,6 +106,11 @@ export default function DiscountBarEditor({ id = "discount", value, onChange, ap
 			<p className="m-0 mt-3 text-xs text-slate-500">
 				A visitor clicks the bar to copy the code. The prices on this page then show the discount, and the code is filled in for them
 				in the cart. It takes money off {appliesTo} only. To let one code work on several pages, give those pages the same code.
+				For a code that works in the cart without a bar, use{" "}
+				<Link href="/admin/discount-codes" target="_blank" className="font-medium text-[#d9531a] underline">
+					Discount Codes
+				</Link>
+				.
 			</p>
 		</EditorSection>
 	);
