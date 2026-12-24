@@ -14,7 +14,7 @@ import GetAQuoteSection from "./GetAQuoteSection";
 import TrustPilotReviews from "@/components/Home/Subpages/TrustPilotReviews";
 
 
-const Service = ({ jsonData }) => {
+const Service = ({ jsonData, discount }) => {
 
     const data = JSON.parse(jsonData);
 
@@ -83,7 +83,7 @@ const Service = ({ jsonData }) => {
 
             <div className="w-full ">
 
-            <PriceBoxes prices={data.prices} pageTitle={data.title}/>
+            <PriceBoxes prices={data.prices} pageTitle={data.title} discount={discount}/>
             
             <div className="w-full max-lg:hidden">
             {(data?.benefits?.length > 0) && <Benefits

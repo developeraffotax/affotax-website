@@ -5,7 +5,7 @@ import { v4 as uuid } from "uuid";
 
 
 
-const PriceBoxes = ({ prices, pageTitle, isCheckout, isCart,  setCartItemsArr}) => {
+const PriceBoxes = ({ prices, pageTitle, isCheckout, isCart,  setCartItemsArr, discount}) => {
 
 
 
@@ -94,7 +94,7 @@ const PriceBoxes = ({ prices, pageTitle, isCheckout, isCart,  setCartItemsArr}) 
                            
                         <div className="absolute -inset-1 bg-gradient-to-r from-orange-400 to-teal-400 rounded-xl blur-sm opacity-30 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
                             
-                            <PriceBox key={uuid()} {...el} isCheckout={isCheckout} isCart={isCart} setCartItemsArr={setCartItemsArr}/>
+                            <PriceBox key={uuid()} {...el} isCheckout={isCheckout} isCart={isCart} setCartItemsArr={setCartItemsArr} discount={discount}/>
                             
 
                     </div>

@@ -354,3 +354,123 @@ body {
 .who-we-help-card-text ol {
 	list-style-type: decimal;
 }
+
+/* ------------------------------------------------------------------
+   Discount bar (components/DiscountBar): a strip fixed above the site header that slides a
+   page's offer across the screen. While a page shows one, the header (.site-header) and the
+   page content (.site-content) move down by its height.
+------------------------------------------------------------------ */
+:root {
+	--discount-bar-h: 2.5rem;
+}
+.discount-bar {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	height: var(--discount-bar-h);
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	background: linear-gradient(90deg, #f27941 0%, #ff9d5c 50%, #f27941 100%);
+	color: #1b2742;
+	font-size: 0.875rem;
+	line-height: 1;
+	font-weight: 600;
+	text-align: left;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.discount-bar:focus-visible {
+	outline: 2px solid #1b2742;
+	outline-offset: -3px;
+}
+.discount-bar--fixed {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 60;
+}
+/* the admin editors show it in place */
+.discount-bar--preview {
+	border-radius: 0.5rem;
+	cursor: default;
+}
+
+.discount-bar__track {
+	display: flex;
+	width: 100%;
+}
+/* two identical halves, each at least as wide as the screen, slide left by their own width: no gap, no jump */
+.discount-bar__group {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: space-around;
+	min-width: 100%;
+	animation: discount-bar-slide var(--discount-bar-duration, 30s) linear infinite;
+}
+.discount-bar--fixed:hover .discount-bar__group,
+.discount-bar--fixed:focus-visible .discount-bar__group {
+	animation-play-state: paused;
+}
+.discount-bar__item {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0 1.75rem;
+}
+.discount-bar__code {
+	padding: 0.3rem 0.55rem;
+	border-radius: 0.3rem;
+	background: #1b2742;
+	color: #fff;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+}
+.discount-bar__cta {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+/* shown for a few seconds after a click, standing still so it can be read */
+.discount-bar__flash {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	width: 100%;
+	padding: 0 1rem;
+}
+
+@keyframes discount-bar-slide {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-100%);
+	}
+}
+/* no sliding for visitors who ask for less motion: one copy of the message, centred */
+@media (prefers-reduced-motion: reduce) {
+	.discount-bar__group {
+		animation: none;
+	}
+	.discount-bar__group + .discount-bar__group,
+	.discount-bar__item + .discount-bar__item {
+		display: none;
+	}
+}
+
+body:has(.discount-bar--fixed) .site-header {
+	top: var(--discount-bar-h);
+}
+body:has(.discount-bar--fixed) .site-content {
+	margin-top: calc(4rem + var(--discount-bar-h));
+}
+/* the same for browsers without :has(); DiscountBar sets the class once it has loaded */
+html.has-discount-bar .site-header {
+	top: var(--discount-bar-h);
+}
+html.has-discount-bar .site-content {
+	margin-top: calc(4rem + var(--discount-bar-h));
+}

@@ -4,8 +4,12 @@ import Link from 'next/link'
 import React from 'react'
 import PricingTemplate from './PricingTemplate';
 import PricingTemplateMobile from './PricingTemplateMobile';
+import { useAppliedDiscount } from '@/lib/discountCode';
 
-export default function ChoosePackage({pricingPage}) {
+export default function ChoosePackage({pricingPage, discount}) {
+
+    // the homepage's discount once the visitor has applied its code (clicked the discount bar)
+    const appliedDiscount = useAppliedDiscount(discount);
 
     const pricingPageData = JSON.parse(pricingPage);
 
@@ -80,7 +84,7 @@ export default function ChoosePackage({pricingPage}) {
                 <div className="lg:w-1/3 lg:mt-px w-full mb-10 lg:mb-0 border-2 border-gray-300 lg:border-none rounded-none">
                 
                
-               <PricingTemplate {...first} finalArr={finalArr} onClick={onClickLocalStorageHandler.bind(null, '66e3edbe001f439adee69a87')}/>
+               <PricingTemplate {...first} finalArr={finalArr} discount={appliedDiscount} onClick={onClickLocalStorageHandler.bind(null, '66e3edbe001f439adee69a87')}/>
                
                 
                
@@ -95,7 +99,7 @@ export default function ChoosePackage({pricingPage}) {
                 
                 
                
-                <PricingTemplate {...second} finalArr={finalArr} onClick={onClickLocalStorageHandler.bind(null, '66e3edbe001f439adee69a88')}/>
+                <PricingTemplate {...second} finalArr={finalArr} discount={appliedDiscount} onClick={onClickLocalStorageHandler.bind(null, '66e3edbe001f439adee69a88')}/>
                
               
                 
@@ -106,7 +110,7 @@ export default function ChoosePackage({pricingPage}) {
                 
                
                 
-                <PricingTemplate {...third} finalArr={finalArr} onClick={onClickLocalStorageHandler.bind(null, '66e3edbe001f439adee69a89')}/>
+                <PricingTemplate {...third} finalArr={finalArr} discount={appliedDiscount} onClick={onClickLocalStorageHandler.bind(null, '66e3edbe001f439adee69a89')}/>
               
                
                 

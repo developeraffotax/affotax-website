@@ -13,6 +13,8 @@ import Homepage from "@/lib/Model/Homepage/Homepage";
 import LandingPage from "@/lib/Model/LandingPage/LandingPage";
 import ServicePage from "@/lib/Model/ServicePage/ServicePage";
 import { notFound } from "next/navigation";
+import DiscountBar from "@/components/DiscountBar/DiscountBar";
+import { publicDiscountBar } from "@/lib/discount";
 
 export const dynamic = "force-static"; // Disable dynamic rendering (equivalent to `dynamic = false`)
 
@@ -44,8 +46,12 @@ export default async function LandingHomePage({ params }) {
 
    
 
+  // the page's discount bar, when it has one that is switched on
+  const discount = publicDiscountBar(landingPage.discountBar);
+
   return (
     <main className="w-full flex flex-col items-center justify-between max-lg:p-0">
+      <DiscountBar discount={discount} />
       <HomeTop
         HeroSection={JSON.stringify(landingPage?.HeroSection)}
         googleReviewsCount={JSON.stringify(homepage?.googleReviewsCount ?? 0)}
@@ -53,6 +59,7 @@ export default async function LandingHomePage({ params }) {
       <ChoosePackage
         pricingPage={JSON.stringify(landingPage?.PricingSection)}
         pricing={JSON.stringify(pricing)}
+        discount={discount}
       />
       <TrustpilotWidget />
       <HowItWorks HowItWorksSection={JSON.stringify(landingPage?.HowItWorksSection)} />

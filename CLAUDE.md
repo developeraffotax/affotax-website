@@ -104,6 +104,22 @@ Most pages are `force-static`. They use `generateStaticParams`, which reads Mong
 
 `actions/order.js` (with the `OrderNumber` counter) and `actions/payment.js` (Square) are left over from the old checkout. Stripe has replaced them.
 
+## Discount bars
+
+A service page, a landing page and the homepage can each show a discount bar: a strip fixed above the header that slides the offer across the screen. It is edited in the "Discount bar" section of each page's editor (`components/Admin/shared/DiscountBarEditor.jsx`) and stored as `discountBar` on `ServicePage`, `LandingPage` and `Homepage` (`lib/Model/discountBarSchema.js`: `enabled`, `text`, `code`, `type` of `percent` or `fixed`, `value`, `endsOn`).
+
+- `lib/discount.js` holds the rules the browser and the server share (amounts in pence, expiry, validation). `publicDiscountBar` is what a page passes to the client; it is `null` when the bar is off, incomplete or ended. `cleanDiscountBar` validates what the admin APIs save.
+- `components/DiscountBar/DiscountBar.jsx` renders the bar. A click copies the code and saves it in `localStorage` under `discount_code` (`lib/discountCode.js`). The page's price tags then show the reduced price, and the cart fills the code in and applies it (`components/Cart/DiscountCode.jsx`).
+- A code takes money off only the packages of the pages that offer it:
+  - a service page: its own prices
+  - a landing page: the prices of its `landing-<slug>` service page
+  - the homepage: the three main packages (`PRICING_SERVICE_ID` in `lib/constants.js`), which `/pricing` also sells. `/pricing` shows the reduced prices but no bar.
+- Pages that share a code share the offer. A fixed amount comes off each covered package, and the discount covers the package price plus its ticked add-ons.
+- `quoteDiscount` in `lib/discountServer.js` works out the discount from the prices in the DB. The cart (`POST /api/discount/validate`) and the checkout both call it. The checkout lowers each Stripe line item's `unit_amount` (it uses no Stripe coupons), answers 409 when its figure differs from the one the cart showed, and saves `discountCode`, `discountAmount` and `items[].discount` on the `Order`.
+- `endsOn` is the last day the code works, in UK time. Pages are static, so the browser hides a bar that has ended and the server refuses its code.
+- The bar pushes the header and the page content down through the `site-header` and `site-content` classes (see the `.discount-bar` rules in `app/globals.css`). Keep those classes on the header and on the content wrapper in `app/(user)/layout.js`.
+- Saving the homepage's bar also revalidates `/pricing`.
+
 ## Analytics and traffic source
 
 - `lib/getTrafficSource.js` runs in the browser. It sets the `traffic_source` cookie from:

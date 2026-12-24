@@ -107,7 +107,7 @@ export default function RootLayout({ children }) {
 		<>	
 			<QuoteFormContext.Provider value={{isModalOpen, showModal, handleOk, handleCancel}}>
 			<CartContext.Provider value={{cartItems}}><Header /></CartContext.Provider>
-			<div className="w-full p-0 mt-16 ">
+			<div className="site-content w-full p-0 mt-16 ">
 			<TawkContext.Provider value={handleMaximize}> <CartContext.Provider value={{ setCartItems}}>{children}</CartContext.Provider> </TawkContext.Provider>
 			<Link onClick={handleWhatsAppClick} href={"https://wa.me/447537188920"} target="_blank" aria-label="whatsapp-button"> <IoLogoWhatsapp className="fixed size-16 right-5 bottom-28 hover:cursor-pointer hover:scale-110 text-green-500 z-50 " /> </Link>
 			<TawkMessengerReact  ref={tawkMessengerRef} propertyId="667e5ad19d7f358570d4466f" widgetId="1i1ep5goa" />

@@ -4,6 +4,8 @@ import EmailPhone from '@/components/Home/Subpages/EmailPhone'
 import { connectDB } from '@/lib/connectDB';
 import PricingPage from '@/lib/Model/PricingPage/PricingPage';
 import TrustPilotReviews from '@/components/Home/Subpages/TrustPilotReviews';
+import Homepage from '@/lib/Model/Homepage/Homepage';
+import { publicDiscountBar } from '@/lib/discount';
 
 
 export const metadata = {
@@ -19,10 +21,14 @@ const PricingPageServer = async () => {
 
 		const pricingPage = await PricingPage.findOne();
 
+  // These are the homepage's packages, so the homepage's discount code covers them too. The bar itself
+  // is only shown on the homepage; here the prices drop once the visitor has applied the code.
+  const homepage = await Homepage.findOne().select("discountBar").lean();
+
 
   return (
     <>
-        <ChoosePackage pricingPage={JSON.stringify(pricingPage)}/>
+        <ChoosePackage pricingPage={JSON.stringify(pricingPage)} discount={publicDiscountBar(homepage?.discountBar)}/>
         <TrustPilotReviews />
         <EmailPhone />
     </>

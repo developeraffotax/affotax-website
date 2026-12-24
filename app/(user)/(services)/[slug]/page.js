@@ -12,6 +12,8 @@ import Page from "@/lib/Model/Page/Page";
 import Template from "@/components/WhoWeHelp/Template";
 import { noIndexSlugs } from "@/data/constants";
 import { normalizeWhoWeHelpPage } from "@/lib/whoWeHelpPage";
+import DiscountBar from "@/components/DiscountBar/DiscountBar";
+import { publicDiscountBar } from "@/lib/discount";
 
 export const dynamic = "force-static";
 
@@ -102,8 +104,13 @@ export default async function ServicesPage({ params }) {
   // Dynamic Service Page
   const serviceData = await ServicePage.findOne({ link: slug, pageType: "service", disabled: { $ne: true },  });
   if (serviceData) {
+    // the page's discount bar, when it has one that is switched on
+    const discount = publicDiscountBar(serviceData.discountBar);
     return (
-      <Service jsonData={JSON.stringify(serviceData)} />
+      <>
+        <DiscountBar discount={discount} />
+        <Service jsonData={JSON.stringify(serviceData)} discount={discount} />
+      </>
     );
   }
 

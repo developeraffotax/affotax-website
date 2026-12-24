@@ -5,8 +5,13 @@ import { v4 as uuid } from "uuid";
 import { ImPriceTags } from "react-icons/im";
 import Checkbox from "./Checkbox";
 import { useEffect, useState } from "react";
+import { discountedPrice } from "@/lib/discount";
+import { useAppliedDiscount } from "@/lib/discountCode";
 
-const PriceBox = ({ priceTitle, priceContent, price, packageIncludes, _id, pageTitle, isCart, isCheckout, setCartItemsArr, addOns}) => {
+const PriceBox = ({ priceTitle, priceContent, price, packageIncludes, _id, pageTitle, isCart, isCheckout, setCartItemsArr, addOns, discount}) => {
+
+    // the page's discount once the visitor has applied its code (clicked the discount bar): the price tag shows what they will pay
+    const appliedDiscount = useAppliedDiscount(discount);
 
 
     
@@ -54,6 +59,8 @@ const PriceBox = ({ priceTitle, priceContent, price, packageIncludes, _id, pageT
     const [addOnsArr, setAddOnsArr] = useState([]);
 
     const [totalPrice, setTotalPrice] = useState('')
+
+    const reduced = discountedPrice(appliedDiscount, totalPrice);
 
     
 
@@ -299,7 +306,7 @@ const PriceBox = ({ priceTitle, priceContent, price, packageIncludes, _id, pageT
 
                 <div className="flex flex-col items-center gap-2 max-lg:flex-row  max-lg:items-center  max-lg:justify-between max-lg:w-full ">
                     
-                <h3 className="text-2xl font-semibold font-poppins text-teal-600   bg-teal-50    rounded-lg p-2 relative  z-10">£<span className=" text-4xl ">{totalPrice}</span></h3>
+                <h3 className="text-2xl font-semibold font-poppins text-teal-600   bg-teal-50    rounded-lg p-2 relative  z-10">{reduced && <s className="block text-center text-sm font-normal text-gray-500">£{reduced.was}</s>}£<span className=" text-4xl ">{reduced ? reduced.now : totalPrice}</span>{reduced && <span className="block text-center text-xs font-semibold text-orange-600">{appliedDiscount.code} applied</span>}</h3>
 
 
                 {

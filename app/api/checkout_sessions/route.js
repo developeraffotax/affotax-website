@@ -7,6 +7,8 @@ import mongoose from "mongoose";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { quoteDiscount } from "@/lib/discountServer";
+import { toPence } from "@/lib/discount";
 
 function generateRandomNumber() {
 	// Get current time in milliseconds
@@ -39,7 +41,7 @@ function calculateFeeAmountGBP(orderAmountGBP) {
 
 
 export async function POST(req) {
-	const { cartItemsArr, totalPrice, selectedPriceIds, addOnIds } = await req.json();
+	const { cartItemsArr, totalPrice, selectedPriceIds, addOnIds, discountCode, expectedDiscountPence } = await req.json();
 	
 	
 	const headersList = await headers();
@@ -85,7 +87,37 @@ export async function POST(req) {
 		});
 
 
-		const totalPriceIncludingServiceFee = (+totalPrice + +totalPrice * (0 / 100)).toFixed(2);  // total price including 20% service fee but without stripe processing fee
+		//---------------------------------Discount code: worked out here from the prices in the db, the amount the cart shows is never used--------------------------------------->
+
+		const quote = discountCode ? await quoteDiscount(discountCode, selectedPriceIds.map((el) => el.priceId), addOnIds) : null;
+		const quotedByPrice = new Map((quote?.valid ? quote.lines : []).map((line) => [line.priceId, line.discountPence]));
+
+		// pence taken off each cart item; an item never goes below zero
+		const discountByPrice = new Map(
+			cartItemsArr.map((item) => [String(item._id), Math.min(quotedByPrice.get(String(item._id)) || 0, toPence(item.price))])
+		);
+		const discountPence = [...discountByPrice.values()].reduce((sum, pence) => sum + pence, 0);
+
+		// The cart showed a different discount (the offer ended or was changed since the cart was loaded):
+		// stop here so the customer sees the new total before paying.
+		if (discountCode && expectedDiscountPence !== undefined && Number(expectedDiscountPence) !== discountPence) {
+			return Response.json(
+				{ message: "The discount on your cart has changed. Please check the new total and try again." },
+				{ status: 409 }
+			);
+		}
+
+		const payablePrice = Math.max(0, +totalPrice - discountPence / 100);  // total price after the discount code, before vat & stripe processing fee
+
+		const totalPriceIncludingServiceFee = (payablePrice + payablePrice * (0 / 100)).toFixed(2);  // total price including 20% service fee but without stripe processing fee
+
+		// Stripe can't take a card payment under £0.30 (a code that makes the whole order free)
+		if (discountPence > 0 && +totalPriceIncludingServiceFee + calculateFeeAmountGBP(+totalPriceIncludingServiceFee) < 0.3) {
+			return Response.json(
+				{ message: "This discount covers your whole order, so there is nothing to pay by card. Please contact us to complete it." },
+				{ status: 400 }
+			);
+		}
 
 		let newOrderData = {
 			items: pricesArr.map((el) => ({
@@ -96,15 +128,17 @@ export async function POST(req) {
 				// pageId: el.pageId,
 				pageSlug: el.pageSlug,
 				addOns: el.addOns,
+				...(discountByPrice.get(String(el._id)) ? { discount: (discountByPrice.get(String(el._id)) / 100).toFixed(2) } : {}),
 			})),
-			totalPriceWithoutVat:  (+totalPrice).toFixed(2).toString(2),  // its the total price wihout vat & stripe processing fee
+			totalPriceWithoutVat:  payablePrice.toFixed(2).toString(2),  // its the total price wihout vat & stripe processing fee (the discount code is already taken off)
 			
 			totalPrice: (+totalPriceIncludingServiceFee + calculateFeeAmountGBP(+totalPriceIncludingServiceFee)).toFixed(2).toString(2),  // its the total price including vat(20 %) & stripe processing fee
 			// payment_id: paymentId,
 			// customer_id: customerDoc._id,
 			orderNumber: orderNumber,
 			payment_status: "pending",
-			vat: (+totalPrice * (0 / 100)).toFixed(2).toString(2)
+			vat: (payablePrice * (0 / 100)).toFixed(2).toString(2),
+			...(discountPence > 0 ? { discountCode: quote.code, discountAmount: (discountPence / 100).toFixed(2) } : {}),
 		};
 
 		 
@@ -146,6 +180,9 @@ export async function POST(req) {
 
 				console.log(alsoIncludedTitleArr)
 
+				// what the discount code takes off this item (the card fee line has none)
+				const itemDiscountPence = discountByPrice.get(String(item._id)) || 0;
+
 				return (
 					{
 						price_data: {
@@ -153,9 +190,10 @@ export async function POST(req) {
 		
 							product_data: {
 								name: `${item.priceTitle} | ${item.pageTitle}. ${alsoIncludedTitleString ? alsoIncludedTitleString : ''}`,
+								...(itemDiscountPence > 0 ? { description: `Discount code ${quote.code}: £${(itemDiscountPence / 100).toFixed(2)} off (was £${(+item.price).toFixed(2)})` } : {}),
 							},
 		
-							unit_amount: +(+item.price * 100).toFixed(2), // Amount in cents
+							unit_amount: +(+item.price * 100).toFixed(2) - itemDiscountPence, // Amount in cents
 						},
 						quantity: item.quantity || 1,
 					}
@@ -169,6 +207,7 @@ export async function POST(req) {
 
 			metadata: {
 				orderNumber: orderNumber,
+				...(discountPence > 0 ? { discountCode: quote.code } : {}),
 			},
 		})
 
